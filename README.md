@@ -2,7 +2,7 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js`.
 
 ## Try the demo
 
@@ -17,3 +17,15 @@ Editing offers resets the scholarship scenario. Refreshing restores the examples
 ## AI assistance
 
 OpenAI ChatGPT / Codex helped brainstorm the project and generated the initial interface, calculation logic, tests and documentation. The calculator uses deterministic arithmetic. No AI service processes student data.
+
+## Import and review
+
+Choose **Import letter** and **Use example**, then **Review**. The example yields $21,000 tuition, $10,900 living costs, $4,000 grants and $8,000 scholarship. Give the offer a name and confirm how long aid lasts. The local parser uses English labels and one whole-dollar amount per line. Remove personal details and subtotals. It cannot reliably interpret tables, multiple scholarship durations or every award format. Check every field before saving. Pasted text is discarded when the import dialog closes.
+
+## Repayment scenario
+
+Set an annual contribution, fixed interest rate and repayment term. Each year's shortfall adds to the assumed starting balance. Monthly payment equals principal times the monthly rate divided by one minus the discount factor over the term. At zero interest, divide principal by the number of months. Figures are rounded for display. No lender eligibility checks, in-school interest or fees are modeled. Inputs are hypothetical.
+
+Background reading from [Federal Student Aid](https://studentaid.gov/articles/evaluating-financial-aid-offers/) and the [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/ask-cfpb/what-are-the-interest-rates-on-my-student-loans-en-571/).
+
+Codex also generated the local parser, repayment simulator and related tests.
