@@ -35,3 +35,9 @@ Codex also generated the local parser, repayment simulator and related tests.
 Change the example gross salary to see how much of each month's pretax pay would go to the estimated payment. This is a hypothetical salary, not a career forecast. Select a college under Negotiating aid. A binary search finds the smallest whole-dollar annual award that would match or beat the lowest four-year estimate. Each year's discount is capped at that year's remaining cost.
 
 The editable request uses a local template. Nothing is emailed. Report opens a preview for printing or saving as a self-contained HTML file. Keep downloaded reports private. ChatGPT / Codex helped implement and test these features.
+
+## Try the readers
+
+Use Import letter → Try PDF or Try image. The examples generate fictional files in memory. PDF.js reads selectable text on up to five pages. For scans, use a clear cropped PNG or JPEG of the annual award table. Tesseract.js runs English optical character recognition locally. This requires an internet connection to load libraries, worker code and language data from jsDelivr. The app does not upload documents. Redact personal information before use. Paste text if scripts are unavailable.
+
+Check every digit and remove duplicated subtotals before continuing. Text extraction can misread columns, dollar signs or digits. Award categorization still uses label matching. Codex generated the new landing page, illustration, reader integration and fictional samples. Libraries include Mozilla PDF.js and Tesseract.js (Apache-2.0).

@@ -11,6 +11,31 @@ const dialog = $('editorDialog');
 const form = $('editor');
 let offers = examples.slice();
 let editing;
+let starting = false;
+$('start').onclick = () => {
+  if (offers.every(o=>examples.includes(o))) {
+    edit(offers.length);
+    starting = true;
+    $('title').textContent = 'Add your first offer';
+    $('review').hidden = false;
+    $('review').textContent = 'Saving removes the fictional examples. You can add more colleges next.';
+  } else if (offers.length<4) edit(offers.length);
+  else $('comparison').scrollIntoView();
+};
+$('try').onclick = () => {
+  if (!offers.every(o=>examples.includes(o))) {
+    $('risk').focus();
+    $('risk').scrollIntoView({block:'center'});
+    return;
+  }
+  offers = examples.slice();
+  $('growth').value=0;
+  refresh();
+  $('risk').value='0';
+  $('choice').value='0';
+  render();
+  $('comparison').scrollIntoView();
+};
 function render() {
   const growth = Number($('growth').value);
   $('rate').textContent = growth + '%';
@@ -75,6 +100,8 @@ function render() {
     winners.join(' and ')+(winners.length>1?' tie at ':' has the lowest total at ')+money(lowest)+'.';
 }
 function refresh(){
+  $('try').textContent = offers.every(o=>examples.includes(o)) ? 'Try scholarship loss' : 'Test assumptions';
+  $('start').textContent = offers.every(o=>examples.includes(o)) ? 'Compare my offers →' : offers.length<4 ? 'Add another college →' : 'View comparison →';
   const choice = $('choice');
   choice.replaceChildren(...offers.map((o,i)=>new Option(o.school, String(i))));
   choice.selectedIndex = offers.length > 1 ? 1 : 0;
@@ -89,6 +116,7 @@ function refresh(){
   render();
 }
 function edit(i, imported){
+  starting = false;
   $('review').hidden = !imported;
   editing = i;
   const offer = imported || offers[i] || {school:'',tuition:'',living:'',grant:0,scholarship:0,years:4};
@@ -101,7 +129,8 @@ form.onsubmit = event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   for(const key in data) data[key] = key==='school' ? data[key].trim() : Number(data[key]);
-  offers[editing] = data;
+  if (starting) offers = [data];
+  else offers[editing] = data;
   dialog.close();
   refresh();
 };

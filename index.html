@@ -4,16 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="model.js?v=3"></script>
-<script defer src="finance.js?v=3"></script>
-<script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="model.js?v=4"></script>
+<script defer src="finance.js?v=4"></script>
+<script defer src="app.js?v=4"></script>
+<script defer src="reader.js?v=4"></script>
 </head>
 <body>
 <header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong>
 <button id="reset">Reset demo</button><button id="print">Report</button></nav></header>
 <main>
-<div class="row"><div><small id="status">FICTIONAL EXAMPLES</small><h1>Compare college offers</h1></div><div class="actions"><button id="import">Import letter</button><button class="primary" id="add">＋ Add offer</button></div></div>
+<section class="hero">
+<div class="intro">
+<small>COLLEGE COST PLANNER</small>
+<h1>See beyond the<br>first-year <em>offer.</em></h1>
+<p>Compare four years of college costs. See how a lost scholarship changes your bill and your future paycheck.</p>
+<div class="actions"><button class="primary" id="start">Compare my offers →</button><button id="try">Try scholarship loss</button></div>
+</div>
+<svg viewBox="0 0 520 338" aria-hidden="true" class="campus">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bbbafa"/><stop offset="1" stop-color="#fff2d6"/></linearGradient>
+<pattern id="windows" width="33" height="42" patternUnits="userSpaceOnUse"><path d="M7 34V14a7 7 0 0 1 14 0v20Z" fill="#34365e"/><path d="M14 8v26M7 19h14" stroke="#ffdcac" stroke-width="2"/></pattern>
+<g id="pine"><path d="M0 0Q-30-5 0-116Q31-6 0 0" fill="currentColor"/><path d="M0 9v-74" stroke="#213451" stroke-width="3"/></g>
+<g id="wing"><path d="M0 164h164l25 28H-16Z" fill="#383767"/><path d="M-9 192h188v92H-9z" fill="#e69c79"/><path d="M0 196h171v81H0z" fill="url(#windows)"/><path d="M-14 193h193M-14 235h193" stroke="#ffe7b7" stroke-width="5"/></g>
+</defs>
+<circle cx="280" cy="235" r="224" fill="url(#sky)"/>
+<circle cx="374" cy="103" r="50" fill="#ffdf91"/>
+<path d="M63 124h121q-9-19-29-13-28-44-59 1-23-1-33 12M344 152h147q-12-21-39-17-28-35-59 2-33-6-49 15" fill="#fffaf0"/>
+<path d="M145 66q10-4 18 7 5-13 16-12M186 48q7-2 13 5 3-9 12-8M390 66q11-1 15 9 7-9 17-6" fill="none" stroke="#393264" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 268Q47 135 187 208T520 188V338H0" fill="#a2b796"/>
+<use href="#wing" x="57"/><use href="#wing" x="309"/>
+<path d="M232 166V94h56v72" fill="#ffdfad"/><path d="M224 97l36-61 36 61Z" fill="#292950"/><path d="M260 47V9" stroke="#292950" stroke-width="3"/><path d="M262 10q22-7 39 4l-8 6 7 9q-23-10-38-2" fill="#6949df"/>
+<circle cx="260" cy="121" r="18" fill="#fff9dd" stroke="#473867" stroke-width="3"/><path d="M260 109v12l9 4" stroke="#473867" stroke-width="3" fill="none"/>
+<path d="M164 191h192v92H164z" fill="#ac6155"/><path d="M239 284v-48a21 21 0 0 1 42 0v48" fill="#332e56"/>
+<path d="M174 192v88m28-88v88m26-88v88m64-88v88m26-88v88m28-88v88" stroke="#ffedc6" stroke-width="14"/>
+<path d="M145 199l115-61 115 61Z" fill="#ffe4b4" stroke="#3b3762" stroke-width="7"/>
+<path d="M182 188l78-40 78 40Z" fill="#df926c"/><circle cx="260" cy="173" r="10" fill="#fff3cf"/>
+<path d="M0 280h520v58H0" fill="#9cbd78"/><path d="M213 283l-56 55h206l-56-55" fill="#ffdcab"/>
+<path d="M163 277h194m-201 9h208m-216 9h224" stroke="#73617a" stroke-width="7"/>
+<g color="#28736b"><use href="#pine" x="83" y="280"/><use href="#pine" x="453" y="286"/><use href="#pine" transform="translate(127 293) scale(.7)"/></g>
+<g color="#163f50"><use href="#pine" transform="translate(43 299) scale(1.27)"/><use href="#pine" transform="translate(499 291) scale(1.39)"/><use href="#pine" x="406" y="298"/></g>
+<path d="M0 283q68-42 113 16 35-19 63 39H0M520 268q-60 2-77 39-55-16-80 31h157" fill="#285654"/>
+</svg></section>
+<div class="row" id="comparison"><div><small id="status">FICTIONAL EXAMPLES</small><h2>Compare college offers</h2></div><div class="actions"><button id="import">Import letter</button><button class="primary" id="add">＋ Add offer</button></div></div>
 <section id="offers" aria-label="College offers"></section>
 <div class="layout">
 <section class="panel"><h2>Yearly net cost</h2><p>After grants and scholarships, before borrowing</p>
@@ -62,10 +95,15 @@
 <small>PROCESSED IN THIS TAB</small>
 <h2 id="letterTitle">Import an aid letter</h2>
 <p>Remove personal details first. Paste one annual item per line with a dollar sign. Leave out totals. This tool adds amounts in the same category together.</p>
+<label for="upload">PDF with text, PNG or JPEG · up to 8 MB</label>
+<input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg">
+<p>Readers download from jsDelivr. Your file is read on this device. Use a redacted copy.</p>
+<div class="samples"><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button></div>
+<p role="status" id="progress"></p>
 <label for="paste">Redacted award text</label>
-<textarea id="paste" rows="8" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
+<textarea id="paste" rows="5" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
 <p id="warning" role="alert"></p>
-<div class="row"><button id="sample">Use example</button><button id="back">Cancel</button><button class="primary" id="parse">Review</button></div>
+<div class="row"><button id="sample">Try text</button><button id="back">Cancel</button><button class="primary" id="parse">Review</button></div>
 </dialog>
 <dialog id="mail" aria-labelledby="mailTitle">
 <small>EDITABLE TEMPLATE</small><h2 id="mailTitle">Ask about financial aid</h2>
