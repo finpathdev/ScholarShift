@@ -1,7 +1,7 @@
 'use strict';
 
 // Only one dollar amount on a labeled annual line is eligible for import.
-function readAward(text) {
+function readAward(text, flags = []) {
   const fields = {};
   let skipped = 0;
   const categories = [
@@ -17,6 +17,11 @@ function readAward(text) {
     if (matches.length !== 1 || dollars.length !== 1 ||
         /loan|work.study|semester|monthly|quarter|term|total|subtotal|fall|spring|summer|winter|per credit|up to|estimated aid|\(|-\s*\$/i.test(line) ||
         /\d|\$/.test(line.replace(dollars[0], ''))) {
+      const reason = /loan|work.study/i.test(line) ? 'Excluded financing' :
+        dollars.length>1 ? 'Multiple amounts — verify the annual total' :
+        /gpa|renew|credits?/i.test(line) ? 'Verify amount and renewal terms' :
+        'Check manually';
+      flags.push({line:line.trim(),reason});
       skipped++;
       continue;
     }

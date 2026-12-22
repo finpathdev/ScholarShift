@@ -53,3 +53,13 @@ test('zero rate and limited final payment',()=>{
 test('no loan means no payments',()=>{
   assert.deepEqual(schedule(repayment([0],0,6,10),6,10,100),{balances:[0],months:0,payment:0,interest:0});
 });
+
+test('review separates ambiguous rows and financing from accepted costs',()=>{
+  const flags=[];
+  const result=readAward('Tuition $11,000 $11,000 $22,000\nHousing $12,000\nMerit scholarship $6,000 renewable with 3.0 GPA\nLoan $5,500',flags);
+  assert.deepEqual(result.fields,{living:12000});
+  assert.equal(flags.length,3);
+  assert.match(flags[0].reason,/Multiple/);
+  assert.match(flags[1].reason,/renewal/);
+  assert.match(flags[2].reason,/financing/);
+});

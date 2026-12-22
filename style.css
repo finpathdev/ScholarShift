@@ -305,3 +305,7 @@ nav strong{font-size:19px}
 }
 @media(max-width:480px){#installLink{font-size:12px;padding:9px 8px}#installLink svg{display:none}nav{gap:5px}nav strong{font-size:16px}nav strong svg{width:29px}}
 @media(max-width:350px){nav strong svg{display:none}nav strong{font-size:14px}#theme,#menu{width:31px}}
+
+#flags{margin:10px 0}
+#flagList{padding-left:24px;max-height:145px;overflow:auto;font-size:13px;overflow-wrap:anywhere}
+#flagList li{margin:8px 0}

@@ -224,6 +224,8 @@ function refresh(){
 }
 function edit(i, imported){
   starting = false;
+  $('flags').hidden = !imported || !$('flagList').childElementCount;
+  $('flags').open = !$('flags').hidden;
   $('review').hidden = !imported;
   editing = i;
   const offer = imported || offers[i] || {school:'',tuition:'',living:'',grant:0,scholarship:0,years:4};
@@ -310,12 +312,21 @@ $('sample').onclick = () => {
 $('back').onclick = () => {
   $('letter').dispatchEvent(new Event('close'));
   $('paste').value = '';
+  $('flagList').replaceChildren();
   $('warning').textContent = '';
   updateClues();
 };
 $('parse').onclick = () => {
-  const {fields, skipped} = readAward($('paste').value);
-  if (!Object.keys(fields).length) {
+  const flags=[];
+  const {fields, skipped} = readAward($('paste').value,flags);
+  $('flagList').replaceChildren(...flags.map(({line,reason})=>{
+    const item=document.createElement('li');
+    const label=document.createElement('strong');
+    label.textContent=reason;
+    item.append(label,document.createElement('br'),line);
+    return item;
+  }));
+  if (!Object.keys(fields).length && !flags.length) {
     $('warning').textContent = 'No annual amounts recognized. Try the example or enter an offer manually.';
     return;
   }
