@@ -41,3 +41,9 @@ The editable request uses a local template. Nothing is emailed. Report opens a p
 Use Import letter → Try PDF or Try image. The examples generate fictional files in memory. PDF.js reads selectable text on up to five pages. For scans, use a clear cropped PNG or JPEG of the annual award table. Tesseract.js runs English optical character recognition locally. This requires an internet connection to load libraries, worker code and language data from jsDelivr. The app does not upload documents. Redact personal information before use. Paste text if scripts are unavailable.
 
 Check every digit and remove duplicated subtotals before continuing. Text extraction can misread columns, dollar signs or digits. Award categorization still uses label matching. Codex generated the new landing page, illustration, reader integration and fictional samples. Libraries include Mozilla PDF.js and Tesseract.js (Apache-2.0).
+
+## Explore the comparison
+
+Choose a year or select a bar for an annual breakdown. Open Payoff simulator to compare a standard payment with a monthly overpayment. Choose the school, adjust the extra amount, then play or scrub the timeline. The report includes the selected payoff scenario. Monthly interest is computed on the outstanding balance before payment. The last payment is capped at the remaining balance plus interest. Verify how your servicer applies extra funds. See [CFPB guidance](https://www.consumerfinance.gov/ask-cfpb/can-i-make-additional-payments-on-my-student-loan-en-607/).
+
+Codex implemented the interactive charts, animation and related tests.

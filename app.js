@@ -10,6 +10,110 @@ const examples = [
 const dialog = $('editorDialog');
 const form = $('editor');
 let offers = examples.slice();
+
+let activeYear = 0;
+let playback = null;
+let plans;
+const rounded = value => money(Math.round(value));
+function selectYear(index) {
+  activeYear = index;
+  $('yearLabel').textContent = 'Year '+(index+1);
+  [...$('years').children].forEach((btn,i)=>{
+    btn.setAttribute('aria-label','Year '+(i+1));
+    btn.setAttribute('aria-pressed', String(i===index));
+    btn.onclick = () => selectYear(i);
+  });
+  document.querySelectorAll('.group').forEach((group,i)=>group.classList.toggle('selected',i===index));
+  $('breakdown').replaceChildren();
+  scenario().forEach((result,i)=>{
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.style.setProperty('--color',colors[i]);
+    const name = document.createElement('span');
+    name.textContent = offers[i].school;
+    const total = document.createElement('b');
+    total.textContent = money(result.annual[index]);
+    row.append(name,total);
+    $('breakdown').append(row);
+  });
+}
+
+function period(months) {
+  if (months===0) return '0 mo';
+  return [months>=12 ? Math.floor(months/12)+' yr' : '',months%12 ? months%12+' mo' : ''].filter(Boolean).join(' ');
+}
+
+function stopPlayback(){
+  clearInterval(playback);
+  playback = null;
+  $('play').textContent = '▶ Play';
+}
+function drawPlan(results) {
+  stopPlayback();
+  const valid = $('financing').checkValidity();
+  $('invalidPlan').hidden = valid;
+  $('simBody').hidden = !valid;
+  if(!valid) { plans = null; return; }
+  const rate = +$('apr').value;
+  const years = +$('term').value;
+  const loan = repayment(results[+$('simSchool').value].annual,+$('cash').value,rate,years);
+  const extra = +$('bonus').value;
+  const normal = schedule(loan,rate,years);
+  const fast = schedule(loan,rate,years,extra);
+  const length = years*12;
+  const x = m => 10+520*m/length;
+  const y = value => 180-168*value/Math.max(1,loan.principal);
+  const path = plan => Array.from({length:length+1},(_,i)=>(i?'L':'M')+x(i)+' '+y(plan.balances[i]||0)).join(' ');
+  plans = {normal,fast,x,y,length};
+  $('basePath').setAttribute('d',path(normal));
+  $('fastPath').setAttribute('d',path(fast));
+  $('area').setAttribute('d',path(fast)+' L10 180Z');
+  $('extraLabel').textContent = money(extra);
+  $('monthlyPlan').textContent = 'Monthly payment rises from '+rounded(normal.payment)+' to '+rounded(fast.payment)+'.';
+  if (!extra || normal.payment===fast.payment) $('monthlyPlan').textContent = 'Monthly payment '+rounded(normal.payment)+'.';
+  $('duration').textContent = loan.principal ? period(fast.months) : 'No debt';
+  $('savings').textContent = loan.principal ? period(normal.months-fast.months)+' and '+rounded(normal.interest-fast.interest)+' interest saved' : 'Annual funds cover this offer.';
+  $('termEnd').textContent = years+' years';
+  $('month').max = length;
+  $('play').disabled = $('month').disabled = !loan.principal;
+  document.querySelectorAll('.presets button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===money(extra))));
+  updateMonth();
+}
+
+function updateMonth(){
+  if (!plans) return;
+  const m = +$('month').value;
+  const {normal,fast,x,y} = plans;
+  $('when').textContent = m ? period(m)+' into repayment' : 'Repayment begins';
+  $('cursor').setAttribute('d','M'+x(m)+' 8V180');
+  for (const [plan,point,label] of [[normal,'basePoint','normalBalance'],[fast,'fastPoint','fastBalance']]){
+    const amount = plan.balances[m] || 0;
+    $(point).setAttribute('cx',x(m));
+    $(point).setAttribute('cy',y(amount));
+    $(label).textContent = rounded(amount);
+  }
+}
+$('play').onclick = () => {
+  if (playback) return stopPlayback();
+  if (+$('month').value===plans.length) $('month').value=0;
+  $('play').textContent='Ⅱ Pause';
+  playback=setInterval(()=>{
+    $('month').value=+$('month').value+1;
+    updateMonth();
+    if (+$('month').value>=plans.length) stopPlayback();
+  },Math.max(35,8000/plans.length));
+};
+$('month').oninput=()=>{stopPlayback();updateMonth();};
+$('simSchool').onchange=$('bonus').oninput=()=>drawPlan(scenario());
+document.querySelectorAll('.presets button').forEach(btn=>btn.onclick=()=>{
+  $('bonus').value=btn.textContent.slice(1);
+  drawPlan(scenario());
+});
+$('jump').onclick=()=>{
+  $('sim').focus({preventScroll:true});
+  $('sim').scrollIntoView({block:'center'});
+};
+
 let editing;
 let starting = false;
 $('start').onclick = () => {
@@ -31,6 +135,7 @@ $('try').onclick = () => {
   offers = examples.slice();
   $('growth').value=0;
   refresh();
+  activeYear = 1;
   $('risk').value='0';
   $('choice').value='0';
   render();
@@ -43,6 +148,7 @@ function render() {
   const results = offers.map((o,i) => project(o,growth,i === risk));
   const lowest = Math.min(...results.map(r => r.total));
   drawPayments(results);
+  drawPlan(results);
   showGap(results);
   $('import').disabled = offers.length >= 4;
   $('add').disabled = offers.length >= 4;
@@ -84,11 +190,17 @@ function render() {
       bar.style.background = colors[i];
       bar.title = offers[i].school+' • '+group.dataset.year+' • '+money(r.annual[year]);
       bar.setAttribute('aria-label',bar.title);
-      bar.setAttribute('role','img');
+      bar.setAttribute('role','button');
+      bar.tabIndex = 0;
+      bar.onclick = () => selectYear(year);
+      bar.onkeydown = e => {
+        if (e.key==='Enter' || e.key===' ') { e.preventDefault(); selectYear(year); }
+      };
       group.append(bar);
     });
     chart.append(group);
   }
+  selectYear(activeYear);
   $('table').replaceChildren(...results.map((r,i)=>{
     const line = document.createElement('p');
     line.textContent = offers[i].school+' — '+r.annual.map((n,j)=>'Y'+(j+1)+' '+money(n)).join(' · ');
@@ -102,6 +214,7 @@ function render() {
 function refresh(){
   $('try').textContent = offers.every(o=>examples.includes(o)) ? 'Try scholarship loss' : 'Test assumptions';
   $('start').textContent = offers.every(o=>examples.includes(o)) ? 'Compare my offers →' : offers.length<4 ? 'Add another college →' : 'View comparison →';
+  $('simSchool').replaceChildren(...offers.map((o,i)=>new Option(o.school,String(i))));
   const choice = $('choice');
   choice.replaceChildren(...offers.map((o,i)=>new Option(o.school, String(i))));
   choice.selectedIndex = offers.length > 1 ? 1 : 0;
@@ -141,6 +254,9 @@ $('print').onclick = showReport;
 $('reset').onclick = () => {
   if(!confirm('Replace all current offers with the three examples?')) return;
   $('financing').reset();
+  activeYear = 0;
+  $('bonus').value=100;
+  $('month').value=36;
   offers = examples.slice();
   $('growth').value = 0;
   refresh();
@@ -278,6 +394,11 @@ function showReport() {
     add('p','Estimated borrowing '+money(loan.principal)+' • Interest '+money(Math.round(loan.interest))+' • Monthly '+money(Math.round(loan.monthly))+' ('+payShare(loan.monthly,salary).toFixed(1)+'% of gross pay).');
     if (r.total>min) add('p','Additional aid to match the lowest total, assuming other aid stays flat — '+money(matchingAid(r.annual,min))+' per year.');
   });
+  if (plans) {
+    const {normal,fast} = plans;
+    add('h3','Payoff scenario • '+offers[+$('simSchool').value].school);
+    add('p',normal.months ? 'With up to '+money(+$('bonus').value)+' extra applied to principal monthly, estimated payoff takes '+period(fast.months)+'. Savings of '+period(normal.months-fast.months)+' and '+rounded(normal.interest-fast.interest)+' in interest compared with standard payments.' : 'No borrowing needed for this offer.');
+  }
   add('p','Estimates only. Annual grants and living costs stay flat. Loans and work-study are excluded from discounts. Each annual shortfall is assumed borrowed without fees or pre-repayment interest. Verify eligibility and award conditions with each college.');
   if (!$('report').open) $('report').showModal();
   return true;

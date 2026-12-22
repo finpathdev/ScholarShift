@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="model.js?v=4"></script>
-<script defer src="finance.js?v=4"></script>
-<script defer src="app.js?v=4"></script>
-<script defer src="reader.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="model.js?v=5"></script>
+<script defer src="finance.js?v=5"></script>
+<script defer src="app.js?v=5"></script>
+<script defer src="reader.js?v=5"></script>
 </head>
 <body>
 <header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong>
-<button id="reset">Reset demo</button><button id="print">Report</button></nav></header>
+<button id="jump" class="jump">Payoff simulator ↗</button><button id="reset">Reset demo</button><button id="print">Report</button></nav></header>
 <main>
 <section class="hero">
 <div class="intro">
@@ -30,6 +30,7 @@
 </defs>
 <circle cx="280" cy="235" r="224" fill="url(#sky)"/>
 <circle cx="374" cy="103" r="50" fill="#ffdf91"/>
+<g class="plane"><path d="M-80 50 Q-10 4 50 45 T164 46" stroke="white" stroke-width="2" stroke-dasharray="6 7" fill="none"/><path d="M162 38l57-18-28 39-7-14z" fill="#fff"/><path d="m184 45 35-25-40 20-3 16z" fill="#8273db"/></g>
 <path d="M63 124h121q-9-19-29-13-28-44-59 1-23-1-33 12M344 152h147q-12-21-39-17-28-35-59 2-33-6-49 15" fill="#fffaf0"/>
 <path d="M145 66q10-4 18 7 5-13 16-12M186 48q7-2 13 5 3-9 12-8M390 66q11-1 15 9 7-9 17-6" fill="none" stroke="#393264" stroke-width="3" stroke-linecap="round"/>
 <path d="M0 268Q47 135 187 208T520 188V338H0" fill="#a2b796"/>
@@ -51,6 +52,8 @@
 <div class="layout">
 <section class="panel"><h2>Yearly net cost</h2><p>After grants and scholarships, before borrowing</p>
 <div id="chart"></div>
+<div id="explore"><div class="row"><b id="yearLabel">Year 1</b><div id="years" aria-label="Choose cost year" role="group"><button>1</button><button>2</button><button>3</button><button>4</button></div></div>
+<div id="breakdown" aria-live="polite"></div></div>
 <details><summary>View exact costs by year</summary><div id="table"></div></details></section>
 <aside class="panel"><small>WHAT IF?</small><h2>Test your assumptions</h2>
 <label for="growth">Annual tuition increase <output id="rate"></output></label>
@@ -77,6 +80,35 @@
 <p id="gross"></p>
 <div id="payments" aria-live="polite"></div>
 <p>Assumes borrowing is available for the full gap. Unused cash does not carry over. Excludes fees and interest before repayment. These are estimates, not loan offers.</p>
+</section>
+<section id="sim" tabindex="-1">
+<div class="simTitle"><div><small>PAYOFF SIMULATOR</small><h2>When could I be debt-free?</h2></div><select id="simSchool" aria-label="Payoff college"></select></div>
+<p id="invalidPlan" hidden>Check the repayment inputs above to view the timeline.</p>
+<div id="simBody">
+<div class="simGrid">
+<div>
+<label for="bonus">Extra per month <output id="extraLabel"></output></label>
+<input type="range" id="bonus" min="0" max="500" step="10" value="100">
+<div class="presets"><button>$0</button><button>$50</button><button>$100</button><button>$250</button></div>
+<p id="monthlyPlan"></p>
+<div id="outcome" aria-live="polite"><span>Paid off in</span><b id="duration"></b><p id="savings"></p></div>
+</div>
+<div class="plot">
+<div class="row"><b id="when"></b><button id="play">▶ Play</button></div>
+<div class="legend"><span>Standard <b id="normalBalance"></b></span><span>With extra <b id="fastBalance"></b></span></div>
+<svg id="curves" viewBox="0 0 540 194" role="img" aria-label="Remaining loan balance over time">
+<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#a9f2c3" stop-opacity=".33"/><stop offset="1" stop-color="#a9f2c3" stop-opacity=".01"/></linearGradient></defs>
+<path d="M10 12H530M10 54H530M10 96H530M10 138H530M10 180H530" stroke="#ffffff26"/>
+<path id="area" fill="url(#wash)"/>
+<path id="basePath" fill="none" stroke="#c1bbff" stroke-width="3" stroke-dasharray="7 5"/>
+<path id="fastPath" fill="none" stroke="#aff4bc" stroke-width="4"/>
+<path id="cursor" stroke="#ffffff99" stroke-width="2"/>
+<circle id="basePoint" fill="#c1bbff" r="6"/><circle id="fastPoint" fill="#aff4bc" r="6"/>
+</svg>
+<input type="range" aria-label="Months since repayment began" id="month" min="0" max="120" value="36">
+<div class="row axis"><span>Start</span><span>Drag to explore</span><span id="termEnd"></span></div>
+</div></div>
+<p class="note">Uses the rate and term above. Assumes extra money goes toward principal each month. Check how your loan servicer applies overpayments.</p></div>
 </section>
 <div class="exports"><button id="download" class="primary">Download report</button><button id="pdf">Print / Save PDF</button></div>
 <footer>Estimates in whole US dollars. Living costs and grants stay flat. Loans and work-study do not reduce net cost. Check renewal terms with each college. Edits stay in this tab until you refresh.</footer>

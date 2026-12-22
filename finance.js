@@ -52,4 +52,22 @@ function matchingAid(annual, target) {
   return low;
 }
 
-if (typeof module !== 'undefined') module.exports = {readAward, repayment, payShare, matchingAid};
+
+// Track end-of-month balances. Cap the last payment at the amount due.
+function schedule(loan, apr, years, extra = 0) {
+  const balances = [loan.principal];
+  const payment = loan.monthly + extra;
+  let interest = 0;
+  let balance = loan.principal;
+  const count = years * 12;
+  for (let n=1; n<=count && balance>0; n++) {
+    const charge = balance * apr / 1200;
+    interest += charge;
+    balance = Math.max(0, balance + charge - payment);
+    if (balance < 0.000001 || n === count) balance = 0;
+    balances.push(balance);
+  }
+  return { balances, interest, months: balances.length-1, payment: Math.min(payment,loan.principal*(1+apr/1200)) };
+}
+
+if (typeof module !== 'undefined') module.exports = {readAward, repayment, payShare, matchingAid, schedule};

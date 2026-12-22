@@ -28,3 +28,28 @@ test('lost scholarship changes match amount', () => {
 });
 test('discount cannot exceed a year’s costs', () => assert.equal(matchingAid([0,100,100,100],100),67));
 test('fully covered target', () => assert.equal(matchingAid([0,1,20,35],0),35));
+
+const {schedule} = require('./finance');
+test('regular timeline agrees with fixed-rate estimate',()=>{
+  for (const rate of [0, 0.01, 6, 12, 40]) {
+    const loan = repayment([56000],0,rate,10);
+    const plan = schedule(loan,rate,10);
+    assert.equal(plan.months,120);
+    assert.ok(Math.abs(plan.interest-loan.interest)<0.01);
+    assert.equal(plan.balances.at(-1),0);
+  }
+});
+test('extra payments cut duration and interest',()=>{
+  const loan = repayment([20000],0,6,10);
+  const plan = schedule(loan,6,10,100);
+  assert.equal(plan.months,75);
+  assert.ok(plan.interest<loan.interest);
+  assert.ok(plan.balances.every((value,i,arr)=>!i || value<arr[i-1]));
+});
+test('zero rate and limited final payment',()=>{
+  assert.equal(schedule(repayment([12000],0,0,10),0,10,100).months,60);
+  assert.equal(schedule(repayment([20],0,0,10),0,10,100).payment,20);
+});
+test('no loan means no payments',()=>{
+  assert.deepEqual(schedule(repayment([0],0,6,10),6,10,100),{balances:[0],months:0,payment:0,interest:0});
+});
