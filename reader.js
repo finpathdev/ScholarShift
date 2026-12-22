@@ -61,7 +61,7 @@ async function recognize(file,id) {
 }
 
 function lockScan(busy) {
-  for (const control of [scanFile,$('sample'),$('parse'),$('paste'),$('imageDemo'),$('pdfDemo')]) control.disabled = busy;
+  for (const control of [scanFile,$('sample'),$('parse'),$('paste'),$('imageDemo'),$('pdfDemo')]) control.disabled = busy || (control===$('parse') && offers.length>=4);
 }
 
 async function scan(file) {
@@ -86,6 +86,7 @@ async function scan(file) {
     if (!result.trim()) throw new RangeError('No text detected. Try a clearer image or paste the text.');
     if (result.length>15000) throw new RangeError('Select a shorter section of the letter or paste only the cost table.');
     $('paste').value = result.trim();
+    updateClues();
     $('progress').textContent = 'Check the numbers and remove totals or duplicate lines before review.';
   } catch(error) {
     if (id===scanId) $('progress').textContent = error instanceof RangeError ? error.message :

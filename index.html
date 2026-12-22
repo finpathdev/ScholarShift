@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="model.js?v=5"></script>
-<script defer src="finance.js?v=5"></script>
-<script defer src="app.js?v=5"></script>
-<script defer src="reader.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="model.js?v=6"></script>
+<script defer src="finance.js?v=6"></script>
+<script defer src="pages.js?v=6"></script>
+<script defer src="app.js?v=6"></script>
+<script defer src="reader.js?v=6"></script>
 </head>
 <body>
-<header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong>
-<button id="jump" class="jump">Payoff simulator ↗</button><button id="reset">Reset demo</button><button id="print">Report</button></nav></header>
+<header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
+<div id="links"><a href="#home">Home</a><a href="#compare">Compare</a><a href="#scanner">Scanner</a><a href="#simulator">Simulator</a><a href="#careers">Careers</a><a href="#aid">Financial Aid</a><a href="#reports">Reports</a></div>
+<button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav></header>
 <main>
+<section class="page" id="home" tabindex="-1">
 <section class="hero">
 <div class="intro">
 <small>COLLEGE COST PLANNER</small>
@@ -47,6 +50,9 @@
 <g color="#163f50"><use href="#pine" transform="translate(43 299) scale(1.27)"/><use href="#pine" transform="translate(499 291) scale(1.39)"/><use href="#pine" x="406" y="298"/></g>
 <path d="M0 283q68-42 113 16 35-19 63 39H0M520 268q-60 2-77 39-55-16-80 31h157" fill="#285654"/>
 </svg></section>
+<div class="tiles"><a href="#scanner"><span>↥</span><h2>Scan a letter</h2><p>Review aid from a PDF or screenshot.</p></a><a href="#simulator"><span>◷</span><h2>Play out repayment</h2><p>See how far an extra $100 goes.</p></a><a href="#careers"><span>↗</span><h2>Explore careers</h2><p>Compare six paths with your own salary estimate.</p></a></div>
+</section>
+<section class="page" id="compare" tabindex="-1" hidden>
 <div class="row" id="comparison"><div><small id="status">FICTIONAL EXAMPLES</small><h2>Compare college offers</h2></div><div class="actions"><button id="import">Import letter</button><button class="primary" id="add">＋ Add offer</button></div></div>
 <section id="offers" aria-label="College offers"></section>
 <div class="layout">
@@ -61,12 +67,24 @@
 <label for="risk">Scholarship ends after year one</label><select id="risk"></select>
 <div id="insight" aria-live="polite"></div></aside>
 </div>
-<section class="match">
-<div><small>NEGOTIATING AID</small><h2>What would close the gap?</h2>
-<label for="choice">College to compare</label><select id="choice"></select></div>
-<div aria-live="polite"><strong id="target"></strong><p id="reason"></p></div>
-<button id="draft">Draft an email ↗</button>
+<div class="exports"><button id="reset">Reset demo</button><a class="next" href="#aid">Review financial aid →</a></div>
 </section>
+<section class="page" id="scanner" tabindex="-1" hidden>
+<div class="split"><section id="letter" class="panel"><small>PROCESSED IN THIS TAB</small>
+<h2 id="letterTitle">Import an aid letter</h2>
+<p>Remove personal details first. Paste one annual item per line with a dollar sign. Leave out totals. This tool adds amounts in the same category together.</p>
+<label for="upload">PDF with text, PNG or JPEG · up to 8 MB</label>
+<input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg">
+<p>Readers download from jsDelivr. Your file is read on this device. Use a redacted copy.</p>
+<div class="samples"><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button></div>
+<p role="status" id="progress"></p>
+<label for="paste">Redacted award text</label>
+<textarea id="paste" rows="5" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
+<p id="warning" role="alert"></p>
+<div class="row"><button id="sample">Try text</button><button id="back">Clear</button><button class="primary" id="parse">Review</button></div>
+</section><aside class="panel"><small>BEFORE YOU SAVE</small><h2>Check the fine print</h2><p>Use annual amounts. Verify each digit and remove duplicate totals. Loans and work-study stay separate from grants.</p><h3>Renewal clues</h3><p id="clues" aria-live="polite"></p><a href="#compare">Back to comparison →</a></aside></div>
+</section>
+<section class="page" id="simulator" tabindex="-1" hidden>
 <section class="panel debt">
 <small>AFTER GRADUATION</small>
 <h2>What could I pay each month?</h2>
@@ -110,7 +128,28 @@
 </div></div>
 <p class="note">Uses the rate and term above. Assumes extra money goes toward principal each month. Check how your loan servicer applies overpayments.</p></div>
 </section>
-<div class="exports"><button id="download" class="primary">Download report</button><button id="pdf">Print / Save PDF</button></div>
+<div class="exports"><a class="next" href="#careers">Compare career outcomes →</a></div>
+</section>
+<section class="page" id="careers" tabindex="-1" hidden>
+<small>CAREER EXPLORER</small><h1>Could this degree pay off?</h1><p>Select a career for context. Use your own assumptions to compare earnings against college costs.</p>
+<div id="jobs"></div><div class="panel"><h2 id="occupation"></h2><p id="benchmark"></p><a id="source" target="_blank" rel="noopener">View U.S. Bureau of Labor Statistics data ↗</a>
+<div class="inputs"><label>Expected annual pay after college ($)<input id="graduate" type="number" min="1" max="9999999" value="75000" required></label><label>Annual pay without college ($)<input id="alternative" type="number" min="0" max="9999999" value="40000" required></label><label>Years after graduation <output id="horizonLabel">10</output><input id="horizon" type="range" min="1" max="30" value="10"></label></div>
+<button id="applySalary">Use estimated pay in simulator</button></div>
+<div class="panel outcomes"><h2>Estimated return on investment</h2><div id="roi" aria-live="polite"></div><p>Investment includes four years of net costs and four years of earnings forgone. Return equals additional gross pay after graduation minus investment, divided by investment. Assumes flat pay, no earnings during study and no taxes, loan interest or discounting. Living costs outside college are excluded.</p></div>
+</section>
+<section class="page" id="aid" tabindex="-1" hidden>
+<small>FINANCIAL AID</small><h1>What if an award ends?</h1><p>Compare each scholarship as entered with losing it after year one. Tuition growth follows your comparison.</p><div id="risks" class="tiles"></div><section class="match">
+<div><small>NEGOTIATING AID</small><h2>What would close the gap?</h2>
+<label for="choice">College to compare</label><select id="choice"></select></div>
+<div aria-live="polite"><strong id="target"></strong><p id="reason"></p></div>
+<button id="draft">Draft an email ↗</button>
+</section>
+<p id="aidScenario"></p><div class="exports"><a class="next" href="#reports">See your report →</a></div>
+</section>
+<section class="page" id="reports" tabindex="-1" hidden>
+<div class="row"><h1>Your report</h1><button id="print">Preview</button></div><div class="exports"><button id="download" class="primary">Download report</button><button id="pdf">Print / Save PDF</button></div>
+<div class="panel" id="summary"></div>
+</section>
 <footer>Estimates in whole US dollars. Living costs and grants stay flat. Loans and work-study do not reduce net cost. Check renewal terms with each college. Edits stay in this tab until you refresh.</footer>
 </main>
 <dialog id="editorDialog" aria-labelledby="title"><form id="editor">
@@ -123,20 +162,6 @@
 <label>Years covered<input name="years" type="number" required min="1" max="4"></label>
 <div class="row"><button type="button" id="remove">Remove</button><button type="button" id="cancel">Cancel</button><button class="primary">Save offer</button></div>
 </form></dialog>
-<dialog id="letter" aria-labelledby="letterTitle">
-<small>PROCESSED IN THIS TAB</small>
-<h2 id="letterTitle">Import an aid letter</h2>
-<p>Remove personal details first. Paste one annual item per line with a dollar sign. Leave out totals. This tool adds amounts in the same category together.</p>
-<label for="upload">PDF with text, PNG or JPEG · up to 8 MB</label>
-<input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg">
-<p>Readers download from jsDelivr. Your file is read on this device. Use a redacted copy.</p>
-<div class="samples"><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button></div>
-<p role="status" id="progress"></p>
-<label for="paste">Redacted award text</label>
-<textarea id="paste" rows="5" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
-<p id="warning" role="alert"></p>
-<div class="row"><button id="sample">Try text</button><button id="back">Cancel</button><button class="primary" id="parse">Review</button></div>
-</dialog>
 <dialog id="mail" aria-labelledby="mailTitle">
 <small>EDITABLE TEMPLATE</small><h2 id="mailTitle">Ask about financial aid</h2>
 <p>Verify your figures and replace the placeholders before sharing. Nothing is sent from this page.</p>

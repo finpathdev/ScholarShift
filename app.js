@@ -109,11 +109,6 @@ document.querySelectorAll('.presets button').forEach(btn=>btn.onclick=()=>{
   $('bonus').value=btn.textContent.slice(1);
   drawPlan(scenario());
 });
-$('jump').onclick=()=>{
-  $('sim').focus({preventScroll:true});
-  $('sim').scrollIntoView({block:'center'});
-};
-
 let editing;
 let starting = false;
 $('start').onclick = () => {
@@ -124,12 +119,11 @@ $('start').onclick = () => {
     $('review').hidden = false;
     $('review').textContent = 'Saving removes the fictional examples. You can add more colleges next.';
   } else if (offers.length<4) edit(offers.length);
-  else $('comparison').scrollIntoView();
+  else location.hash='compare';
 };
 $('try').onclick = () => {
   if (!offers.every(o=>examples.includes(o))) {
-    $('risk').focus();
-    $('risk').scrollIntoView({block:'center'});
+    location.hash='compare';
     return;
   }
   offers = examples.slice();
@@ -139,7 +133,7 @@ $('try').onclick = () => {
   $('risk').value='0';
   $('choice').value='0';
   render();
-  $('comparison').scrollIntoView();
+  location.hash='compare';
 };
 function render() {
   const growth = Number($('growth').value);
@@ -245,7 +239,9 @@ form.onsubmit = event => {
   if (starting) offers = [data];
   else offers[editing] = data;
   dialog.close();
+  if(location.hash==='#scanner') $('back').click();
   refresh();
+  location.hash='compare';
 };
 $('remove').onclick = () => { offers.splice(editing,1); dialog.close(); refresh(); };
 $('cancel').onclick = () => dialog.close();
@@ -301,7 +297,7 @@ $('financing').oninput = render;
 $('financing').onsubmit = event => event.preventDefault();
 $('import').onclick = () => {
   $('warning').textContent = '';
-  $('letter').showModal();
+  location.hash='scanner';
 };
 $('sample').onclick = () => {
   $('paste').value = [
@@ -309,18 +305,25 @@ $('sample').onclick = () => {
     'Books $900','State grant $4,000','Merit scholarship $8,000',
     'Direct loan $5,500','Work-study $2,000'
   ].join('\n');
+  updateClues();
 };
-$('back').onclick = () => $('letter').close();
-$('letter').onclose = () => { $('paste').value = ''; };
+$('back').onclick = () => {
+  $('letter').dispatchEvent(new Event('close'));
+  $('paste').value = '';
+  $('warning').textContent = '';
+  updateClues();
+};
 $('parse').onclick = () => {
   const {fields, skipped} = readAward($('paste').value);
   if (!Object.keys(fields).length) {
     $('warning').textContent = 'No annual amounts recognized. Try the example or enter an offer manually.';
     return;
   }
-  $('letter').close();
+  if(offers.length>=4) return;
   $('review').textContent = 'Skipped '+skipped+' lines. Loans and work-study are excluded. Check every amount, enter zero where appropriate and verify renewal years. Scholarships default to one year.';
   edit(offers.length,{school:'', tuition:'',living:'',grant:'',scholarship:'',years:1,...fields});
+  starting=offers.every(o=>examples.includes(o));
+  if(starting) $('review').textContent+=' Saving replaces fictional examples.';
 };
 
 function scenario() {
@@ -367,7 +370,7 @@ $('copy').onclick = async () => {
   }
 };
 
-function showReport() {
+function showReport(open=true) {
   if (!$('financing').reportValidity()) return false;
   const paper = $('paper');
   paper.replaceChildren();
@@ -400,7 +403,7 @@ function showReport() {
     add('p',normal.months ? 'With up to '+money(+$('bonus').value)+' extra applied to principal monthly, estimated payoff takes '+period(fast.months)+'. Savings of '+period(normal.months-fast.months)+' and '+rounded(normal.interest-fast.interest)+' in interest compared with standard payments.' : 'No borrowing needed for this offer.');
   }
   add('p','Estimates only. Annual grants and living costs stay flat. Loans and work-study are excluded from discounts. Each annual shortfall is assumed borrowed without fees or pre-repayment interest. Verify eligibility and award conditions with each college.');
-  if (!$('report').open) $('report').showModal();
+  if (open && !$('report').open) $('report').showModal();
   return true;
 }
 $('closeReport').onclick = () => $('report').close();
@@ -416,3 +419,5 @@ $('save').onclick = () => {
 $('printReport').onclick = () => window.print();
 $('download').onclick = () => { if(showReport()) $('save').click(); };
 $('pdf').onclick = () => { if(showReport()) window.print(); };
+
+setupPages();

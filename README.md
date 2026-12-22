@@ -2,7 +2,7 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js`.
 
 ## Try the demo
 
@@ -47,3 +47,9 @@ Check every digit and remove duplicated subtotals before continuing. Text extrac
 Choose a year or select a bar for an annual breakdown. Open Payoff simulator to compare a standard payment with a monthly overpayment. Choose the school, adjust the extra amount, then play or scrub the timeline. The report includes the selected payoff scenario. Monthly interest is computed on the outstanding balance before payment. The last payment is capped at the remaining balance plus interest. Verify how your servicer applies extra funds. See [CFPB guidance](https://www.consumerfinance.gov/ask-cfpb/can-i-make-additional-payments-on-my-student-loan-en-607/).
 
 Codex implemented the interactive charts, animation and related tests.
+
+## Navigation and career assumptions
+
+The seven hash routes run on GitHub Pages and share the current comparison while the tab stays open. Refresh resets offers. The color theme alone is saved locally. The scanner displays potential renewal conditions using local keyword matching. Always verify the terms with the college.
+
+Careers links to six BLS Occupational Outlook Handbook pages with May 2025 U.S. median wages. These are context for a separate user-entered pay scenario. The simple return calculation includes the four-year net cost and four years of forgone pay. It excludes taxes, earnings during study, loan interest, discounting and expenses outside college. Codex implemented the navigation, theme, risk and career features and tests.
