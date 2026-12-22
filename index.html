@@ -11,7 +11,7 @@
 </head>
 <body>
 <header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong>
-<button id="reset">Reset demo</button><button id="print">Print</button></nav></header>
+<button id="reset">Reset demo</button><button id="print">Report</button></nav></header>
 <main>
 <div class="row"><div><small id="status">FICTIONAL EXAMPLES</small><h1>Compare college offers</h1></div><div class="actions"><button id="import">Import letter</button><button class="primary" id="add">＋ Add offer</button></div></div>
 <section id="offers" aria-label="College offers"></section>
@@ -25,6 +25,12 @@
 <label for="risk">Scholarship ends after year one</label><select id="risk"></select>
 <div id="insight" aria-live="polite"></div></aside>
 </div>
+<section class="match">
+<div><small>NEGOTIATING AID</small><h2>What would close the gap?</h2>
+<label for="choice">College to compare</label><select id="choice"></select></div>
+<div aria-live="polite"><strong id="target"></strong><p id="reason"></p></div>
+<button id="draft">Draft an email ↗</button>
+</section>
 <section class="panel debt">
 <small>AFTER GRADUATION</small>
 <h2>What could I pay each month?</h2>
@@ -33,10 +39,13 @@
 <label>Available each year ($)<input id="cash" type="number" min="0" max="999999" required value="12000"></label>
 <label>Fixed annual interest (%)<input id="apr" type="number" min="0" max="40" step="0.01" required value="6"></label>
 <label>Repayment period<select id="term"><option value="5">5 years</option><option value="10" selected>10 years</option><option value="15">15 years</option><option value="20">20 years</option></select></label>
+<label>Starting salary ($/year)<input id="salary" type="number" min="1" max="9999999" required value="75000"></label>
 </form>
+<p id="gross"></p>
 <div id="payments" aria-live="polite"></div>
 <p>Assumes borrowing is available for the full gap. Unused cash does not carry over. Excludes fees and interest before repayment. These are estimates, not loan offers.</p>
 </section>
+<div class="exports"><button id="download" class="primary">Download report</button><button id="pdf">Print / Save PDF</button></div>
 <footer>Estimates in whole US dollars. Living costs and grants stay flat. Loans and work-study do not reduce net cost. Check renewal terms with each college. Edits stay in this tab until you refresh.</footer>
 </main>
 <dialog id="editorDialog" aria-labelledby="title"><form id="editor">
@@ -58,4 +67,12 @@
 <p id="warning" role="alert"></p>
 <div class="row"><button id="sample">Use example</button><button id="back">Cancel</button><button class="primary" id="parse">Review</button></div>
 </dialog>
+<dialog id="mail" aria-labelledby="mailTitle">
+<small>EDITABLE TEMPLATE</small><h2 id="mailTitle">Ask about financial aid</h2>
+<p>Verify your figures and replace the placeholders before sharing. Nothing is sent from this page.</p>
+<label for="message">Email draft</label><textarea id="message" rows="12"></textarea>
+<div class="row"><button id="closeMail">Close</button><button class="primary" id="copy">Copy draft</button></div>
+</dialog>
+<dialog id="report" aria-labelledby="reportTitle"><div id="paper"></div>
+<div class="row"><button id="closeReport">Close</button><button id="save">Download HTML</button><button class="primary" id="printReport">Print / Save PDF</button></div></dialog>
 </body></html>

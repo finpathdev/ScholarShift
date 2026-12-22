@@ -80,3 +80,31 @@ main>.row{align-items:start;flex-direction:column}
 #payments b{font-size:15px}
 }
 @media print{.actions{display:none}.debt{break-inside:auto}}
+
+.match{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:30px;background:#26244e;color:white;padding:26px;border-radius:19px;margin-top:24px;overflow-wrap:anywhere}
+.match>div{min-width:0}
+.match small{color:#c8f598}
+.match strong{font-size:25px;letter-spacing:-.6px}
+.match select{color:#22233e}
+.match p{color:#e0def6}
+.match label{margin-top:9px}
+.match button{background:#c8f598;color:#1f283b;border:none}
+#payments .share{grid-column:1/-1;display:flex;align-items:center;gap:16px;color:#404465;font-size:13px}
+.share:before{content:"";flex:1;height:8px;border-radius:10px;background:linear-gradient(to right,var(--color) var(--width),#eceef5 var(--width))}
+#financing{align-items:end}
+#financing input:invalid{border-color:#b13838}
+.exports{display:flex;justify-content:center;margin:24px 0;gap:10px}
+#report{width:min(94%,740px)}
+#paper p{margin:6px 0}
+#paper h3{border-top:1px solid #dadcea;padding-top:12px;margin:12px 0 5px;color:#5141be}
+#report .row{margin-top:20px;flex-wrap:wrap}
+@media(max-width:850px){.match{grid-template-columns:1fr;gap:15px;padding:20px}#financing{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#financing{display:block}}
+@media print{
+body:has(#report[open])> :not(#report){display:none}
+body:has(#report[open]),html:has(#report[open]){overflow:visible!important;height:auto}
+#report[open]{display:block;position:static;max-height:none;max-width:none;width:100%;overflow:visible;padding:0;border:none;box-shadow:none}
+#report::backdrop{background:transparent}
+#paper p{font-size:10pt;margin:3px 0;color:#222}
+#paper h3{font-size:12pt;break-after:avoid}
+}

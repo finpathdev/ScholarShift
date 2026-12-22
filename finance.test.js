@@ -18,3 +18,13 @@ test('standard fixed payment', () => {
   assert.equal(result.interest.toFixed(2),'3322.46');
 });
 test('fully covered cost', () => assert.equal(repayment([10000],10000,6,10).monthly,0));
+
+const { payShare, matchingAid } = require('./finance');
+test('payment as a share of gross monthly pay', () => assert.equal(payShare(500,60000),10));
+test('zero salary has no meaningful ratio', () => assert.equal(payShare(200,0),null));
+test('lost scholarship changes match amount', () => {
+  assert.equal(matchingAid([17000,17000,17000,17000],80000),0);
+  assert.equal(matchingAid([17000,29000,29000,29000],80000),6000);
+});
+test('discount cannot exceed a year’s costs', () => assert.equal(matchingAid([0,100,100,100],100),67));
+test('fully covered target', () => assert.equal(matchingAid([0,1,20,35],0),35));

@@ -18,6 +18,7 @@ function render() {
   const results = offers.map((o,i) => project(o,growth,i === risk));
   const lowest = Math.min(...results.map(r => r.total));
   drawPayments(results);
+  showGap(results);
   $('import').disabled = offers.length >= 4;
   $('add').disabled = offers.length >= 4;
   $('add').textContent = offers.length >= 4 ? '4 offer limit' : '＋ Add offer';
@@ -74,6 +75,9 @@ function render() {
     winners.join(' and ')+(winners.length>1?' tie at ':' has the lowest total at ')+money(lowest)+'.';
 }
 function refresh(){
+  const choice = $('choice');
+  choice.replaceChildren(...offers.map((o,i)=>new Option(o.school, String(i))));
+  choice.selectedIndex = offers.length > 1 ? 1 : 0;
   const select = $('risk');
   select.replaceChildren(new Option('Keep awards as entered','-1'));
   offers.forEach((o,i)=>{
@@ -104,7 +108,7 @@ form.onsubmit = event => {
 $('remove').onclick = () => { offers.splice(editing,1); dialog.close(); refresh(); };
 $('cancel').onclick = () => dialog.close();
 $('add').onclick = () => edit(offers.length);
-$('print').onclick = () => window.print();
+$('print').onclick = showReport;
 $('reset').onclick = () => {
   if(!confirm('Replace all current offers with the three examples?')) return;
   $('financing').reset();
@@ -118,8 +122,11 @@ refresh();
 function drawPayments(results) {
   const output = $('payments');
   output.replaceChildren();
-  if (!$('financing').checkValidity()) {
-    output.textContent = 'Enter whole dollars from 0 to 999,999 and an annual rate from 0 to 40% with up to two decimals.';
+  const valid = $('financing').checkValidity();
+  const salary = +$('salary').value;
+  $('gross').textContent = valid ? money(Math.round(salary/12))+' gross monthly pay before taxes and deductions. Salary is an example you can change.' : '';
+  if (!valid) {
+    output.textContent = 'Check the highlighted fields. Salary must be positive, annual cash cannot be negative and interest must be 0–40%.';
     return;
   }
   results.forEach((result,i)=>{
@@ -136,6 +143,12 @@ function drawPayments(results) {
       item.append(label,number);
       line.append(item);
     }
+    const share = document.createElement('span');
+    const percent = payShare(loan.monthly,salary);
+    share.textContent = percent.toFixed(1)+'% of gross pay';
+    share.className = 'share';
+    share.style.setProperty('--width', Math.min(100,percent)+'%');
+    line.append(share);
     output.append(line);
   });
 }
@@ -164,3 +177,92 @@ $('parse').onclick = () => {
   $('review').textContent = 'Skipped '+skipped+' lines. Loans and work-study are excluded. Check every amount, enter zero where appropriate and verify renewal years. Scholarships default to one year.';
   edit(offers.length,{school:'', tuition:'',living:'',grant:'',scholarship:'',years:1,...fields});
 };
+
+function scenario() {
+  return offers.map((o,i)=>project(o,+$('growth').value,String(i)===$('risk').value));
+}
+
+function showGap(results) {
+  const index = +$('choice').value;
+  const min = Math.min(...results.map(r=>r.total));
+  const gap = results[index].total - min;
+  const aid = matchingAid(results[index].annual,min);
+  $('target').textContent = gap ? money(aid)+' per year' : 'Lowest estimated cost';
+  $('reason').textContent = gap
+    ? 'Extra aid needed each year to close a '+money(gap)+' four-year gap with '+offers[results.findIndex(r=>r.total===min)].school+', assuming other aid stays the same.'
+    : (offers.length===1 ? 'Add a second offer to compare costs.' : 'This offer already matches the lowest total. Ask which awards renew.');
+  return aid;
+}
+$('choice').onchange = () => showGap(scenario());
+$('draft').onclick = () => {
+  const results = scenario();
+  const i = +$('choice').value;
+  const aid = showGap(results);
+  const risk = +$('risk').value;
+  const assumption = risk>=0 ? ' This scenario assumes the scholarship at '+offers[risk].school+' ends after the first year.' : '';
+  $('message').value = [
+    'Subject: Financial aid review for [student name]',
+    'Dear '+offers[i].school+' Financial Aid Office,',
+    'I’m comparing my college options. I estimate my four-year net cost at '+offers[i].school+' would be '+money(results[i].total)+' with '+$('growth').value+'% annual tuition growth.'+assumption,
+    aid ? 'I estimate that an additional '+money(aid)+' per year would close the gap with my lowest-cost option. Could you tell me whether I can request a review or apply for additional grants or scholarships?' : 'Could you confirm which grants and scholarships renew each year and what conditions I need to meet?',
+    'Please let me know about any deadlines and what documentation you need.',
+    'Thank you,\n[Student name]'
+  ].join('\n\n');
+  $('copy').textContent = 'Copy draft';
+  $('mail').showModal();
+};
+$('closeMail').onclick = () => $('mail').close();
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('message').value);
+    $('copy').textContent = 'Copied';
+  } catch {
+    $('message').select();
+    $('copy').textContent = 'Select Copy from your menu';
+  }
+};
+
+function showReport() {
+  if (!$('financing').reportValidity()) return false;
+  const paper = $('paper');
+  paper.replaceChildren();
+  function add(tag,text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    paper.append(node);
+    return node;
+  }
+  add('h2','ScholarShift • College comparison').id = 'reportTitle';
+  add('p',$('status').textContent+' • '+new Date().toLocaleDateString('en-US'));
+  add('p',$('insight').textContent);
+  const risk = +$('risk').value;
+  const salary = +$('salary').value;
+  add('p','Annual tuition growth '+$('growth').value+'%. '+(risk>=0 ? 'Scholarship ends after year one at '+offers[risk].school+'.' : 'Awards follow the entered durations.')+' Annual funds '+money(+$('cash').value)+'. Fixed rate '+$('apr').value+'% over '+$('term').value+' years. Gross salary '+money(salary)+' per year.');
+  const results = scenario();
+  const min = Math.min(...results.map(r=>r.total));
+  results.forEach((r,i)=>{
+    const loan = repayment(r.annual,+$('cash').value,+$('apr').value,+$('term').value);
+    const o = offers[i];
+    add('h3',o.school+' • '+money(r.total));
+    add('p','Tuition and fees '+money(o.tuition)+', living costs '+money(o.living)+', annual grants '+money(o.grant)+', scholarship '+money(o.scholarship)+' for '+(risk===i?1:o.years)+' year(s).');
+    add('p',r.annual.map((n,y)=>'Year '+(y+1)+' '+money(n)).join('  /  '));
+    add('p','Estimated borrowing '+money(loan.principal)+' • Interest '+money(Math.round(loan.interest))+' • Monthly '+money(Math.round(loan.monthly))+' ('+payShare(loan.monthly,salary).toFixed(1)+'% of gross pay).');
+    if (r.total>min) add('p','Additional aid to match the lowest total, assuming other aid stays flat — '+money(matchingAid(r.annual,min))+' per year.');
+  });
+  add('p','Estimates only. Annual grants and living costs stay flat. Loans and work-study are excluded from discounts. Each annual shortfall is assumed borrowed without fees or pre-repayment interest. Verify eligibility and award conditions with each college.');
+  if (!$('report').open) $('report').showModal();
+  return true;
+}
+$('closeReport').onclick = () => $('report').close();
+$('save').onclick = () => {
+  const html = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScholarShift comparison</title><style>body{max-width:780px;margin:3% auto;padding:20px;color:#22233e;font:16px/1.5 system-ui;overflow-wrap:anywhere}h3{color:#5141be;border-top:1px solid #ddd;padding-top:14px}p{margin:6px 0}</style><body>'+$('paper').outerHTML+'</body></html>';
+  const url = URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'ScholarShift-report.html';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+$('printReport').onclick = () => window.print();
+$('download').onclick = () => { if(showReport()) $('save').click(); };
+$('pdf').onclick = () => { if(showReport()) window.print(); };

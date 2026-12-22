@@ -34,4 +34,22 @@ function repayment(annual, contribution, rate, years) {
   return {principal, monthly, interest: r ? Math.max(0, monthly * months - principal) : 0};
 }
 
-if (typeof module !== 'undefined') module.exports = {readAward, repayment};
+function payShare(monthly, salary) {
+  return salary > 0 ? monthly * 1200 / salary : null;
+}
+
+// Find the smallest whole-dollar annual award that brings costs down to the target.
+// Unused aid cannot roll forward to cover a more expensive year.
+function matchingAid(annual, target) {
+  let low = 0;
+  let high = Math.max(...annual);
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    const net = annual.reduce((sum, n) => sum + Math.max(0, n - mid), 0);
+    if (net <= target) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}
+
+if (typeof module !== 'undefined') module.exports = {readAward, repayment, payShare, matchingAid};

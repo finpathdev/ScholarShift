@@ -29,3 +29,9 @@ Set an annual contribution, fixed interest rate and repayment term. Each year's 
 Background reading from [Federal Student Aid](https://studentaid.gov/articles/evaluating-financial-aid-offers/) and the [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/ask-cfpb/what-are-the-interest-rates-on-my-student-loans-en-571/).
 
 Codex also generated the local parser, repayment simulator and related tests.
+
+## Compare pay, request a review and save a report
+
+Change the example gross salary to see how much of each month's pretax pay would go to the estimated payment. This is a hypothetical salary, not a career forecast. Select a college under Negotiating aid. A binary search finds the smallest whole-dollar annual award that would match or beat the lowest four-year estimate. Each year's discount is capped at that year's remaining cost.
+
+The editable request uses a local template. Nothing is emailed. Report opens a preview for printing or saving as a self-contained HTML file. Keep downloaded reports private. ChatGPT / Codex helped implement and test these features.
