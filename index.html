@@ -4,16 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="model.js?v=6"></script>
-<script defer src="finance.js?v=6"></script>
-<script defer src="pages.js?v=6"></script>
-<script defer src="app.js?v=6"></script>
-<script defer src="reader.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="model.js?v=7"></script>
+<script defer src="finance.js?v=7"></script>
+<script defer src="pages.js?v=7"></script>
+<script defer src="app.js?v=7"></script>
+<script defer src="reader.js?v=7"></script>
+<meta name="theme-color" content="#5846da">
+<meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<script defer src="install.js?v=7"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
 <div id="links"><a href="#home">Home</a><a href="#compare">Compare</a><a href="#scanner">Scanner</a><a href="#simulator">Simulator</a><a href="#careers">Careers</a><a href="#aid">Financial Aid</a><a href="#reports">Reports</a></div>
+<button id="installLink"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 13v4h14v-4"/></svg> Install app</button>
 <button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav></header>
 <main>
 <section class="page" id="home" tabindex="-1">
@@ -170,4 +177,21 @@
 </dialog>
 <dialog id="report" aria-labelledby="reportTitle"><div id="paper"></div>
 <div class="row"><button id="closeReport">Close</button><button id="save">Download HTML</button><button class="primary" id="printReport">Print / Save PDF</button></div></dialog>
+<dialog id="installGuide" aria-labelledby="installTitle">
+<small>FREE WEB APP</small>
+<h2 id="installTitle">Install ScholarShift</h2>
+<p>Open ScholarShift from your home screen or desktop. No app store or account needed.</p>
+<button id="nativeInstall" class="primary" hidden>Install on this device</button>
+<ol>
+<li><strong>iPhone or iPad · Safari</strong><p>Tap Share → Add to Home Screen. Turn on Open as Web App if offered, then tap Add.</p></li>
+<li><strong>Android · Chrome</strong><p>Tap ⋮ → Add to Home screen → Install. On some devices, choose Install app directly from the menu.</p></li>
+<li><strong>Computer · Chrome or Edge</strong><p>Choose the install icon in the address bar if available. In Chrome, try ⋮ → Cast, save, and share → Install page as app.</p></li>
+</ol>
+<label for="siteAddress">Inside another app? Copy this link into Safari or Chrome.</label>
+<div class="row"><input id="siteAddress" readonly value="https://finpathdev.github.io/ScholarShift/"><button id="copySite">Copy link</button></div>
+<p id="installNote" role="status"></p>
+<p id="offlineNote">Connect to the internet for first use and file scanning.</p>
+<p>Installing won’t save your offers. Download a report before refreshing or closing.</p>
+<button id="doneInstall" class="primary">Done</button>
+</dialog>
 </body></html>

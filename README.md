@@ -2,7 +2,9 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js`.
+
+[Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Offer details are held in memory. Export before refreshing. When updating the offline shell, bump the cache version and asset URLs together.
 
 ## Try the demo
 
@@ -53,3 +55,15 @@ Codex implemented the interactive charts, animation and related tests.
 The seven hash routes run on GitHub Pages and share the current comparison while the tab stays open. Refresh resets offers. The color theme alone is saved locally. The scanner displays potential renewal conditions using local keyword matching. Always verify the terms with the college.
 
 Careers links to six BLS Occupational Outlook Handbook pages with May 2025 U.S. median wages. These are context for a separate user-entered pay scenario. The simple return calculation includes the four-year net cost and four years of forgone pay. It excludes taxes, earnings during study, loan interest, discounting and expenses outside college. Codex implemented the navigation, theme, risk and career features and tests.
+
+## Suggested 2 minute 30 second demo
+
+- 0:00–0:15 — Start with “Middle/High School division.” Introduce the team and ask whether the cheapest freshman year stays cheapest through graduation.
+- 0:15–0:40 — Show the three fictional offers. Oakridge starts at $68,000 over four years. Choose Try scholarship loss. Explain why three missing $12,000 awards add $36,000 and Cedar State now costs less.
+- 0:40–1:00 — Open Financial Aid. Show the $24,000 gap and $6,000 per year needed to match Cedar State. Explain the aid request is an editable draft.
+- 1:00–1:25 — Open Simulator. Compare standard payments and an extra $100 per month. Explain how the monthly balance changes and which assumptions are adjustable.
+- 1:25–1:50 — Use Scanner with a fictional sample. Show the review step. Explain local text extraction, keyword matching and why loans are excluded. Cancel before saving to keep the original comparison.
+- 1:50–2:15 — Explain a technical decision in your own words. For example, describe why the matching-aid calculation caps discounts at each year's cost. Explain what Codex generated and what you personally designed, tested or changed.
+- 2:15–2:30 — Show the report and the install guide. Mention a limitation and how you would test the tool with students.
+
+Codex helped implement the installation guide, manifest, icons, offline cache and tests, and suggested this demo outline.

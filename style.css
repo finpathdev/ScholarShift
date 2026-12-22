@@ -285,3 +285,23 @@ nav{height:auto;min-height:68px;gap:8px;position:relative}
 .dark .match button{background:#c8f598;color:#1f283b}
 .dark #sim button[aria-pressed=true]{background:#aff4bc;color:#1c1c44}
 }
+
+#installLink{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#5141be;background:#efedff;border-color:#ddd8ff;padding:10px 12px}
+#installLink:hover{background:#ddd7ff}
+#installGuide{width:min(94%,510px);max-height:90dvh}
+#installGuide h2{font-size:26px}
+#installGuide ol{list-style:none;padding:0;margin:14px 0}
+#installGuide li{border-top:1px solid #9395bf4d;padding:10px 0}
+#installGuide p{margin:5px 0}
+#installGuide .row input{min-width:0}
+#installGuide button{white-space:nowrap}
+#installNote:not(:empty){font-weight:700}
+#nativeInstall,#doneInstall{margin-top:12px;width:100%}
+.dark #installLink{color:#e0daff;background:#343159;border-color:#554e90}
+@media(min-width:1001px) and (max-width:1170px){
+#links a{font-size:13px;padding:9px 6px}
+nav{gap:6px}
+nav strong{font-size:19px}
+}
+@media(max-width:480px){#installLink{font-size:12px;padding:9px 8px}#installLink svg{display:none}nav{gap:5px}nav strong{font-size:16px}nav strong svg{width:29px}}
+@media(max-width:350px){nav strong svg{display:none}nav strong{font-size:14px}#theme,#menu{width:31px}}
