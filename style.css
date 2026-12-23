@@ -393,7 +393,7 @@ nav strong{font-size:19px}
 #trialTool #offers{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:6px}
 #trialTool article{padding:10px 12px;margin:0}
 #trialTool article b{font-size:20px;margin:0}
-#trialTool article :is(button,p),#trialTool .match :is(label,button){display:none}
+#trialTool article :is(button,p),#trialTool .match :is(label,button,select){display:none}
 #trialTool .match{display:block;padding:8px;margin:0}
 #trialTool .match h2{font-size:18px}
 #trialTool #payments{margin:0;display:block}
