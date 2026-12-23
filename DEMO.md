@@ -6,9 +6,9 @@ Aim for 2 minutes 30 seconds. Start at https://finpathdev.github.io/ScholarShift
 
 “Middle/High School division. This is ScholarShift. Imagine two colleges send you offers. One looks twelve thousand dollars cheaper, but its biggest scholarship depends on your grades. Would you still choose it if you lost that award?”
 
-## 0:18–0:45 | Open Guided demo, then choose Lose award after year one
+## 0:18–0:45 | Open Guided demo, choose Find the break-even point, then Lose award after year one
 
-“Oakridge starts at sixty-eight thousand dollars over four years. Cedar State costs eighty thousand. Watch what happens if Oakridge’s twelve-thousand-dollar scholarship ends after freshman year. Three missed awards add thirty-six thousand dollars. Now Cedar State costs twenty-four thousand dollars less. The same two letters just led to a different decision.”
+“Oakridge starts at sixty-eight thousand dollars over four years. Cedar State costs eighty thousand. Three funded years put them level. What if the scholarship ends after freshman year? Three missed awards add thirty-six thousand dollars. Now Cedar State costs twenty-four thousand dollars less. The same two letters just led to a different decision.”
 
 ## 0:45–1:06 | Advance through loan payments and monthly budget without changing the defaults
 

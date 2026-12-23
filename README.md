@@ -90,6 +90,10 @@ For a small pilot, invite five students. Count correct, incorrect and skipped an
 
 Codex helped create the test workflow, scoring checks and recording script.
 
+## Find the break-even point
+
+Open Guided demo and choose Find the break-even point. With the sample offers, three funded years tie at $80,000. One year puts Oakridge $24,000 above Cedar State. In Compare, choose any renewable award to check the minimum duration that matches or beats the cheapest alternative. This uses the current tuition growth rate and entered durations independently of the loss toggle. Reports include the threshold and a question for the aid office. Codex helped implement and test this comparison.
+
 ## Explore uncertainty
 
 In Financial Aid, set tuition growth and loss to zero, then raise loss to 100%. The risk simulator runs 1,000 reproducible hypothetical trials using the four-year model. Each school shares the same tuition growth draw each run, with independent scholarship loss draws. Ties count for each school. These are illustrative inputs, not forecasts.

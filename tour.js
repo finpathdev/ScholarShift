@@ -34,7 +34,7 @@ else {
       $(key+'Bar').classList.toggle('negative',n<0);
     }
     const winner=(step===2?oak>cedar:oak<cedar)?'Oakridge':'Cedar State';
-    $('tourFinding').textContent=oak===cedar?'The two offers tie in this scenario.':
+    $('tourFinding').textContent=oak===cedar?(step===0?'At '+years+' funded years, both cost '+money(oak)+'. One fewer year puts Cedar State ahead.':'The two offers tie in this scenario.'):
       winner+(step===2?' leaves ':' costs ')+money(Math.abs(oak-cedar))+[' less over four years.',' less per month.',' more each month.'][step];
   }
   function displayStep(){
@@ -59,6 +59,10 @@ else {
     displayStep();
   };
   $('tourClose').onclick=()=>$('tour').close();
+  $('tourTie').onclick=()=>{
+    const match=renewalPoint(examples.slice(0,2),0).first;
+    if(match){ $('tourYears').value=match.years; updateDemo(); }
+  };
   $('tourLoss').onclick=()=>{ $('tourYears').value=$('tourYears').value==='1'?4:1; updateDemo(); };
   $('tourNext').onclick=()=>{ if(step===2) $('tour').close(); else {step++;displayStep();} };
   $('tourBack').onclick=()=>{step--;displayStep();};

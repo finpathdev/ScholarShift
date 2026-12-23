@@ -397,3 +397,17 @@ nav strong{font-size:19px}
 .outcome p{margin:0}
 .checks{border-left:4px solid #df8735;background:#e7a35319;border-radius:8px;padding:12px;margin:14px 0}
 @media(max-width:640px){.explore .pairs{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.explore .actions button{width:100%}}
+
+#checkpoint{margin-top:20px;overflow-wrap:anywhere}
+.pointHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pointHead label,.pointHead select{max-width:100%;min-width:0;margin:0}
+.pointHead select{display:block;margin-top:4px}
+#checkpoint p{margin-top:10px}
+#pointChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;margin:18px 0 12px}
+#pointChoices button{padding:12px 4px;font-size:14px}
+#pointChoices b{display:block;font-size:16px;margin-top:3px}
+#pointChoices button[aria-pressed=true]{background:#4937b2;color:white;border-color:#4937b2}
+#checkpoint #pointResult{font-weight:700}
+#pointQuestion{padding:14px;border-left:4px solid #28ac96;background:#28ac9615;border-radius:6px}
+#tourTie{width:100%;margin-bottom:8px}
+@media(max-width:540px){#pointChoices{grid-template-columns:repeat(2,minmax(0,1fr))}.pointHead label,.pointHead select{width:100%}}

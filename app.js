@@ -137,6 +137,7 @@ $('try').onclick = () => {
   location.hash='compare';
 };
 function render() {
+  drawRenewal();
   const growth = Number($('growth').value);
   $('rate').textContent = growth + '%';
   const risk = Number($('risk').value || -1);
@@ -207,6 +208,7 @@ function render() {
     winners.join(' and ')+(winners.length>1?' tie at ':' has the lowest total at ')+money(lowest)+'.';
 }
 function refresh(){
+  setupRenewal();
   drawStress();
   $('try').textContent = offers.every(o=>examples.includes(o)) ? 'Try scholarship loss' : 'Test assumptions';
   $('start').textContent = offers.every(o=>examples.includes(o)) ? 'Compare my offers →' : offers.length<4 ? 'Add another college →' : 'View comparison →';
@@ -401,6 +403,14 @@ function showReport(open=true) {
   add('h2','ScholarShift • College comparison').id = 'reportTitle';
   add('p',$('status').textContent+' • '+new Date().toLocaleDateString('en-US'));
   add('p',$('insight').textContent);
+  if(!$('checkpoint').hidden){
+    const check=renewalSummary();
+    add('h3','Scholarship break-even');
+    add('p',check.line+' '+check.reference);
+    add('p','Using original award lengths and '+$('growth').value+'% growth, varying only the selected award. '+check.rows.map(r=>r.years+' yr → '+money(r.total)).join(' · '));
+    add('p',check.question);
+    add('h3','Current comparison');
+  }
   const risk = +$('risk').value;
   const salary = +$('salary').value;
   add('p','Annual tuition growth '+$('growth').value+'%. '+(risk>=0 ? 'Scholarship ends after year one at '+offers[risk].school+'.' : 'Awards follow the entered durations.')+' Annual funds '+money(+$('cash').value)+'. Fixed rate '+$('apr').value+'% over '+$('term').value+' years. Gross salary '+money(salary)+' per year.');

@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=13">
-<script defer src="model.js?v=13"></script>
-<script defer src="finance.js?v=13"></script>
-<script defer src="pages.js?v=13"></script>
-<script defer src="labs.js?v=13"></script>
-<script defer src="explore.js?v=13"></script>
-<script defer src="app.js?v=13"></script>
-<script defer src="reader.js?v=13"></script>
+<link rel="stylesheet" href="style.css?v=14">
+<script defer src="model.js?v=14"></script>
+<script defer src="finance.js?v=14"></script>
+<script defer src="pages.js?v=14"></script>
+<script defer src="labs.js?v=14"></script>
+<script defer src="explore.js?v=14"></script>
+<script defer src="app.js?v=14"></script>
+<script defer src="reader.js?v=14"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=13"></script>
-<script defer src="tour.js?v=13"></script>
-<script defer src="trial.js?v=13"></script>
+<script defer src="install.js?v=14"></script>
+<script defer src="tour.js?v=14"></script>
+<script defer src="trial.js?v=14"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -81,6 +81,15 @@
 <label for="risk">Scholarship ends after year one</label><select id="risk"></select>
 <div id="insight" aria-live="polite"></div></aside>
 </div>
+<section class="panel" id="checkpoint" hidden>
+<div class="pointHead"><div><small>SCHOLARSHIP BREAK-EVEN</small><h2 id="pointTitle"></h2></div>
+<label>Test a scholarship<select id="pointSchool"></select></label></div>
+<p id="pointText"></p>
+<div id="pointChoices" role="group" aria-label="Compare years of scholarship funding"></div>
+<p id="pointResult" role="status"></p>
+<p id="pointQuestion"></p>
+<p class="fine">This separate check uses your tuition growth rate and original award lengths. Only the selected scholarship changes here. The buttons leave your comparison untouched.</p>
+</section>
 <div class="exports"><button id="reset">Reset demo</button><a class="next" href="#aid">Review financial aid →</a></div>
 </section>
 <section class="page" id="scanner" tabindex="-1" hidden>
@@ -249,8 +258,8 @@
 <p id="tourFinding"></p>
 </div>
 <div id="tourAward">
-<label>Years of scholarship coverage <output id="coverage"></output><input id="tourYears" type="range" min="1" max="4" value="4"></label>
-<button id="tourLoss">Lose award after year one</button>
+<label>Years of scholarship coverage <output id="coverage"></output><input aria-label="Years of scholarship coverage" id="tourYears" type="range" min="1" max="4" value="4"></label>
+<button id="tourTie">Find the break-even point</button><button id="tourLoss">Lose award after year one</button>
 </div>
 <div id="tourCash">
 <label>Available each year <output id="funds"></output><input id="tourFunds" type="range" min="0" max="30000" step="1000" value="12000"></label>

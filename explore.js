@@ -177,3 +177,50 @@ function setupSnapshot(){
   });
   handle(status)();
 }
+
+function renewalSummary(){
+  const index=+$('pointSchool').value;
+  const data=renewalPoint(offers,index,+$('growth').value);
+  if(!data)return null;
+  const {first,rows,rivals,benchmark}=data;
+  const o=offers[index];
+  const title=!first?'Even '+o.years+' years of funding leaves a gap':first.years===1?'One year of funding is enough':first.years+' years needed to tie or beat the lowest alternative';
+  const difference=n=>n===0?'Tie':money(Math.abs(n))+(n>0?' more':' less');
+  const line=o.school+' '+(!first?'still costs '+difference(rows.at(-1).gap)+' with the full award':(first.gap===0?'ties':'beats')+' the lowest alternative with '+first.years+' funded year'+(first.years===1?'':'s'))+'.';
+  const reference='Lowest alternative at '+money(benchmark)+' over four years — '+rivals.join(' and ')+'.';
+  const question='Ask '+o.school+' — “Can you confirm the '+money(o.scholarship)+' annual award for '+(first?.years||o.years)+' year'+(first?.years===1?'':'s')+'? What GPA, credit load and deadlines apply?”';
+  return {title,line,reference,question,rows,difference};
+}
+function setupRenewal(){
+  const select=$('pointSchool');
+  select.replaceChildren();
+  offers.forEach((o,i)=>{
+    if(o.scholarship && o.years>1)select.add(new Option(o.school,String(i)));
+  });
+  $('checkpoint').hidden=offers.length<2 || !select.options.length;
+  select.onchange=drawRenewal;
+}
+function drawRenewal(){
+  if($('checkpoint').hidden)return;
+  const {title,line,reference,question,rows,difference}=renewalSummary();
+  $('pointTitle').textContent=title;
+  $('pointText').textContent=line+' '+reference;
+  $('pointQuestion').textContent=question;
+  const container=$('pointChoices');
+  container.replaceChildren();
+  function mark(row){
+    [...container.children].forEach((item,i)=>item.setAttribute('aria-pressed',String(i===row.years-1)));
+    $('pointResult').textContent=row.years+' funded year'+(row.years===1?'':'s')+' → '+money(row.total)+' over four years. '+(row.gap?difference(row.gap)+' than the lowest alternative.':'The offers tie.');
+  }
+  for(const row of rows){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent=row.years+' year'+(row.years===1?'':'s');
+    const delta=document.createElement('b');
+    delta.textContent=difference(row.gap);
+    btn.append(delta);
+    btn.onclick=()=>mark(row);
+    container.append(btn);
+  }
+  mark(rows.find(r=>r.gap<=0)||rows.at(-1));
+}
