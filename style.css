@@ -439,3 +439,27 @@ nav strong{font-size:19px}
 #editorDialog input:user-invalid,#expenses input:invalid{border-color:#c34435}
 #monthlyNote:not([hidden]){font-size:14px;border-left:3px solid #28ac96;padding:7px 10px}
 @media(max-width:440px){#editorDialog{padding:16px}#editorDialog .row button{padding:10px}}
+
+.learnBox{margin:0 0 18px;overflow-wrap:anywhere}
+.learnToggle{padding:8px 14px;font-size:14px;font-weight:650}
+.learnBox .learnToggle[aria-pressed=true]{background:#4937b2;color:white}
+.learnBody{margin-top:9px;padding:14px 16px;border-radius:14px;background:#8273db10;border:1px solid #8888ac40}
+.learnBody p,#trialHelp p{font-size:14px}
+.wordList{display:flex;flex-wrap:wrap;gap:0 15px;margin:6px 0}
+.wordList button,.dark .wordList button{color:#5141be;padding:8px 0;min-height:40px;font-size:14px;font-weight:650;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+.dark .wordList button{color:#cec6ff}
+.wordList button[aria-expanded=true]{text-decoration-thickness:3px}
+.wordList+p:not([hidden]){border-left:3px solid #22a38e;padding:9px 12px;margin:4px 0 12px;background:#22a38e10}
+.learnBody summary{font-weight:650;cursor:pointer;font-size:14px}
+.learnBody details p{margin:12px 0}
+.learnBody input{width:auto;vertical-align:middle}
+.aidDiagram{display:flex;overflow:hidden;border-radius:8px;margin:12px 0}
+.aidDiagram i{height:20px}
+.billLabels{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.billLabels span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.aidDiagram i:nth-child(1),.billLabels span:nth-child(1):before{background:#159581}
+.aidDiagram i:nth-child(2),.billLabels span:nth-child(2):before{background:#8773ec}
+.aidDiagram i:nth-child(3),.billLabels span:nth-child(3):before{background:#e8934c}
+.aidDiagram i:nth-child(4),.billLabels span:nth-child(4):before{background:#438ad1}
+#trialTool #offers article::after{content:'';display:block;height:7px;margin-top:6px;border-radius:5px;background:linear-gradient(to right,var(--color) var(--cost),#8888ac33 var(--cost))}
+@media print{.learnBox{display:none}}

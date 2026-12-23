@@ -80,11 +80,15 @@ Codex helped implement the projections, interface, report and tests.
 
 Open Guided demo on Home to explore the cost, loan and monthly budget consequences of a fictional offer. Demo changes stay separate from your offers. In Scanner, choose Try table. Annual figures are accepted when a recognized Fall / Spring / Annual Total header is present and both terms add up to the total. Review flagged lines and repeated labels manually. Codex helped implement and test these features.
 
+## Beginner mode
+
+Tap an underlined word for its definition. Open the illustrated bill and toggle the scholarship to see why loans still count toward cost. Mode preference stays in this browser. Codex helped build and test the guide and guided retries.
+
 ## Student usability study
 
 [Open the optional test](https://finpathdev.github.io/ScholarShift/?test=1#home) · [Timed recording script](DEMO.md)
 
-Invite volunteers to open the test link in a fresh tab. Ask them to use the fictional examples and work independently. The three tasks measure cost comparison, understanding the aid gap and finding a standard monthly payment. The guided v2 test opens a focused view of each calculator. Hints are optional. Results include hint use and active time, excluding hidden tabs and paused sessions. Treat v1 and v2 as different tests because guidance changed.
+Invite volunteers to open the test link in a fresh tab. Ask them to use the fictional examples and work independently. The three tasks measure cost comparison, understanding the aid gap and finding a standard monthly payment. The guided v3 test opens a focused view of each calculator. Hints are optional. Results include hint use and active time, excluding hidden tabs and paused sessions. Keep v1, v2 and v3 results separate. Version 3 adds definitions, comparison bars and coaching. The score uses first responses. Retry outcomes are reported separately and time includes active attempts. Earlier progress does not transfer.
 
 The browser saves only the task state, answers, timing, hints and rating for resuming within 24 hours of last activity. Expired data is discarded on the next test visit. Participants can clear results or start over. No automatic upload. If storage is blocked, keep the tab open. Ask participants to copy results only if they want to share them.
 

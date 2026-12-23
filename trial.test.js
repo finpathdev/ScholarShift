@@ -17,7 +17,7 @@ test('task answers agree with the financial model',()=>{
 });
 
 const {validTrial}=require('./trial');
-const progress={saved:1000,answers:[1],elapsed:[12],ms:2500,hints:[true,false,false],open:true,rating:null};
+const progress={first:[1],tries:[1,0,0],saved:1000,answers:[1],elapsed:[12],ms:2500,hints:[true,false,false],open:true,rating:null};
 test('interrupted task resumes within one day only',()=>{
   assert.ok(validTrial(progress,2000));
   assert.ok(!validTrial(progress,1000+86400000));
@@ -29,4 +29,26 @@ test('rating and skipped answers can be restored',()=>{
 });
 test('each guided step includes a calculator action and optional hint',()=>{
   for(const task of trialTasks){assert.ok(task.button);assert.ok(task.hint);}
+});
+
+const {recordTry}=require('./trial');
+const {aidExample,meanings,guides}=require('./learn');
+test('retries keep first score and count attempts separately',()=>{
+  const s={first:[],tries:[0,0,0]};
+  assert.equal(recordTry(s,0,0),false);
+  assert.equal(recordTry(s,0,1),true);
+  assert.equal(recordTry(s,1,-1),true);
+  assert.deepEqual(s.first,[0,-1]);
+  assert.deepEqual(s.tries,[2,0,0]);
+});
+test('all guide and task term buttons have definitions',()=>{
+  for(const list of [...Object.values(guides).map(row=>row.slice(1)),...trialTasks.map(t=>t.terms)])
+    for(const term of list) assert.ok(meanings[term],term);
+});
+test('a loan changes cash due now and does not reduce net cost',()=>{
+  for(const award of [0,6000]){
+    const e=aidExample(award);
+    assert.equal(e.net,16000-award);
+    assert.equal(e.cash+e.loan,e.net);
+  }
 });
