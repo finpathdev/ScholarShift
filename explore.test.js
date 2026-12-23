@@ -32,3 +32,11 @@ test('reject malformed snapshots and fields outside offer schema',()=>{
   assert.ok(validOffers([a,b]));
   for(const list of [[],[a,a,a,a,a],[{...a,years:0}],[{...b,letter:'data'}],[{...a,grant:-1}]])assert.ok(!validOffers(list));
 });
+
+test('simulation sliders have accessible names',()=>{
+  const html=require('node:fs').readFileSync('index.html','utf8');
+  for(const id of ['lossRate','growthCap','futureYears']){
+    const tag=html.split('<input ').find(part=>part.split('>')[0].includes('id="'+id+'"'));
+    assert.match(tag.split('>')[0],/aria-label="[^"]+"/);
+  }
+});

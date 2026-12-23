@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=12">
-<script defer src="model.js?v=12"></script>
-<script defer src="finance.js?v=12"></script>
-<script defer src="pages.js?v=12"></script>
-<script defer src="labs.js?v=12"></script>
-<script defer src="explore.js?v=12"></script>
-<script defer src="app.js?v=12"></script>
-<script defer src="reader.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=13">
+<script defer src="model.js?v=13"></script>
+<script defer src="finance.js?v=13"></script>
+<script defer src="pages.js?v=13"></script>
+<script defer src="labs.js?v=13"></script>
+<script defer src="explore.js?v=13"></script>
+<script defer src="app.js?v=13"></script>
+<script defer src="reader.js?v=13"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=12"></script>
-<script defer src="tour.js?v=12"></script>
-<script defer src="trial.js?v=12"></script>
+<script defer src="install.js?v=13"></script>
+<script defer src="tour.js?v=13"></script>
+<script defer src="trial.js?v=13"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -154,7 +154,7 @@
 </div><p class="fine">The deduction percentage is your assumption for taxes and benefits. Figures model the first full repayment month. A negative balance means expenses exceed take-home pay.</p></section>
 <section class="panel explore" id="future"><small>FUTURE LIFE SIMULATOR</small><h2>What could I save after graduation?</h2>
 <p>Adjust salary, rent, other bills or extra payments above to compare the same lifestyle across schools.</p>
-<label>Time after graduation <output id="futureLabel"></output><input id="futureYears" type="range" min="1" max="20" value="5"></label>
+<label>Time after graduation <output id="futureLabel"></output><input aria-label="Time after graduation" id="futureYears" type="range" min="1" max="20" value="5"></label>
 <div id="futureRows" aria-live="polite"></div>
 <details><summary>What counts as savings?</summary><p>Starting from zero, we add monthly take-home pay and subtract bills and loan payments until payoff, then just bills. Income and expenses stay flat. No investment returns or interest on shortfalls. Break-even rent uses the first month’s payment and leaves no savings.</p></details></section>
 <div class="exports"><a class="next" href="#careers">Compare career outcomes →</a></div>
@@ -183,8 +183,8 @@
 <section class="panel explore"><small>SCHOLARSHIP RISK SIMULATOR</small>
 <h2>How often is each college cheapest?</h2>
 <p>Try your own assumptions. This experiment uses the entered award durations independently of the single loss scenario in Compare.</p>
-<div class="pairs"><label>Chance of loss after year one <output id="lossLabel"></output><input type="range" id="lossRate" min="0" max="100" step="5" value="25"></label>
-<label>Maximum annual tuition growth <output id="capLabel"></output><input type="range" id="growthCap" min="0" max="10" step=".5" value="5"></label></div>
+<div class="pairs"><label>Chance of loss after year one <output id="lossLabel"></output><input aria-label="Chance of loss after year one" type="range" id="lossRate" min="0" max="100" step="5" value="25"></label>
+<label>Maximum annual tuition growth <output id="capLabel"></output><input aria-label="Maximum annual tuition growth" type="range" id="growthCap" min="0" max="10" step=".5" value="5"></label></div>
 <p id="stressNote"></p><div id="stressRows" aria-live="polite"></div>
 <details><summary>How the 1,000 runs work</summary><p>Each run picks one uniform growth rate from zero to your maximum for all schools and years. Each multi-year award independently faces your chosen loss chance once. The same random draws repeat for easy comparisons. The 90th percentile is the cost at rank 900, sorted low to high. These are hypothetical settings, not measured odds.</p></details></section>
 <div id="risks" class="tiles"></div><section class="match">

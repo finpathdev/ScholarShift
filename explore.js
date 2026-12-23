@@ -107,7 +107,7 @@ function drawStress(){
   $('capLabel').textContent=ceiling+'%';
   const stats=stressTest(offers,loss,ceiling,project);
   $('stressNote').textContent=offers.length<2?'Add another offer to compare rankings.':offers.some(o=>o.scholarship&&o.years>1)?'Lowest four-year cost in 1,000 runs, including ties.':'No multi-year scholarship to lose. Only tuition growth can change costs.';
-  comparisonRows('stressRows',stats.map(s=>({value:s.wins,headline:offers.length===1?rounded(s.median)+' median':s.wins+' / 1,000 lowest',detail:'Median '+rounded(s.median)+' · 90th percentile '+rounded(s.high)})),1000);
+  comparisonRows('stressRows',stats.map(s=>({value:s.wins,headline:offers.length===1?rounded(s.median)+' median':s.wins.toLocaleString('en-US')+' / 1,000 lowest',detail:'Median '+rounded(s.median)+' · 90th percentile '+rounded(s.high)})),1000);
 }
 function drawFuture(){
   const years=+$('futureYears').value;
