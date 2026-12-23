@@ -2,7 +2,7 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js`.
 
 [Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Offer details are held in memory. Export before refreshing. When updating the offline shell, bump the cache version and asset URLs together.
 
@@ -77,3 +77,15 @@ Codex helped implement the projections, interface, report and tests.
 ## Guided demo and semester tables
 
 Open Guided demo on Home to explore the cost, loan and monthly budget consequences of a fictional offer. Demo changes stay separate from your offers. In Scanner, choose Try table. Annual figures are accepted when a recognized Fall / Spring / Annual Total header is present and both terms add up to the total. Review flagged lines and repeated labels manually. Codex helped implement and test these features.
+
+## Student usability study
+
+[Open the optional test](https://finpathdev.github.io/ScholarShift/?test=1#home) · [Timed recording script](DEMO.md)
+
+Invite volunteers to open the test link in a fresh tab. Ask them to use the fictional examples and work independently. The three tasks measure cost comparison, understanding the aid gap and finding a standard monthly payment. Participants can minimize the panel while using the app. Timing includes reading and interruptions. The exercise measures usability of this example, not financial outcomes.
+
+Results stay in memory. A participant can copy the outcome of each task, elapsed seconds and optional ease rating. There is no automatic upload or account. No names, actual awards or personal financial data are needed. A refresh clears the test. Ask for feedback only if the participant wants to share it.
+
+For a small pilot, invite five students. Count correct, incorrect and skipped answers separately. Report the number of participants, median time for each task, and the most common point of confusion. Do not count practice runs, automated tests or repeated attempts as separate participants. Keep individual responses out of this public repository. No student results are claimed here.
+
+Codex helped create the test workflow, scoring checks and recording script.

@@ -368,3 +368,17 @@ nav strong{font-size:19px}
 #launchTour{padding:10px 6px}
 #tourPlot .row{flex-wrap:wrap}
 }
+
+#trial{position:fixed;bottom:16px;right:16px;z-index:30;max-width:calc(100vw - 32px)}
+#trialPanel{background:white;border:1px solid #ddd9fb;padding:20px;width:min(375px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;border-radius:20px;box-shadow:0 12px 55px #13113135}
+#trial h2{outline:none;margin:10px 0;font-size:22px;line-height:1.2}
+#trialActions{display:grid;gap:8px;margin:16px 0 8px}
+#trialActions button{text-align:left}
+#trialActions p{margin:10px 0}
+#trialPanel #leaveTrial{background:transparent;border:none;font-size:12px}
+#trialPanel #hideTrial{padding:6px 9px}
+#trial #resumeTrial{color:white;background:#5141be;box-shadow:0 3px 15px #20154d35}
+.dark #trialPanel{background:#1b1e36;border-color:#4e4b7b}
+.testing main{padding-bottom:90px}
+@media(max-width:600px){#trialPanel{padding:15px}#trialActions button{font-size:14px}}
+@media print{#trial{display:none}}
