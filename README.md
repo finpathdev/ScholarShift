@@ -2,7 +2,7 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js`.
 
 [Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Offer details are held in memory. Export before refreshing. When updating the offline shell, bump the cache version and asset URLs together.
 
@@ -67,3 +67,9 @@ Careers links to six BLS Occupational Outlook Handbook pages with May 2025 U.S. 
 - 2:15–2:30 — Show the report and the install guide. Mention a limitation and how you would test the tool with students.
 
 Codex helped implement the installation guide, manifest, icons, offline cache and tests, and suggested this demo outline.
+
+## Renewal and monthly budget
+
+Financial Aid models a credit-weighted GPA threshold on a 4.0 scale. The next-term target rounds up to a hundredth. Enter the award's actual requirements. Testing loss is a separate choice because policies vary. In Simulator, use Jump to monthly budget to compare take-home pay, living expenses and first-month loan payments. The deduction rate and expenses are illustrative inputs. The report includes the budget for the selected payoff college.
+
+Codex helped implement the projections, interface, report and tests.

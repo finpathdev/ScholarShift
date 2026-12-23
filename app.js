@@ -53,7 +53,7 @@ function drawPlan(results) {
   const valid = $('financing').checkValidity();
   $('invalidPlan').hidden = valid;
   $('simBody').hidden = !valid;
-  if(!valid) { plans = null; return; }
+  if(!valid) { plans = null; drawBudget(); return; }
   const rate = +$('apr').value;
   const years = +$('term').value;
   const loan = repayment(results[+$('simSchool').value].annual,+$('cash').value,rate,years);
@@ -78,6 +78,7 @@ function drawPlan(results) {
   $('play').disabled = $('month').disabled = !loan.principal;
   document.querySelectorAll('.presets button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===money(extra))));
   updateMonth();
+  drawBudget();
 }
 
 function updateMonth(){
@@ -252,6 +253,8 @@ $('print').onclick = showReport;
 $('reset').onclick = () => {
   if(!confirm('Replace all current offers with the three examples?')) return;
   $('financing').reset();
+  $('expenses').reset();
+  $('grades').reset();
   activeYear = 0;
   $('bonus').value=100;
   $('month').value=36;
@@ -413,6 +416,11 @@ function showReport(open=true) {
     add('h3','Payoff scenario • '+offers[+$('simSchool').value].school);
     add('p',normal.months ? 'With up to '+money(+$('bonus').value)+' extra applied to principal monthly, estimated payoff takes '+period(fast.months)+'. Savings of '+period(normal.months-fast.months)+' and '+rounded(normal.interest-fast.interest)+' in interest compared with standard payments.' : 'No borrowing needed for this offer.');
   }
+  const monthly = budgetValues();
+  if(monthly){
+    add('h3','Monthly budget • '+offers[+$('simSchool').value].school);
+    add('p','With '+$('cut').value+'% assumed deductions, take-home pay is '+rounded(monthly.pay)+'. Living costs are '+rounded(monthly.expenses)+' and the first loan payment is '+rounded(monthly.payment)+'. Estimated '+(monthly.left<0?'shortfall ':'remainder ')+rounded(Math.abs(monthly.left))+'.');
+  }
   add('p','Estimates only. Annual grants and living costs stay flat. Loans and work-study are excluded from discounts. Each annual shortfall is assumed borrowed without fees or pre-repayment interest. Verify eligibility and award conditions with each college.');
   if (open && !$('report').open) $('report').showModal();
   return true;
@@ -431,4 +439,5 @@ $('printReport').onclick = () => window.print();
 $('download').onclick = () => { if(showReport()) $('save').click(); };
 $('pdf').onclick = () => { if(showReport()) window.print(); };
 
+setupLabs();
 setupPages();

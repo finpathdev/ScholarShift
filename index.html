@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=8">
-<script defer src="model.js?v=8"></script>
-<script defer src="finance.js?v=8"></script>
-<script defer src="pages.js?v=8"></script>
-<script defer src="app.js?v=8"></script>
-<script defer src="reader.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script defer src="model.js?v=9"></script>
+<script defer src="finance.js?v=9"></script>
+<script defer src="pages.js?v=9"></script>
+<script defer src="labs.js?v=9"></script>
+<script defer src="app.js?v=9"></script>
+<script defer src="reader.js?v=9"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=8"></script>
+<script defer src="install.js?v=9"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -92,7 +93,7 @@
 </section><aside class="panel"><small>BEFORE YOU SAVE</small><h2>Check the fine print</h2><p>Use annual amounts. Verify each digit and remove duplicate totals. Loans and work-study stay separate from grants.</p><h3>Renewal clues</h3><p id="clues" aria-live="polite"></p><a href="#compare">Back to comparison →</a></aside></div>
 </section>
 <section class="page" id="simulator" tabindex="-1" hidden>
-<section class="panel debt">
+<section class="panel debt"><button id="skipBudget" type="button">Jump to monthly budget ↓</button>
 <small>AFTER GRADUATION</small>
 <h2>What could I pay each month?</h2>
 <p>Suppose you borrow the remaining cost each year. Adjust these example numbers to compare fixed monthly payments.</p>
@@ -135,6 +136,16 @@
 </div></div>
 <p class="note">Uses the rate and term above. Assumes extra money goes toward principal each month. Check how your loan servicer applies overpayments.</p></div>
 </section>
+<section class="panel lab" id="lifestyle">
+<small>LIFE AFTER COLLEGE</small><h2>What’s left each month?</h2>
+<p>Use the salary, school and loan terms above. Change these example costs to see how your budget shifts.</p>
+<div class="labGrid">
+<form id="expenses"><label>Paycheck deductions <output id="cutLabel"></output><input id="cut" type="range" min="0" max="60" value="22"></label>
+<div class="pairs"><label>Housing ($)<input id="rent" type="number" min="0" max="99999" step="1" required value="1600"></label><label>Food ($)<input id="food" type="number" min="0" max="99999" step="1" required value="450"></label><label>Transportation ($)<input id="travel" type="number" min="0" max="99999" step="1" required value="350"></label><label>Other bills ($)<input id="other" type="number" min="0" max="99999" step="1" required value="600"></label></div>
+<label class="extraCheck"><input type="checkbox" id="accelerate" checked> Include the extra loan payment</label>
+<button type="reset">Reset budget</button></form>
+<div class="labResult" aria-live="polite" id="budgetResult"></div>
+</div><p class="fine">The deduction percentage is your assumption for taxes and benefits. Figures model the first full repayment month. A negative balance means expenses exceed take-home pay.</p></section>
 <div class="exports"><a class="next" href="#careers">Compare career outcomes →</a></div>
 </section>
 <section class="page" id="careers" tabindex="-1" hidden>
@@ -145,7 +156,20 @@
 <div class="panel outcomes"><h2>Estimated return on investment</h2><div id="roi" aria-live="polite"></div><p>Investment includes four years of net costs and four years of earnings forgone. Return equals additional gross pay after graduation minus investment, divided by investment. Assumes flat pay, no earnings during study and no taxes, loan interest or discounting. Living costs outside college are excluded.</p></div>
 </section>
 <section class="page" id="aid" tabindex="-1" hidden>
-<small>FINANCIAL AID</small><h1>What if an award ends?</h1><p>Compare each scholarship as entered with losing it after year one. Tuition growth follows your comparison.</p><div id="risks" class="tiles"></div><section class="match">
+<small>FINANCIAL AID</small><h1>What if an award ends?</h1><p>Compare each scholarship as entered with losing it after year one. Tuition growth follows your comparison.</p><section class="panel lab" id="renewal">
+<small>SCHOLARSHIP RENEWAL</small><h2>What GPA do I need next term?</h2>
+<p>Model a first-year renewal check on a 4.0 scale. Use the minimum from your award letter. The numbers below are examples.</p>
+<div class="labGrid">
+<form id="grades">
+<label>Renewable scholarship<select id="awardSchool"></select></label>
+<div class="pairs"><label>Minimum GPA<input id="threshold" type="number" min="0" max="4" step="0.01" required value="3.25"></label><label>Current GPA<input id="currentGpa" type="number" min="0" max="4" step="0.01" required value="3.1"></label><label>Graded credits so far<input id="earned" type="number" min="0" max="250" step="1" required value="15"></label><label>Next graded credits<input id="upcoming" type="number" min="1" max="60" step="1" required value="15"></label></div>
+<label>Expected next GPA <output id="nextValue"></output><input id="prediction" type="range" min="0" max="4" step=".01" value="3.25"></label>
+</form>
+<div class="labResult"><div aria-live="polite" id="gradeResult"></div>
+<button id="applyRisk">Test scholarship loss</button></div>
+</div><p class="fine">This estimate weights grades by credits. Actual renewal rules may also consider enrollment, deadlines or appeals. Testing a loss replaces the current scholarship scenario.</p>
+</section>
+<div id="risks" class="tiles"></div><section class="match">
 <div><small>NEGOTIATING AID</small><h2>What would close the gap?</h2>
 <label for="choice">College to compare</label><select id="choice"></select></div>
 <div aria-live="polite"><strong id="target"></strong><p id="reason"></p></div>

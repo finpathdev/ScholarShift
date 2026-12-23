@@ -99,7 +99,7 @@ function showRisks(){
       test.onclick=()=>{
         $('risk').value=String(i)===$('risk').value?'-1':String(i);
         $('choice').value=String(i);
-        render();showRisks();
+        render();showRisks();showGrades();
       };
       card.append(test);
     }
@@ -131,7 +131,8 @@ function route(){
   setMenu(false);
   stopPlayback();
   if(id==='careers') showCareer();
-  if(id==='aid') showRisks();
+  if(id==='aid'){showRisks();setupAwards();}
+  if(id==='simulator') drawBudget();
   if(id==='scanner') {
     $('parse').disabled=offers.length>=4;
     $('warning').textContent=offers.length>=4?'Remove an offer in Compare before adding a fifth.':'';
