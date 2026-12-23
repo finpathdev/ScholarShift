@@ -1,7 +1,7 @@
 'use strict';
 
-// Only one dollar amount on a labeled annual line is eligible for import.
-function readAward(text, flags = []) {
+// Accept annual lines or clearly labeled semester tables. Never infer a layout from numbers alone.
+function readAward(text, flags = [], verified = []) {
   const fields = {};
   let skipped = 0;
   const categories = [
@@ -10,14 +10,34 @@ function readAward(text, flags = []) {
     ['grant', /\bgrants?\b/i],
     ['scholarship', /\bscholarships?\b/i]
   ];
+  let table = false;
+  let invalidHeader = false;
+  const seen = new Set();
+  const value = token => Number(token.replace(/[$,\s]/g,''));
   for (const line of text.split(/\r?\n/)) {
-    if (!line.trim()) continue;
-    const matches = categories.filter(([, pattern]) => pattern.test(line));
+    if (!line.trim()) { table=false; invalidHeader=false; continue; }
+    const header = line.toLowerCase().replace(/[|:]/g,' ').trim().replace(/\s+/g,' ');
+    if (!line.includes('$') && /\b(fall|spring)\b/.test(header)) {
+      table = /^(?:(?:description|item|category|award|cost|type) )?fall spring (?:annual(?: total)?|total|year total)$/.test(header);
+      invalidHeader = !table;
+      if(table) continue;
+    }
+    const matches = categories.filter(([,pattern])=>pattern.test(line));
     const dollars = line.match(/\$\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.00)?(?![\w,.])/g) || [];
-    if (matches.length !== 1 || dollars.length !== 1 ||
-        /loan|work.study|semester|monthly|quarter|term|total|subtotal|fall|spring|summer|winter|per credit|up to|estimated aid|\(|-\s*\$/i.test(line) ||
-        /\d|\$/.test(line.replace(dollars[0], ''))) {
+    const label = line.split('$')[0].trim().toLowerCase().replace(/[|:\s]+/g,' ').trim();
+    const unique = !seen.has(label);
+    const safe = matches.length===1 && !/loan|work.study|semester|monthly|quarter|term|total|subtotal|fall|spring|summer|winter|per credit|up to|estimated aid|\(|-\s*\$/i.test(line);
+    const validTable = table && dollars.length===3 && safe &&
+      /^[a-zA-Z &/,'-]+$/.test(label) &&
+      line.slice(line.indexOf('$')).replace(/\$\s*[\d,.]+/g,'').replace(/[|\s]/g,'')==='' &&
+      value(dollars[0])+value(dollars[1])===value(dollars[2]);
+    const validSingle = !table && !invalidHeader && safe && dollars.length===1 &&
+      !/\d|\$/.test(line.replace(dollars[0], ''));
+    if (!unique || !(validTable || validSingle)) {
       const reason = /loan|work.study/i.test(line) ? 'Excluded financing' :
+        !unique ? 'Repeated label — check for duplicates' :
+        table ? 'Check the semester amounts and annual total' :
+        invalidHeader ? 'Unrecognized term layout' :
         dollars.length>1 ? 'Multiple amounts — verify the annual total' :
         /gpa|renew|credits?/i.test(line) ? 'Verify amount and renewal terms' :
         'Check manually';
@@ -25,10 +45,13 @@ function readAward(text, flags = []) {
       skipped++;
       continue;
     }
-    const key = matches[0][0];
-    fields[key] = (fields[key] || 0) + Number(dollars[0].replace(/[$,\s]/g, ''));
+    const key=matches[0][0];
+    const annual=value(dollars.at(-1));
+    fields[key]=(fields[key]||0)+annual;
+    if(validTable) verified.push({label:line.split('$')[0].replace(/[|:]/g,'').trim(),annual});
+    seen.add(label);
   }
-  return {fields, skipped};
+  return {fields,skipped};
 }
 
 function repayment(annual, contribution, rate, years) {

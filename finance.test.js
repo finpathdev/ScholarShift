@@ -63,3 +63,25 @@ test('review separates ambiguous rows and financing from accepted costs',()=>{
   assert.match(flags[1].reason,/renewal/);
   assert.match(flags[2].reason,/financing/);
 });
+
+test('only count verified annual totals once',()=>{
+  const checked=[];
+  assert.deepEqual(readAward('Item | Fall | Spring | Annual Total\nTuition | $9,000 | $11,000 | $20,000\nGrant $800 $200 $1,000\nLoan $200 $200 $400',[],checked),{fields:{tuition:20000,grant:1000},skipped:1});
+  assert.equal(checked.length,2);
+});
+test('unmatched sums, missing columns and repeated labels need review',()=>{
+  assert.deepEqual(readAward('Fall Spring Total\nTuition $100 $200 $500\nBooks $100\nGrant $10 $5 $15\nGrant $10 $5 $15'),{fields:{grant:15},skipped:3});
+});
+test('unknown column order is not guessed',()=>{
+  assert.deepEqual(readAward('Annual Fall Spring\nTuition $200 $100 $100').fields,{});
+});
+test('demo flips the cost leader without changing original data',()=>{
+  const simulate=require('./tour');
+  const sample=[{tuition:22000,living:12000,grant:5000,scholarship:12000,years:4},{tuition:14000,living:11000,grant:3000,scholarship:2000,years:4}];
+  const full=simulate(sample,4,12000,1600), lost=simulate(sample,1,12000,1600);
+  assert.equal(full[0][0],68000);
+  assert.equal(lost[0][0],104000);
+  assert.equal(lost[1][0],80000);
+  assert.ok(full[0][2]>full[1][2] && lost[0][2]<lost[1][2]);
+  assert.equal(sample[0].years,4);
+});

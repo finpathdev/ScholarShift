@@ -321,7 +321,8 @@ $('back').onclick = () => {
 };
 $('parse').onclick = () => {
   const flags=[];
-  const {fields, skipped} = readAward($('paste').value,flags);
+  const verified=[];
+  const {fields, skipped} = readAward($('paste').value,flags,verified);
   $('flagList').replaceChildren(...flags.map(({line,reason})=>{
     const item=document.createElement('li');
     const label=document.createElement('strong');
@@ -336,6 +337,7 @@ $('parse').onclick = () => {
   if(offers.length>=4) return;
   $('review').textContent = 'Skipped '+skipped+' lines. Loans and work-study are excluded. Check every amount, enter zero where appropriate and verify renewal years. Scholarships default to one year.';
   edit(offers.length,{school:'', tuition:'',living:'',grant:'',scholarship:'',years:1,...fields});
+  if(verified.length) $('review').textContent+=' Verified annual totals — '+verified.map(row=>row.label+' '+money(row.annual)).join(', ')+'.';
   starting=offers.every(o=>examples.includes(o));
   if(starting) $('review').textContent+=' Saving replaces fictional examples.';
 };

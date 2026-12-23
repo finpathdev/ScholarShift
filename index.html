@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=9">
-<script defer src="model.js?v=9"></script>
-<script defer src="finance.js?v=9"></script>
-<script defer src="pages.js?v=9"></script>
-<script defer src="labs.js?v=9"></script>
-<script defer src="app.js?v=9"></script>
-<script defer src="reader.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script defer src="model.js?v=10"></script>
+<script defer src="finance.js?v=10"></script>
+<script defer src="pages.js?v=10"></script>
+<script defer src="labs.js?v=10"></script>
+<script defer src="app.js?v=10"></script>
+<script defer src="reader.js?v=10"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=9"></script>
+<script defer src="install.js?v=10"></script>
+<script defer src="tour.js?v=10"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -30,7 +31,7 @@
 <small>COLLEGE COST PLANNER</small>
 <h1>See beyond the<br>first-year <em>offer.</em></h1>
 <p>Compare four years of college costs. See how a lost scholarship changes your bill and your future paycheck.</p>
-<div class="actions"><button class="primary" id="start">Compare my offers →</button><button id="try">Try scholarship loss</button></div>
+<div class="actions"><button class="primary" id="start">Compare my offers →</button><button id="launchTour">▷ Guided demo</button></div><button id="try">Try scholarship loss</button>
 </div>
 <svg viewBox="0 0 520 338" aria-hidden="true" class="campus">
 <defs>
@@ -80,11 +81,11 @@
 <section class="page" id="scanner" tabindex="-1" hidden>
 <div class="split"><section id="letter" class="panel"><small>PROCESSED IN THIS TAB</small>
 <h2 id="letterTitle">Import an aid letter</h2>
-<p>Remove personal details first. Paste one annual item per line with a dollar sign. Leave out totals. This tool adds amounts in the same category together.</p>
+<p>Remove personal details first. Paste one annual item per line with a dollar sign. For semester tables include a Fall, Spring and Annual Total header. Leave out summary rows. This tool adds amounts in the same category together.</p>
 <label for="upload">PDF with text, PNG or JPEG · up to 8 MB</label>
 <input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg">
 <p>Readers download from jsDelivr. Your file is read on this device. Use a redacted copy.</p>
-<div class="samples"><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button></div>
+<div class="samples"><button id="semesterSample">Try table</button><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button></div>
 <p role="status" id="progress"></p>
 <label for="paste">Redacted award text</label>
 <textarea id="paste" rows="5" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
@@ -217,5 +218,30 @@
 <p id="offlineNote">Connect to the internet for first use and file scanning.</p>
 <p>Installing won’t save your offers. Download a report before refreshing or closing.</p>
 <button id="doneInstall" class="primary">Done</button>
+</dialog>
+<dialog id="tour" aria-labelledby="tourTitle">
+<div class="row"><small id="tourStep"></small><button id="tourClose" aria-label="Close demo">✕</button></div>
+<progress id="tourProgress" max="3" value="1" aria-label="Demo progress"></progress>
+<h2 id="tourTitle" tabindex="-1"></h2>
+<p id="tourIntro"></p>
+<div id="tourPlot" aria-live="polite">
+<div class="row"><b>Oakridge University</b><strong id="oakValue"></strong></div>
+<div class="track"><div id="oakBar"></div></div>
+<div class="row"><b>Cedar State</b><strong id="cedarValue"></strong></div>
+<div class="track"><div id="cedarBar"></div></div>
+<p id="tourFinding"></p>
+</div>
+<div id="tourAward">
+<label>Years of scholarship coverage <output id="coverage"></output><input id="tourYears" type="range" min="1" max="4" value="4"></label>
+<button id="tourLoss">Lose award after year one</button>
+</div>
+<div id="tourCash">
+<label>Available each year <output id="funds"></output><input id="tourFunds" type="range" min="0" max="30000" step="1000" value="12000"></label>
+</div>
+<div id="tourRent">
+<label>Monthly housing <output id="housing"></output><input id="tourHousing" type="range" min="500" max="4000" step="50" value="1600"></label>
+</div>
+<p class="fine">Fictional examples. Your comparison stays unchanged.</p>
+<div class="row"><button id="tourBack">Back</button><button class="primary" id="tourNext"></button></div>
 </dialog>
 </body></html>

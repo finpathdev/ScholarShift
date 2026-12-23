@@ -59,7 +59,7 @@ Careers links to six BLS Occupational Outlook Handbook pages with May 2025 U.S. 
 ## Suggested 2 minute 30 second demo
 
 - 0:00–0:15 — Start with “Middle/High School division.” Introduce the team and ask whether the cheapest freshman year stays cheapest through graduation.
-- 0:15–0:40 — Show the three fictional offers. Oakridge starts at $68,000 over four years. Choose Try scholarship loss. Explain why three missing $12,000 awards add $36,000 and Cedar State now costs less.
+- 0:15–0:40 — Show the three fictional offers. Oakridge starts at $68,000 over four years. Choose Try scholarship loss on Home. Explain why three missing $12,000 awards add $36,000 and Cedar State now costs less.
 - 0:40–1:00 — Open Financial Aid. Show the $24,000 gap and $6,000 per year needed to match Cedar State. Explain the aid request is an editable draft.
 - 1:00–1:25 — Open Simulator. Compare standard payments and an extra $100 per month. Explain how the monthly balance changes and which assumptions are adjustable.
 - 1:25–1:50 — Use Scanner with a fictional sample. Show the review step. Explain local text extraction, keyword matching and why loans are excluded. Cancel before saving to keep the original comparison.
@@ -73,3 +73,7 @@ Codex helped implement the installation guide, manifest, icons, offline cache an
 Financial Aid models a credit-weighted GPA threshold on a 4.0 scale. The next-term target rounds up to a hundredth. Enter the award's actual requirements. Testing loss is a separate choice because policies vary. In Simulator, use Jump to monthly budget to compare take-home pay, living expenses and first-month loan payments. The deduction rate and expenses are illustrative inputs. The report includes the budget for the selected payoff college.
 
 Codex helped implement the projections, interface, report and tests.
+
+## Guided demo and semester tables
+
+Open Guided demo on Home to explore the cost, loan and monthly budget consequences of a fictional offer. Demo changes stay separate from your offers. In Scanner, choose Try table. Annual figures are accepted when a recognized Fall / Spring / Annual Total header is present and both terms add up to the total. Review flagged lines and repeated labels manually. Codex helped implement and test these features.

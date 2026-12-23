@@ -61,7 +61,7 @@ async function recognize(file,id) {
 }
 
 function lockScan(busy) {
-  for (const control of [scanFile,$('sample'),$('parse'),$('paste'),$('imageDemo'),$('pdfDemo')]) control.disabled = busy || (control===$('parse') && offers.length>=4);
+  for (const control of [scanFile,$('sample'),$('semesterSample'),$('parse'),$('paste'),$('imageDemo'),$('pdfDemo')]) control.disabled = busy || (control===$('parse') && offers.length>=4);
 }
 
 async function scan(file) {
