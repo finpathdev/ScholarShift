@@ -12,9 +12,9 @@ With tuition growth at zero, Oakridge costs $68,000 over four years. Choose Oakr
 
 ## How it works
 
-Each year starts with tuition and fees compounded at the selected annual rate, plus flat living costs. Subtract annual grants and any scholarship still in effect, round to whole dollars and floor at zero. Sum four years. Loans and work-study are excluded from discounts. This estimate omits interest and changes in living costs or grant eligibility. Confirm actual aid conditions with the college.
+Each year starts with tuition and fees compounded at the selected annual rate, plus flat living costs. Add any monthly charges multiplied by the confirmed months billed per year. Subtract recurring grants, first-year grants in year one only, and any scholarship still in effect, round to whole dollars and floor at zero. Sum four years. Loans and work-study are excluded from discounts. This estimate omits interest and changes in living costs or grant eligibility. Confirm actual aid conditions with the college.
 
-Editing offers resets the scholarship scenario. Refreshing restores the examples. Saved offers only load when you choose Resume. Print the comparison to keep a copy.
+Editing or removing an unrelated offer preserves the selected scholarship scenario. Reset demo restores calculator defaults. Refreshing restores the examples. Saved offers only load when you choose Resume. Print the comparison to keep a copy.
 
 ## AI assistance
 
@@ -22,7 +22,9 @@ OpenAI ChatGPT / Codex helped brainstorm the project and generated the initial i
 
 ## Import and review
 
-Choose **Import letter** and **Use example**, then **Review**. The example yields $21,000 tuition, $10,900 living costs, $4,000 grants and $8,000 scholarship. Give the offer a name and confirm how long aid lasts. The local parser uses English labels and one whole-dollar amount per line. Remove personal details and subtotals. It cannot reliably interpret tables, multiple scholarship durations or every award format. Check every field before saving. Pasted text is discarded when the import dialog closes.
+Choose **Import letter** and **Try text**, then **Review**. The example yields $21,000 tuition, $10,900 living costs, $4,000 grants and $8,000 scholarship. Give the offer a name and confirm how long aid lasts. The local parser uses English labels and one whole-dollar amount per line. Remove personal details and subtotals. It cannot reliably interpret tables, multiple scholarship durations or every award format. Check every field before saving. Pasted text is discarded when the import dialog closes.
+
+Explicit monthly costs require confirmation of the billing period. For different billing periods, combine the annual amounts manually and set extra monthly charges to zero. Check earlier saved offers against the letter before using them. Old copies contain the original annual numbers without the source text, so the app cannot recover missing billing periods or grant durations. Codex helped fix offer timing, validation, reporting, scenario selection and accessibility.
 
 ## Repayment scenario
 

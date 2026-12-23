@@ -41,15 +41,18 @@ function aidWarnings(raw){
   if(/work[\s-]?study|student employment/.test(t))
     warnings.push('Earned income • Work-study requires a job. Confirm hours and pay before counting it toward bills.');
   if(/\bscholarships?\b|\bmerit award/.test(t)){
-    if(/non[- ]?renewable|one[- ]time|first[- ]year only|not renewable/.test(t))
+    const scholarshipLines=t.split(/\r?\n/).filter(line=>!/\bgrants?\b/.test(line)).join(' ');
+    if(/non[- ]?renewable|one[- ]time|first[- ]year only|not renewable/.test(scholarshipLines))
       warnings.push('Limited award • Check if funding ends after year one. Verify the years covered below.');
-    else if(!/renew|for (?:[1-4]|one|two|three|four) years/.test(t))
+    else if(!/renew|for (?:[1-4]|one|two|three|four) years/.test(scholarshipLines))
       warnings.push('Duration unclear • Ask how many years the scholarship lasts and what GPA or credits are required.');
     else if(!/gpa|credits?|full[- ]time|academic standing/.test(t))
       warnings.push('Renewal conditions unclear • Ask whether grades or enrollment affect future awards.');
   }
   if(/total (?:financial )?aid|aid package|total awards?|total assistance/.test(t))
     warnings.push('Possible double counting • Compare the total with individual awards. Enter each grant or scholarship only once.');
+  if(/\b(?:monthly|per month|each month|a month)\b|\/\s*(?:mo|month)\b/.test(t))
+    warnings.push('Monthly charge • Confirm the number of billed months. Do not also count this amount in annual costs.');
   if(/\bsemester|per term|quarterly|per quarter/.test(t))
     warnings.push('Time periods • Confirm the annual amount for each line before comparing colleges.');
   if(/up to|maximum (?:grant|award|scholarship)|estimated aid/.test(t))
@@ -57,14 +60,33 @@ function aidWarnings(raw){
   return warnings;
 }
 
+function schoolKey(name){
+  return name.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+}
+// Older saved comparisons could contain duplicate names. Keep both offers.
+function distinguishOffers(list){
+  const taken=new Set();
+  return list.map(o=>{
+    let school=o.school, n=2;
+    while(taken.has(schoolKey(school))){
+      const suffix=' ('+(n++)+')';
+      school=o.school.slice(0,40-suffix.length).trimEnd()+suffix;
+    }
+    taken.add(schoolKey(school));
+    return school===o.school ? o : {...o,school};
+  });
+}
 function validOffers(list){
   return Array.isArray(list)&&list.length>0&&list.length<=4&&list.every(o=>o&&
     typeof o.school==='string'&&o.school.trim()&&o.school.length<=40&&
-    Object.keys(o).length===6&&Number.isInteger(o.years)&&o.years>=1&&o.years<=4&&
+    Object.keys(o).every(k=>['school','tuition','living','grant','scholarship','years','firstGrant','monthlyFee','feeMonths'].includes(k))&&
+    ['firstGrant','monthlyFee'].every(k=>o[k]===undefined || (Number.isInteger(o[k])&&o[k]>=0&&o[k]<=999999))&&
+    (o.monthlyFee ? Number.isInteger(o.feeMonths)&&o.feeMonths>=1&&o.feeMonths<=12 : o.feeMonths===undefined)&&
+    Number.isInteger(o.years)&&o.years>=1&&o.years<=4&&
     ['tuition','living','grant','scholarship'].every(k=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<=999999));
 }
 
-if(typeof module!=='undefined') module.exports={stressTest,futureCash,aidWarnings,validOffers};
+if(typeof module!=='undefined') module.exports={stressTest,futureCash,aidWarnings,validOffers,schoolKey,distinguishOffers};
 
 function drawWarnings(){
   const warnings=aidWarnings($('paste').value);
@@ -146,7 +168,7 @@ function setupSnapshot(){
       note.textContent='Check the offers, financing and budget values before saving.';return;
     }
     if(localStorage.getItem(key)&&!confirm('Replace the saved comparison on this browser?'))return;
-    localStorage.setItem(key,JSON.stringify({offers,examples:offers.map(o=>examples.indexOf(o)),
+    localStorage.setItem(key,JSON.stringify({timingVersion:1,offers,examples:offers.map(o=>examples.indexOf(o)),
       settings:fields.map(id=>$(id).value),risk:$('risk').value,extra:$('accelerate').checked,school:$('simSchool').value}));
     note.textContent='Saved in this browser. Save again after making changes.';
   });
@@ -158,8 +180,9 @@ function setupSnapshot(){
         el.value=v;
         return el.value!==v||!el.checkValidity();
       }))throw Error('Invalid copy');
-    if(!confirm('Load your saved copy? This replaces current offers, financing and budget edits.'))return;
-    offers=data.offers.map((o,i)=>examples.find((e,j)=>j===data.examples[i]&&Object.keys(e).every(k=>e[k]===o[k]))||o);
+    const legacy=data.timingVersion!==1?' This older copy may count a monthly charge as annual or a one-time grant as recurring. Check each offer against the original letter.':'';
+    if(!confirm('Load your saved copy? This replaces current offers, financing and budget edits.'+legacy))return;
+    offers=distinguishOffers(data.offers).map((o,i)=>examples.find((e,j)=>j===data.examples[i]&&!o.firstGrant&&!o.monthlyFee&&Object.keys(e).every(k=>e[k]===o[k]))||o);
     fields.forEach((id,i)=>$(id).value=data.settings[i]);
     $('accelerate').checked=data.extra===true;
     refresh();
@@ -168,7 +191,8 @@ function setupSnapshot(){
     }
     render();
     location.hash='compare';
-    note.textContent='Saved comparison loaded. Save again to keep edits.';
+    note.textContent='Saved comparison loaded. Save again to keep edits.'+legacy;
+    if(legacy) $('snapshot').open=true;
   });
   $('forgetPlan').onclick=handle(()=>{
     if(!confirm('Delete the saved copy from this browser? Current offers will stay open.'))return;

@@ -118,6 +118,9 @@ function setTheme(dark){
   $('theme').textContent=dark?'☀':'☾';
   $('theme').title=dark?'Use light mode':'Use dark mode';
 }
+function reportReady(){
+  return $('financing').checkValidity() && $('expenses').checkValidity();
+}
 function route(){
   const links=[...$('links').children];
   const current=links.find(a=>a.hash===location.hash)||links[0];
@@ -139,14 +142,25 @@ function route(){
     updateClues();
   }
   if(id==='reports'){
-    const valid=$('financing').checkValidity();
+    const valid=reportReady();
     for(const key of ['download','pdf','print']) $(key).disabled=!valid;
     $('summary').replaceChildren();
     if(valid){
       showReport(false);
       $('summary').innerHTML=$('paper').innerHTML;
       $('summary').firstElementChild.removeAttribute('id');
-    } else $('summary').innerHTML='Check your <a href="#simulator">simulator inputs</a> before exporting.';
+    } else {
+      const problems=[...document.querySelectorAll('#financing :invalid, #expenses :invalid')]
+        .map(input=>input.labels?.[0]?.textContent.trim() || input.id);
+      $('summary').textContent='Fix these fields before exporting a complete report — '+problems.join(', ')+'. ';
+      const fix=document.createElement('a');
+      fix.href='#simulator';
+      fix.textContent='Review simulator and budget';
+      fix.onclick=()=>window.addEventListener('hashchange',()=>{
+        document.querySelector('#financing :invalid, #expenses :invalid')?.focus();
+      },{once:true});
+      $('summary').append(fix);
+    }
   }
   $(id).focus({preventScroll:true});
   window.scrollTo(0,0);

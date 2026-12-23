@@ -207,7 +207,10 @@ function render() {
   $('insight').textContent = (risk<0 ? '' : 'Losing this award adds '+money(extra)+' over four years. ')+
     winners.join(' and ')+(winners.length>1?' tie at ':' has the lowest total at ')+money(lowest)+'.';
 }
-function refresh(){
+function captureSelections(){
+  return Object.fromEntries(['simSchool','choice','pointSchool','risk'].map(id=>[id,offers[+$(id).value]]));
+}
+function refresh(previous={}){
   setupRenewal();
   drawStress();
   $('try').textContent = offers.every(o=>examples.includes(o)) ? 'Try scholarship loss' : 'Test assumptions';
@@ -222,10 +225,23 @@ function refresh(){
     if(o.years>1 && o.scholarship) select.add(new Option(o.school,String(i)));
   });
   select.disabled = select.options.length===1;
+  for(const [id,offer] of Object.entries(previous)){
+    const index=offers.indexOf(offer);
+    if(index>=0 && [...$(id).options].some(option=>option.value===String(index))) $(id).value=String(index);
+  }
   $('status').textContent = offers.every(o=>examples.includes(o)) ? 'FICTIONAL EXAMPLES' :
     offers.some(o=>examples.includes(o)) ? 'INCLUDES EXAMPLE OFFERS' : 'YOUR COMPARISON';
   render();
 }
+function updateFees(){
+  const fee=+form.elements.monthlyFee.value;
+  const months=form.elements.feeMonths;
+  months.disabled=$('monthsField').hidden=$('monthlyNote').hidden=!(fee>0);
+  $('monthlyNote').textContent=months.checkValidity() && fee>0
+    ? money(fee*Number(months.value))+' extra per year, held flat for four years.'
+    : 'Check how many months you pay this charge each year.';
+}
+form.elements.monthlyFee.oninput=form.elements.feeMonths.oninput=updateFees;
 function edit(i, imported){
   starting = false;
   $('flags').hidden = !imported || !$('flagList').childElementCount;
@@ -234,34 +250,55 @@ function edit(i, imported){
   $('editWarnings').hidden=!imported || !$('editWarnings').childElementCount;
   editing = i;
   const offer = imported || offers[i] || {school:'',tuition:'',living:'',grant:0,scholarship:0,years:4};
+  dialog.scrollTop=0;
   $('title').textContent = offers[i] ? 'Edit offer' : 'Add offer';
   $('remove').hidden = !offers[i] || offers.length===1;
-  for(const key in offer) form.elements[key].value = offer[key];
+  form.elements.school.setCustomValidity('');
+  for(const [key,value] of Object.entries({firstGrant:0,monthlyFee:0,feeMonths:'',...offer})) form.elements[key].value=value;
+  updateFees();
   dialog.showModal();
 }
+form.elements.school.oninput=()=>form.elements.school.setCustomValidity('');
 form.onsubmit = event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   for(const key in data) data[key] = key==='school' ? data[key].trim() : Number(data[key]);
+  if(!starting && offers.some((o,i)=>i!==editing && schoolKey(o.school)===schoolKey(data.school))){
+    form.elements.school.setCustomValidity('This name is already in use. Add a campus or offer year to distinguish it.');
+    form.elements.school.reportValidity();
+    return;
+  }
+  const previous=starting ? {} : captureSelections();
   if (starting) offers = [data];
-  else offers[editing] = data;
+  else {
+    for(const key in previous) if(previous[key] && previous[key]===offers[editing]) previous[key]=data;
+    offers[editing] = data;
+  }
   dialog.close();
   if(location.hash==='#scanner') $('back').click();
-  refresh();
+  refresh(previous);
   location.hash='compare';
 };
-$('remove').onclick = () => { offers.splice(editing,1); dialog.close(); refresh(); };
+$('remove').onclick = () => {
+  if(offers.length<=1 || !offers[editing] || !confirm('Remove '+offers[editing].school+' from your comparison?'))return;
+  const previous=captureSelections();
+  offers.splice(editing,1);
+  dialog.close();
+  refresh(previous);
+};
 $('cancel').onclick = () => dialog.close();
 $('add').onclick = () => edit(offers.length);
 $('print').onclick = showReport;
 $('reset').onclick = () => {
-  if(!confirm('Replace all current offers with the three examples?')) return;
+  if(!confirm('Replace current offers with the three examples and reset all calculator settings? Your saved copy stays unchanged.')) return;
   $('financing').reset();
   $('expenses').reset();
   $('grades').reset();
   activeYear = 0;
-  $('bonus').value=100;
-  $('month').value=36;
+  for(const id of ['lossRate','growthCap','futureYears','graduate','alternative','horizon','bonus','month']){
+    $(id).value=$(id).defaultValue;
+  }
+  occupation=0;
   offers = examples.slice();
   $('growth').value = 0;
   refresh();
@@ -309,6 +346,7 @@ $('import').onclick = () => {
   location.hash='scanner';
 };
 $('sample').onclick = () => {
+  if($('paste').value.trim() && !confirm('Replace the current text with a fictional letter?'))return;
   $('paste').value = [
     'Tuition and fees $21,000','Housing and meals $10,000',
     'Books $900','State grant $4,000','Merit scholarship $8,000',
@@ -339,8 +377,11 @@ $('parse').onclick = () => {
     return;
   }
   if(offers.length>=4) return;
-  $('review').textContent = 'Skipped '+skipped+' lines. Loans and work-study are excluded. Check every amount, enter zero where appropriate and verify renewal years. Scholarships default to one year.';
+  $('review').textContent = 'Skipped '+skipped+(skipped===1?' line.':' lines.')+' Loans and work-study are excluded. Check every amount, enter zero where appropriate and verify renewal years. Scholarships default to one year.';
   edit(offers.length,{school:'', tuition:'',living:'',grant:'',scholarship:'',years:1,...fields});
+  if(fields.firstGrant && fields.grant===undefined) form.elements.grant.value=0;
+  if(fields.firstGrant) $('review').textContent+=' '+money(fields.firstGrant)+' applies only in year one.';
+  if(fields.monthlyFee) $('review').textContent+=' Confirm months billed for '+money(fields.monthlyFee)+' per month.';
   if(verified.length) $('review').textContent+=' Verified annual totals — '+verified.map(row=>row.label+' '+money(row.annual)).join(', ')+'.';
   starting=offers.every(o=>examples.includes(o));
   if(starting) $('review').textContent+=' Saving replaces fictional examples.';
@@ -391,7 +432,7 @@ $('copy').onclick = async () => {
 };
 
 function showReport(open=true) {
-  if (!$('financing').reportValidity()) return false;
+  if (!reportReady()) return false;
   const paper = $('paper');
   paper.replaceChildren();
   function add(tag,text) {
@@ -423,6 +464,8 @@ function showReport(open=true) {
     add('p','Tuition and fees '+money(o.tuition)+', living costs '+money(o.living)+', annual grants '+money(o.grant)+', scholarship '+money(o.scholarship)+' for '+(risk===i?1:o.years)+' year(s).');
     add('p',r.annual.map((n,y)=>'Year '+(y+1)+' '+money(n)).join('  /  '));
     add('p','Estimated borrowing '+money(loan.principal)+' • Interest '+money(Math.round(loan.interest))+' • Monthly '+money(Math.round(loan.monthly))+' ('+payShare(loan.monthly,salary).toFixed(1)+'% of gross pay).');
+    if(o.firstGrant) add('p','Additional grants in year one only — '+money(o.firstGrant)+'.');
+    if(o.monthlyFee) add('p','Extra charges — '+money(o.monthlyFee)+' × '+o.feeMonths+' months = '+money(o.monthlyFee*o.feeMonths)+' each year.');
     if (r.total>min) add('p','Additional aid to match the lowest total, assuming other aid stays flat — '+money(matchingAid(r.annual,min))+' per year.');
   });
   if (plans) {
@@ -435,7 +478,7 @@ function showReport(open=true) {
     add('h3','Monthly budget • '+offers[+$('simSchool').value].school);
     add('p','With '+$('cut').value+'% assumed deductions, take-home pay is '+rounded(monthly.pay)+'. Living costs are '+rounded(monthly.expenses)+' and the first loan payment is '+rounded(monthly.payment)+'. Estimated '+(monthly.left<0?'shortfall ':'remainder ')+rounded(Math.abs(monthly.left))+'.');
   }
-  add('p','Estimates only. Annual grants and living costs stay flat. Loans and work-study are excluded from discounts. Each annual shortfall is assumed borrowed without fees or pre-repayment interest. Verify eligibility and award conditions with each college.');
+  add('p','Estimates only. Recurring grants and living costs stay flat. Loans and work-study are excluded from discounts. Each annual shortfall is assumed borrowed without fees or pre-repayment interest. Verify eligibility and award conditions with each college.');
   if (open && !$('report').open) $('report').showModal();
   return true;
 }
@@ -450,8 +493,8 @@ $('save').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('printReport').onclick = () => window.print();
-$('download').onclick = () => { if(showReport()) $('save').click(); };
-$('pdf').onclick = () => { if(showReport()) window.print(); };
+$('download').onclick = () => { if(showReport(false)) $('save').click(); };
+$('pdf').onclick = () => { if(showReport()){ window.print(); $('report').close(); } };
 
 $('futureYears').oninput=drawFuture;
 $('lossRate').oninput=$('growthCap').oninput=drawStress;

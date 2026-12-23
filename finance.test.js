@@ -85,3 +85,30 @@ test('demo flips the cost leader without changing original data',()=>{
   assert.ok(full[0][2]>full[1][2] && lost[0][2]<lost[1][2]);
   assert.equal(sample[0].years,4);
 });
+
+test('billing periods and one-time grants stay separate from annual entries',()=>{
+  const text='Tuition $18,000\nLiving costs $8,000\nPell Grant $4,000 first year only\nScholarship $2,000\nAdditional fees $120 per month';
+  const {fields,skipped}=readAward(text);
+  assert.equal(skipped,0);
+  assert.deepEqual(fields,{tuition:18000,living:8000,firstGrant:4000,scholarship:2000,monthlyFee:120});
+  const project=require('./model');
+  assert.deepEqual(project({...fields,grant:0,years:1,feeMonths:12}).annual,[21440,27440,27440,27440]);
+  assert.equal(project({...fields,grant:0,years:1,feeMonths:9}).total,102320);
+});
+test('recognize alternative monthly and one-time labels',()=>{
+  for(const line of ['Fees $120/mo','Monthly fee $120','Housing $120 (per month)','Fees $120 each month']){
+    assert.deepEqual(readAward(line).fields,{monthlyFee:120});
+  }
+  for(const line of ['Grant $4000 (first year only)','One-time grant $4000','Nonrenewable grant $4000','Grant $4000 year 1 only']){
+    assert.deepEqual(readAward(line).fields,{firstGrant:4000});
+  }
+});
+test('skip ambiguous periods and monthly aid rather than guessing',()=>{
+  for(const line of ['Fees $120/month for 9 months','Grant $400 per month','Fees $12 weekly','Fees $12 per day','Fees $200 per semester']){
+    assert.equal(readAward(line).skipped,1);
+  }
+});
+test('recurring and one-time grants stack only in year one',()=>{
+  const fields=readAward('State grant $4000\nOne-time grant $2000').fields;
+  assert.deepEqual(require('./model')({...fields,tuition:10000,living:0,scholarship:0,years:1}).annual,[4000,6000,6000,6000]);
+});

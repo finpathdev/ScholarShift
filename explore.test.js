@@ -40,3 +40,24 @@ test('simulation sliders have accessible names',()=>{
     assert.match(tag.split('>')[0],/aria-label="[^"]+"/);
   }
 });
+
+test('saved monthly costs require valid months and support older offers',()=>{
+  const updated={...a,firstGrant:3000,monthlyFee:120};
+  assert.ok(validOffers([a,{...updated,feeMonths:9}]));
+  assert.ok(validOffers([{...a,monthlyFee:0,firstGrant:0}]));
+  for(const feeMonths of [undefined,0,13,1.5])assert.ok(!validOffers([{...updated,feeMonths}]));
+  assert.ok(!validOffers([{...a,firstGrant:-1}]));
+});
+test('college names ignore case and whitespace, keeping distinct legacy offers',()=>{
+  const {schoolKey,distinguishOffers}=require('./explore');
+  assert.equal(schoolKey('Hill  College '),schoolKey(' hill college'));
+  const restored=distinguishOffers([a,{...b,school:'a'},a]);
+  assert.deepEqual(restored.map(o=>o.school),['A','a (2)','A (3)']);
+  assert.equal(restored[1].tuition,b.tuition);
+});
+test('all sliders have explicit accessible names',()=>{
+  const html=require('node:fs').readFileSync('index.html','utf8');
+  const sliders=html.match(/<input [^>]*type="range"[^>]*>/g);
+  assert.ok(sliders.length>=12);
+  for(const slider of sliders)assert.match(slider,/aria-label="[^"]+"/);
+});

@@ -26,16 +26,25 @@ function readAward(text, flags = [], verified = []) {
     const dollars = line.match(/\$\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.00)?(?![\w,.])/g) || [];
     const label = line.split('$')[0].trim().toLowerCase().replace(/[|:\s]+/g,' ').trim();
     const unique = !seen.has(label);
-    const safe = matches.length===1 && !/loan|work.study|semester|monthly|quarter|term|total|subtotal|fall|spring|summer|winter|per credit|up to|estimated aid|\(|-\s*\$/i.test(line);
+    // Strip only a recognized timing qualifier. Keep ambiguous amounts for manual review.
+    const firstOnly=/\b(?:first[- ]year(?: only)?|year (?:one|1) only|one[- ]time|non[- ]?renewable|not renewable|one[- ]year only|freshman year only)\b/i;
+    const monthly=/\b(?:monthly|each month|per month|a month)\b|\/\s*(?:mo|month)\b/i;
+    const once=matches[0]?.[0]==='grant' && firstOnly.test(line);
+    const periodic=monthly.test(line);
+    const charge=periodic && ['tuition','living'].includes(matches[0]?.[0]);
+    const cleaned=(once ? line.replace(firstOnly,'') : charge ? line.replace(monthly,'') : line).replace(/\(\s*\)/g,'');
+    const ambiguous=/\b(?:weekly|daily|week|weeks|day|days|month|months|biweekly|fortnight|second year|third year|fourth year|two years|three years)\b/i.test(cleaned);
+    const safe = matches.length===1 && (!periodic || charge) && !ambiguous && !(charge && table) && !/loan|work.study|semester|quarter|term|total|subtotal|fall|spring|summer|winter|per credit|up to|estimated aid|\(|-\s*\$/i.test(cleaned);
     const validTable = table && dollars.length===3 && safe &&
       /^[a-zA-Z &/,'-]+$/.test(label) &&
       line.slice(line.indexOf('$')).replace(/\$\s*[\d,.]+/g,'').replace(/[|\s]/g,'')==='' &&
       value(dollars[0])+value(dollars[1])===value(dollars[2]);
     const validSingle = !table && !invalidHeader && safe && dollars.length===1 &&
-      !/\d|\$/.test(line.replace(dollars[0], ''));
+      !/\d|\$/.test(cleaned.replace(dollars[0], ''));
     if (!unique || !(validTable || validSingle)) {
       const reason = /loan|work.study/i.test(line) ? 'Excluded financing' :
         !unique ? 'Repeated label — check for duplicates' :
+        periodic || ambiguous ? 'Verify billing period and enter the correct amount manually' :
         table ? 'Check the semester amounts and annual total' :
         invalidHeader ? 'Unrecognized term layout' :
         dollars.length>1 ? 'Multiple amounts — verify the annual total' :
@@ -45,7 +54,7 @@ function readAward(text, flags = [], verified = []) {
       skipped++;
       continue;
     }
-    const key=matches[0][0];
+    const key=once?'firstGrant':charge?'monthlyFee':matches[0][0];
     const annual=value(dollars.at(-1));
     fields[key]=(fields[key]||0)+annual;
     if(validTable) verified.push({label:line.split('$')[0].replace(/[|:]/g,'').trim(),annual});
