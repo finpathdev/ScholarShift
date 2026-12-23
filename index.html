@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=20">
-<script defer src="model.js?v=20"></script>
-<script defer src="finance.js?v=20"></script>
-<script defer src="pages.js?v=20"></script>
-<script defer src="labs.js?v=20"></script>
-<script defer src="explore.js?v=20"></script>
-<script defer src="app.js?v=20"></script>
-<script defer src="reader.js?v=20"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script defer src="model.js?v=21"></script>
+<script defer src="finance.js?v=21"></script>
+<script defer src="pages.js?v=21"></script>
+<script defer src="labs.js?v=21"></script>
+<script defer src="explore.js?v=21"></script>
+<script defer src="app.js?v=21"></script>
+<script defer src="reader.js?v=21"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=20"></script>
-<script defer src="tour.js?v=20"></script>
-<script defer src="learn.js?v=20"></script>
-<script defer src="trial.js?v=20"></script>
-<script defer src="family.js?v=20"></script>
+<script defer src="install.js?v=21"></script>
+<script defer src="tour.js?v=21"></script>
+<script defer src="learn.js?v=21"></script>
+<script defer src="trial.js?v=21"></script>
+<script defer src="family.js?v=21"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -30,7 +30,7 @@
 <button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav><div id="shortcuts" aria-label="Quick links" role="navigation"><a href="#compare">Compare</a><a href="#aid">Financial aid</a><a href="#simulator">Payments</a></div></header>
 <main>
 <section class="page" id="home" tabindex="-1">
-<div class="familyBar"><button data-family="">Family comparison ↗</button><button data-family="es" lang="es">Español</button><button data-family="te" lang="te">తెలుగు</button></div>
+<div class="familyBar"><label for="homeLanguage">🌐 10 languages</label><select id="homeLanguage" dir="auto"></select><button id="familyStart" data-family="">Family comparison ↗</button></div>
 <section class="hero">
 <div class="intro">
 <small>COLLEGE COST PLANNER</small>
@@ -71,7 +71,7 @@
 <details class="panel explore" id="snapshot"><summary>Save &amp; resume</summary>
 <p>Save one comparison in this browser, including offer names, amounts, salary and budget settings. Anyone using this browser profile can read it. Avoid shared devices. Letters and GPA are excluded.</p>
 <div class="actions"><button class="primary" id="savePlan">Save on device</button><button id="restorePlan" disabled>Resume saved copy</button><button id="forgetPlan" disabled>Delete saved copy</button></div><p id="saveNote" role="status">Changes are temporary until you save here.</p></details>
-<button data-family="" class="familyLink">Compare renewal scenarios with family · Español · తెలుగు ↗</button>
+<button data-family="" class="familyLink">Family comparison · 10 languages ↗</button>
 <section id="offers" aria-label="College offers"></section>
 <div class="layout">
 <section class="panel"><h2>Yearly net cost</h2><p>After grants and scholarships, before borrowing</p>
@@ -290,6 +290,6 @@
 <p id="trialStorage" class="fine"></p>
 </section></aside>
 <dialog id="familyView" aria-labelledby="familyTitle">
-<div class="familyHead"><strong id="familyTitle"></strong><select id="familyLang" aria-label="Language / Idioma / భాష"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="te" lang="te">తెలుగు</option></select><button id="familyClose"></button></div>
+<div class="familyHead"><strong id="familyTitle"></strong><select id="familyLang" aria-label="Language / Idioma / اللغة" dir="auto"><option value="en" lang="en" dir="auto">English</option><option value="es" lang="es" dir="auto">Español</option><option value="te" lang="te" dir="auto">తెలుగు</option><option value="ar" lang="ar" dir="auto">العربية</option><option value="hi" lang="hi" dir="auto">हिन्दी</option><option value="zh-Hans" lang="zh-Hans" dir="auto">简体中文</option><option value="vi" lang="vi" dir="auto">Tiếng Việt</option><option value="fr" lang="fr" dir="auto">Français</option><option value="pt" lang="pt" dir="auto">Português</option><option value="ko" lang="ko" dir="auto">한국어</option></select><button id="familyClose"></button></div>
 <div id="familyBody"></div></dialog>
 </body></html>

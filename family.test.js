@@ -22,3 +22,11 @@ test('four independent awards and no negative totals',()=>{
 test('all family languages have every label',()=>{
  for(const words of Object.values(familyWords)){assert.equal(words.length,36);assert.ok(words.every(w=>w.trim()));}
 });
+
+test('home and dialog use the same ten supported languages',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+ const options=html.match(/<select id="familyLang"[^>]*>(.*?)<\/select>/)[1];
+ const keys=Array.from(options.matchAll(/option value="([^"]+)"/g),m=>m[1]);
+ assert.equal(keys.length,10);
+ assert.deepEqual(keys.sort(),Object.keys(familyWords).sort());
+});

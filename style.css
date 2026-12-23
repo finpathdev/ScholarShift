@@ -527,3 +527,20 @@ nav strong{font-size:19px}
 @media print{.familyBar,.familyLink{display:none}}
 #familyView .familyTop span{color:#f2efff}
 #familyView .familyTop b{color:white}
+
+.familyBar label{margin:0;font-size:14px}
+.familyBar select{width:auto;font-size:16px;min-height:44px}
+.familyBar button{min-height:44px}
+#familyView .familyHead strong{margin:0;margin-inline-end:auto}
+#familyView[dir=rtl] .familyAsk{border-left:0;border-right:5px solid #1eaa8e}
+#familyView[dir=rtl] input{direction:ltr;text-align:right}
+#familyView[dir=rtl] #familyBody button{margin:8px 0 6px 8px}
+#familyView[dir=rtl] .familyTop b,#familyView[dir=rtl] .familyCard b{unicode-bidi:plaintext}
+#familyView[dir=rtl] .familyHead select{direction:rtl}
+#familyView:lang(ar) h2,#familyView:lang(hi) h2{line-height:1.5}
+@media(max-width:600px){
+.familyBar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.familyBar button{grid-column:1/-1;font-size:15px}
+.familyBar select{width:100%;min-width:0}
+#familyView .familyHead select{flex:1;min-width:0}
+}
