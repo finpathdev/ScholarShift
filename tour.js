@@ -15,8 +15,8 @@ if(typeof module!=='undefined') {
 }
 else {
   const steps=[
-    ['Which offer costs less?', 'Oakridge offers $12,000 a year. Change how long it lasts and compare four-year costs with Cedar State.', 'See loan payments →'],
-    ['What would I owe each month?', 'Borrow each year’s shortfall at a fixed 6% over 10 years. Adjust the amount available each year.', 'See monthly budget →'],
+    ['Which offer costs less?', 'Maya is comparing two fictional colleges. Oakridge offers $12,000 a year. Move the slider to see how losing that scholarship changes her four-year cost.', 'See loan payments →'],
+    ['What would I owe each month?', 'Maya borrows what she can’t cover at 6% for 10 years. Move the slider to change how much she can pay each year.', 'See monthly budget →'],
     ['What’s left after bills?', 'Assume a $75,000 salary, 22% payroll deductions and $1,400 in other monthly bills. Adjust rent to test your budget.', 'Finish demo']
   ];
   let step=0;

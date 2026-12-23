@@ -15,3 +15,18 @@ test('task answers agree with the financial model',()=>{
   const key=trialTasks.map(t=>t.options[t.correct]);
   assert.deepEqual(key,['Cedar State','$'+matchingAid(oak.annual,cedar.total).toLocaleString('en-US'),'$'+Math.round(repayment(oak.annual,12000,6,10).monthly)]);
 });
+
+const {validTrial}=require('./trial');
+const progress={saved:1000,answers:[1],elapsed:[12],ms:2500,hints:[true,false,false],open:true,rating:null};
+test('interrupted task resumes within one day only',()=>{
+  assert.ok(validTrial(progress,2000));
+  assert.ok(!validTrial(progress,1000+86400000));
+  assert.ok(!validTrial({...progress,answers:[9]},2000));
+  assert.ok(!validTrial({...progress,rating:'Easy'},2000));
+});
+test('rating and skipped answers can be restored',()=>{
+  assert.ok(validTrial({...progress,answers:[1,-1,0],elapsed:[12,3,40],rating:'Easy'},2000));
+});
+test('each guided step includes a calculator action and optional hint',()=>{
+  for(const task of trialTasks){assert.ok(task.button);assert.ok(task.hint);}
+});

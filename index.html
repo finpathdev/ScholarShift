@@ -4,35 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=15">
-<script defer src="model.js?v=15"></script>
-<script defer src="finance.js?v=15"></script>
-<script defer src="pages.js?v=15"></script>
-<script defer src="labs.js?v=15"></script>
-<script defer src="explore.js?v=15"></script>
-<script defer src="app.js?v=15"></script>
-<script defer src="reader.js?v=15"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script defer src="model.js?v=16"></script>
+<script defer src="finance.js?v=16"></script>
+<script defer src="pages.js?v=16"></script>
+<script defer src="labs.js?v=16"></script>
+<script defer src="explore.js?v=16"></script>
+<script defer src="app.js?v=16"></script>
+<script defer src="reader.js?v=16"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=15"></script>
-<script defer src="tour.js?v=15"></script>
-<script defer src="trial.js?v=15"></script>
+<script defer src="install.js?v=16"></script>
+<script defer src="tour.js?v=16"></script>
+<script defer src="trial.js?v=16"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
 <div id="links"><a href="#home">Home</a><a href="#compare">Compare</a><a href="#scanner">Scanner</a><a href="#simulator">Simulator</a><a href="#careers">Careers</a><a href="#aid">Financial Aid</a><a href="#reports">Reports</a></div>
 <button id="installLink"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 13v4h14v-4"/></svg> Install app</button>
-<button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav></header>
+<button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav><div id="shortcuts" aria-label="Quick links" role="navigation"><a href="#compare">Compare</a><a href="#aid">Financial aid</a><a href="#simulator">Payments</a></div></header>
 <main>
 <section class="page" id="home" tabindex="-1">
 <section class="hero">
 <div class="intro">
 <small>COLLEGE COST PLANNER</small>
-<h1>See beyond the<br>first-year <em>offer.</em></h1>
-<p>Compare four years of college costs. See how a lost scholarship changes your bill and your future paycheck.</p>
+<h1>What will college<br><em>really cost?</em></h1>
+<p>Compare college offers, see what happens if a scholarship ends, and work out your monthly loan payment. New here? Try the guided demo with fictional offers.</p>
 <div class="actions"><button class="primary" id="start">Compare my offers →</button><button id="resumeHome" hidden>Resume saved comparison</button><button id="launchTour">▷ Guided demo</button></div><button id="try">Try scholarship loss</button>
 </div>
 <svg viewBox="0 0 520 338" aria-hidden="true" class="campus">
@@ -275,13 +275,13 @@
 <div class="row"><button id="tourBack">Back</button><button class="primary" id="tourNext"></button></div>
 </dialog>
 <aside id="trial" hidden aria-label="Student usability test">
-<button id="resumeTrial" hidden>Resume task</button>
 <section id="trialPanel">
-<div class="row"><small id="trialStep">STUDENT TEST</small><button id="hideTrial">Minimize</button></div>
-<h2 id="trialTitle" tabindex="-1">Can you compare two offers?</h2>
-<p id="trialText">Try three tasks using fictional colleges. Keep all personal information out of the app. Your results stay in this tab unless you share them.</p>
-<div id="trialActions"><button id="beginTrial" class="primary">Start test</button></div>
-<button id="leaveTrial">Exit test</button>
-</section>
-</aside>
+<div class="row"><small id="trialStep">STUDENT TEST</small><button id="leaveTrial">Exit test</button></div>
+<progress id="trialProgress" max="3" value="0" aria-label="Completed tasks"></progress>
+<h2 id="trialTitle" tabindex="-1">Compare three colleges</h2>
+<p id="trialText"></p>
+<div id="trialTool" hidden></div>
+<div id="trialActions"></div>
+<p id="trialStorage" class="fine"></p>
+</section></aside>
 </body></html>

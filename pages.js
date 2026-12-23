@@ -125,8 +125,8 @@ function route(){
   const links=[...$('links').children];
   const current=links.find(a=>a.hash===location.hash)||links[0];
   const id=current.hash.slice(1);
-  for(const link of links){
-    if(link===current) link.setAttribute('aria-current','page');
+  for(const link of [...links,...$('shortcuts').children]){
+    if(link.hash===current.hash) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
   for(const view of document.querySelectorAll('.page')) view.hidden=view.id!==id;

@@ -84,9 +84,9 @@ Open Guided demo on Home to explore the cost, loan and monthly budget consequenc
 
 [Open the optional test](https://finpathdev.github.io/ScholarShift/?test=1#home) · [Timed recording script](DEMO.md)
 
-Invite volunteers to open the test link in a fresh tab. Ask them to use the fictional examples and work independently. The three tasks measure cost comparison, understanding the aid gap and finding a standard monthly payment. Participants can minimize the panel while using the app. Timing includes reading and interruptions. The exercise measures usability of this example, not financial outcomes.
+Invite volunteers to open the test link in a fresh tab. Ask them to use the fictional examples and work independently. The three tasks measure cost comparison, understanding the aid gap and finding a standard monthly payment. The guided v2 test opens a focused view of each calculator. Hints are optional. Results include hint use and active time, excluding hidden tabs and paused sessions. Treat v1 and v2 as different tests because guidance changed.
 
-Results stay in memory. A participant can copy the outcome of each task, elapsed seconds and optional ease rating. There is no automatic upload or account. No names, actual awards or personal financial data are needed. A refresh clears the test. Ask for feedback only if the participant wants to share it.
+The browser saves only the task state, answers, timing, hints and rating for resuming within 24 hours of last activity. Expired data is discarded on the next test visit. Participants can clear results or start over. No automatic upload. If storage is blocked, keep the tab open. Ask participants to copy results only if they want to share them.
 
 For a small pilot, invite five students. Count correct, incorrect and skipped answers separately. Report the number of participants, median time for each task, and the most common point of confusion. Do not count practice runs, automated tests or repeated attempts as separate participants. Keep individual responses out of this public repository. No student results are claimed here.
 
