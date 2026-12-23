@@ -489,3 +489,41 @@ nav strong{font-size:19px}
   #trialTool #payments>div{padding:8px}
   #trialActions summary{padding:12px 0}
 }
+
+.familyBar,.familyHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.familyBar{margin:0 0 14px}
+.familyBar button,.familyLink{background:#7165df12;color:#4839b7;border-color:#9085ee44;min-height:42px}
+.familyLink{margin-top:12px}
+.dark :is(.familyBar button,.familyLink){color:#d3ceff}
+#familyView{width:min(94%,840px);max-height:90dvh;padding:0;overscroll-behavior:contain;background:#fafaff;border:0;border-radius:20px;overflow-wrap:anywhere}
+.dark #familyView,.dark .familyHead{background:#17192f;color:#fafaff}
+.familyHead{position:sticky;top:0;z-index:2;padding:12px 20px;background:white;border-bottom:1px solid #8888ad42}
+.familyHead strong{margin-right:auto}
+.familyHead select{width:auto}
+#familyBody{padding:20px}
+#familyBody button{margin:8px 8px 6px 0}
+#familyView :is(button,select,input){min-height:44px;max-width:100%}
+#familyView :is(input,select){font-size:16px}
+#familyView:lang(te){line-height:1.8}
+#familyView:lang(te) h2{line-height:1.5}
+.familyTop,.familyAsk{border-radius:16px;padding:18px;margin:16px 0}
+.familyTop{background:linear-gradient(115deg,#302666,#5241bc);color:white}
+.familyTop b,.familyCard b{display:block;font-size:clamp(19px,3vw,25px);margin:5px 0}
+.familyTop span,.familyCard span{display:block;font-size:14px}
+.familyAsk{background:#15b49b19;border-left:5px solid #1eaa8e}
+.familyForms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.familyCard,.familyForms fieldset{min-width:0;padding:16px;border:1px solid #8584b560;border-radius:16px;background:#8888af09}
+.familyCard strong{display:block;margin-bottom:10px}
+.familyForms label{margin:12px 0 0}
+.familyForms select,.familyForms input{margin-top:6px}
+@media(max-width:600px){
+.familyForms{grid-template-columns:1fr}
+.familyHead strong{display:none}
+.familyHead{justify-content:space-between;padding:8px 12px}
+#familyBody{padding:14px}
+.familyBar{gap:4px}
+.familyBar button{flex:auto;padding:7px 5px;font-size:13px}
+}
+@media print{.familyBar,.familyLink{display:none}}
+#familyView .familyTop span{color:#f2efff}
+#familyView .familyTop b{color:white}
