@@ -54,6 +54,7 @@ function budgetValues(){
   return {...monthlyBudget(+$('salary').value,+$('cut').value,bills,payment),payment};
 }
 function drawBudget(){
+  drawFuture();
   $('cutLabel').textContent = $('cut').value+'%';
   const output = $('budgetResult');
   const values = budgetValues();

@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=11">
-<script defer src="model.js?v=11"></script>
-<script defer src="finance.js?v=11"></script>
-<script defer src="pages.js?v=11"></script>
-<script defer src="labs.js?v=11"></script>
-<script defer src="app.js?v=11"></script>
-<script defer src="reader.js?v=11"></script>
+<link rel="stylesheet" href="style.css?v=12">
+<script defer src="model.js?v=12"></script>
+<script defer src="finance.js?v=12"></script>
+<script defer src="pages.js?v=12"></script>
+<script defer src="labs.js?v=12"></script>
+<script defer src="explore.js?v=12"></script>
+<script defer src="app.js?v=12"></script>
+<script defer src="reader.js?v=12"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=11"></script>
-<script defer src="tour.js?v=11"></script>
-<script defer src="trial.js?v=11"></script>
+<script defer src="install.js?v=12"></script>
+<script defer src="tour.js?v=12"></script>
+<script defer src="trial.js?v=12"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -32,7 +33,7 @@
 <small>COLLEGE COST PLANNER</small>
 <h1>See beyond the<br>first-year <em>offer.</em></h1>
 <p>Compare four years of college costs. See how a lost scholarship changes your bill and your future paycheck.</p>
-<div class="actions"><button class="primary" id="start">Compare my offers →</button><button id="launchTour">▷ Guided demo</button></div><button id="try">Try scholarship loss</button>
+<div class="actions"><button class="primary" id="start">Compare my offers →</button><button id="resumeHome" hidden>Resume saved comparison</button><button id="launchTour">▷ Guided demo</button></div><button id="try">Try scholarship loss</button>
 </div>
 <svg viewBox="0 0 520 338" aria-hidden="true" class="campus">
 <defs>
@@ -64,6 +65,9 @@
 </section>
 <section class="page" id="compare" tabindex="-1" hidden>
 <div class="row" id="comparison"><div><small id="status">FICTIONAL EXAMPLES</small><h2>Compare college offers</h2></div><div class="actions"><button id="import">Import letter</button><button class="primary" id="add">＋ Add offer</button></div></div>
+<details class="panel explore" id="snapshot"><summary>Save &amp; resume</summary>
+<p>Save one comparison in this browser, including offer names, amounts, salary and budget settings. Anyone using this browser profile can read it. Avoid shared devices. Letters and GPA are excluded.</p>
+<div class="actions"><button class="primary" id="savePlan">Save on device</button><button id="restorePlan" disabled>Resume saved copy</button><button id="forgetPlan" disabled>Delete saved copy</button></div><p id="saveNote" role="status">Changes are temporary until you save here.</p></details>
 <section id="offers" aria-label="College offers"></section>
 <div class="layout">
 <section class="panel"><h2>Yearly net cost</h2><p>After grants and scholarships, before borrowing</p>
@@ -92,7 +96,7 @@
 <textarea id="paste" rows="5" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
 <p id="warning" role="alert"></p>
 <div class="row"><button id="sample">Try text</button><button id="back">Clear</button><button class="primary" id="parse">Review</button></div>
-</section><aside class="panel"><small>BEFORE YOU SAVE</small><h2>Check the fine print</h2><p>Use annual amounts. Verify each digit and remove duplicate totals. Loans and work-study stay separate from grants.</p><h3>Renewal clues</h3><p id="clues" aria-live="polite"></p><a href="#compare">Back to comparison →</a></aside></div>
+</section><aside class="panel"><small>BEFORE YOU SAVE</small><h2>Check the fine print</h2><p>Use annual amounts. Verify each digit and remove duplicate totals. Loans and work-study stay separate from grants.</p><div id="letterWarnings" class="checks" hidden></div><h3>Renewal clues</h3><p id="clues" aria-live="polite"></p><a href="#compare">Back to comparison →</a></aside></div>
 </section>
 <section class="page" id="simulator" tabindex="-1" hidden>
 <section class="panel debt"><button id="skipBudget" type="button">Jump to monthly budget ↓</button>
@@ -148,6 +152,11 @@
 <button type="reset">Reset budget</button></form>
 <div class="labResult" aria-live="polite" id="budgetResult"></div>
 </div><p class="fine">The deduction percentage is your assumption for taxes and benefits. Figures model the first full repayment month. A negative balance means expenses exceed take-home pay.</p></section>
+<section class="panel explore" id="future"><small>FUTURE LIFE SIMULATOR</small><h2>What could I save after graduation?</h2>
+<p>Adjust salary, rent, other bills or extra payments above to compare the same lifestyle across schools.</p>
+<label>Time after graduation <output id="futureLabel"></output><input id="futureYears" type="range" min="1" max="20" value="5"></label>
+<div id="futureRows" aria-live="polite"></div>
+<details><summary>What counts as savings?</summary><p>Starting from zero, we add monthly take-home pay and subtract bills and loan payments until payoff, then just bills. Income and expenses stay flat. No investment returns or interest on shortfalls. Break-even rent uses the first month’s payment and leaves no savings.</p></details></section>
 <div class="exports"><a class="next" href="#careers">Compare career outcomes →</a></div>
 </section>
 <section class="page" id="careers" tabindex="-1" hidden>
@@ -171,6 +180,13 @@
 <button id="applyRisk">Test scholarship loss</button></div>
 </div><p class="fine">This estimate weights grades by credits. Actual renewal rules may also consider enrollment, deadlines or appeals. Testing a loss replaces the current scholarship scenario.</p>
 </section>
+<section class="panel explore"><small>SCHOLARSHIP RISK SIMULATOR</small>
+<h2>How often is each college cheapest?</h2>
+<p>Try your own assumptions. This experiment uses the entered award durations independently of the single loss scenario in Compare.</p>
+<div class="pairs"><label>Chance of loss after year one <output id="lossLabel"></output><input type="range" id="lossRate" min="0" max="100" step="5" value="25"></label>
+<label>Maximum annual tuition growth <output id="capLabel"></output><input type="range" id="growthCap" min="0" max="10" step=".5" value="5"></label></div>
+<p id="stressNote"></p><div id="stressRows" aria-live="polite"></div>
+<details><summary>How the 1,000 runs work</summary><p>Each run picks one uniform growth rate from zero to your maximum for all schools and years. Each multi-year award independently faces your chosen loss chance once. The same random draws repeat for easy comparisons. The 90th percentile is the cost at rank 900, sorted low to high. These are hypothetical settings, not measured odds.</p></details></section>
 <div id="risks" class="tiles"></div><section class="match">
 <div><small>NEGOTIATING AID</small><h2>What would close the gap?</h2>
 <label for="choice">College to compare</label><select id="choice"></select></div>
@@ -183,10 +199,10 @@
 <div class="row"><h1>Your report</h1><button id="print">Preview</button></div><div class="exports"><button id="download" class="primary">Download report</button><button id="pdf">Print / Save PDF</button></div>
 <div class="panel" id="summary"></div>
 </section>
-<footer>Estimates in whole US dollars. Living costs and grants stay flat. Loans and work-study do not reduce net cost. Check renewal terms with each college. Edits stay in this tab until you refresh.</footer>
+<footer>Estimates in whole US dollars. Living costs and grants stay flat. Loans and work-study do not reduce net cost. Check renewal terms with each college. Use Save &amp; resume in Compare to keep edits on this browser.</footer>
 </main>
 <dialog id="editorDialog" aria-labelledby="title"><form id="editor">
-<h2 id="title"></h2><p id="review" hidden></p><details id="flags" hidden><summary>Check skipped lines</summary><ol id="flagList"></ol></details><p>Enter annual amounts in whole US dollars.</p>
+<h2 id="title"></h2><div id="editWarnings" class="checks" hidden></div><p id="review" hidden></p><details id="flags" hidden><summary>Check skipped lines</summary><ol id="flagList"></ol></details><p>Enter annual amounts in whole US dollars.</p>
 <label>College name<input name="school" maxlength="40" required pattern=".*\S.*"></label>
 <label>Tuition and fees<input name="tuition" type="number" required min="0" max="999999"></label>
 <label>Living costs, books and travel<input name="living" type="number" required min="0" max="999999"></label>
@@ -217,7 +233,7 @@
 <div class="row"><input id="siteAddress" readonly value="https://finpathdev.github.io/ScholarShift/"><button id="copySite">Copy link</button></div>
 <p id="installNote" role="status"></p>
 <p id="offlineNote">Connect to the internet for first use and file scanning.</p>
-<p>Installing won’t save your offers. Download a report before refreshing or closing.</p>
+<p>Installing won’t save your offers. Choose Save &amp; resume in Compare before refreshing or closing.</p>
 <button id="doneInstall" class="primary">Done</button>
 </dialog>
 <dialog id="tour" aria-labelledby="tourTitle">

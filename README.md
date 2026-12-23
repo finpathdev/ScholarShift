@@ -2,9 +2,9 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js explore.test.js`.
 
-[Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Offer details are held in memory. Export before refreshing. When updating the offline shell, bump the cache version and asset URLs together.
+[Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Use Save & resume in Compare to keep one browser-local copy. When updating the offline shell, bump the cache version and asset URLs together.
 
 ## Try the demo
 
@@ -14,7 +14,7 @@ With tuition growth at zero, Oakridge costs $68,000 over four years. Choose Oakr
 
 Each year starts with tuition and fees compounded at the selected annual rate, plus flat living costs. Subtract annual grants and any scholarship still in effect, round to whole dollars and floor at zero. Sum four years. Loans and work-study are excluded from discounts. This estimate omits interest and changes in living costs or grant eligibility. Confirm actual aid conditions with the college.
 
-Editing offers resets the scholarship scenario. Refreshing restores the examples. No offer data is uploaded or saved. Print the comparison to keep a copy.
+Editing offers resets the scholarship scenario. Refreshing restores the examples. Saved offers only load when you choose Resume. Print the comparison to keep a copy.
 
 ## AI assistance
 
@@ -52,7 +52,7 @@ Codex implemented the interactive charts, animation and related tests.
 
 ## Navigation and career assumptions
 
-The seven hash routes run on GitHub Pages and share the current comparison while the tab stays open. Refresh resets offers. The color theme alone is saved locally. The scanner displays potential renewal conditions using local keyword matching. Always verify the terms with the college.
+The seven hash routes run on GitHub Pages and share the current comparison while the tab stays open. Refresh resets offers. The theme and any explicitly saved comparison stay in browser storage. The scanner displays potential renewal conditions using local keyword matching. Always verify the terms with the college.
 
 Careers links to six BLS Occupational Outlook Handbook pages with May 2025 U.S. median wages. These are context for a separate user-entered pay scenario. The simple return calculation includes the four-year net cost and four years of forgone pay. It excludes taxes, earnings during study, loan interest, discounting and expenses outside college. Codex implemented the navigation, theme, risk and career features and tests.
 
@@ -89,3 +89,11 @@ Results stay in memory. A participant can copy the outcome of each task, elapsed
 For a small pilot, invite five students. Count correct, incorrect and skipped answers separately. Report the number of participants, median time for each task, and the most common point of confusion. Do not count practice runs, automated tests or repeated attempts as separate participants. Keep individual responses out of this public repository. No student results are claimed here.
 
 Codex helped create the test workflow, scoring checks and recording script.
+
+## Explore uncertainty
+
+In Financial Aid, set tuition growth and loss to zero, then raise loss to 100%. The risk simulator runs 1,000 reproducible hypothetical trials using the four-year model. Each school shares the same tuition growth draw each run, with independent scholarship loss draws. Ties count for each school. These are illustrative inputs, not forecasts.
+
+In Simulator, change housing and the years after graduation. The future comparison tracks income minus expenses and actual scheduled payments, including smaller final payments. Break-even rent leaves no first-month surplus.
+
+Scanner highlights possible loan, work-study, duration, renewal, total, timing and estimate issues using English text patterns. Verify every line. Save & resume stores one unencrypted comparison with financing and budget settings in localStorage, excluding scanned text and grades. Avoid shared browsers. Deleting the saved copy leaves the open session intact. Codex helped implement and test these tools.

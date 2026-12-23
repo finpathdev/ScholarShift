@@ -207,6 +207,7 @@ function render() {
     winners.join(' and ')+(winners.length>1?' tie at ':' has the lowest total at ')+money(lowest)+'.';
 }
 function refresh(){
+  drawStress();
   $('try').textContent = offers.every(o=>examples.includes(o)) ? 'Try scholarship loss' : 'Test assumptions';
   $('start').textContent = offers.every(o=>examples.includes(o)) ? 'Compare my offers →' : offers.length<4 ? 'Add another college →' : 'View comparison →';
   $('simSchool').replaceChildren(...offers.map((o,i)=>new Option(o.school,String(i))));
@@ -228,6 +229,7 @@ function edit(i, imported){
   $('flags').hidden = !imported || !$('flagList').childElementCount;
   $('flags').open = !$('flags').hidden;
   $('review').hidden = !imported;
+  $('editWarnings').hidden=!imported || !$('editWarnings').childElementCount;
   editing = i;
   const offer = imported || offers[i] || {school:'',tuition:'',living:'',grant:0,scholarship:0,years:4};
   $('title').textContent = offers[i] ? 'Edit offer' : 'Add offer';
@@ -441,5 +443,8 @@ $('printReport').onclick = () => window.print();
 $('download').onclick = () => { if(showReport()) $('save').click(); };
 $('pdf').onclick = () => { if(showReport()) window.print(); };
 
+$('futureYears').oninput=drawFuture;
+$('lossRate').oninput=$('growthCap').oninput=drawStress;
+setupSnapshot();
 setupLabs();
 setupPages();

@@ -382,3 +382,18 @@ nav strong{font-size:19px}
 .testing main{padding-bottom:90px}
 @media(max-width:600px){#trialPanel{padding:15px}#trialActions button{font-size:14px}}
 @media print{#trial{display:none}}
+
+.explore{margin:20px 0;min-width:0;overflow-wrap:anywhere}
+.explore summary{font-weight:750}
+.explore p,.checks p{margin:8px 0;font-size:14px}
+.explore .actions{display:flex;flex-wrap:wrap;gap:8px}
+.explore label{display:block;margin:16px 0}
+.explore output{color:#604adc;font-weight:800}
+.dark .explore output{color:#c9bfff}
+.explore input[type=range]{width:100%;display:block}
+.outcome{margin:16px 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.outcome>div{width:100%;background:#8888ac30;border-radius:9px;overflow:hidden}
+.outcome>div>div{height:10px;border-radius:9px;transition:width .16s}
+.outcome p{margin:0}
+.checks{border-left:4px solid #df8735;background:#e7a35319;border-radius:8px;padding:12px;margin:14px 0}
+@media(max-width:640px){.explore .pairs{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.explore .actions button{width:100%}}

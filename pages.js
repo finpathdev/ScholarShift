@@ -152,6 +152,7 @@ function route(){
   window.scrollTo(0,0);
 }
 function updateClues(){
+  drawWarnings();
   const clues=renewalClues($('paste').value);
   $('clues').textContent=clues.length ? clues.join('\n') : 'Lines mentioning GPA, full-time status, credits or renewal will appear here. Confirm conditions with the college.';
 }
