@@ -52,3 +52,16 @@ test('a loan changes cash due now and does not reduce net cost',()=>{
     assert.equal(e.cash+e.loan,e.net);
   }
 });
+
+const {recapRows,resultLines}=require('./trial');
+test('carry forward totals without applying unawarded aid',()=>{
+  const list=[104000,80000,98000].map(total=>({total}));
+  const rows=i=>recapRows(i,list,o=>o).map(r=>r[1]);
+  assert.deepEqual(rows(0),[]);
+  assert.deepEqual(rows(1),[104000,80000,98000,24000]);
+  assert.deepEqual(rows(2),[...rows(1),6000,0,48000,56000]);
+});
+test('compact results distinguish first tries, retries and skips',()=>{
+  assert.deepEqual(resultLines({first:[0,2,-1],answers:[1,2,-1],tries:[2,1,0],elapsed:[15,12,5],hints:[true,false,false]}),
+    [['Costs','incorrect → correct','15s · 2 tries · hint'],['Aid','correct','12s'],['Loan','skipped','5s']]);
+});

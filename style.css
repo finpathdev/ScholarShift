@@ -463,3 +463,29 @@ nav strong{font-size:19px}
 .aidDiagram i:nth-child(4),.billLabels span:nth-child(4):before{background:#438ad1}
 #trialTool #offers article::after{content:'';display:block;height:7px;margin-top:6px;border-radius:5px;background:linear-gradient(to right,var(--color) var(--cost),#8888ac33 var(--cost))}
 @media print{.learnBox{display:none}}
+
+#milestones{display:flex;gap:5px;margin:8px 0 16px}
+#milestones span{flex:1;text-align:center;border-radius:8px;background:#8888ac18;padding:6px 0;font-size:13px;font-weight:700}
+#milestones .done{background:#29bf8d28}
+#milestones [aria-current]{background:#5141be;color:white}
+#recap,.trialResult{background:#8371ee10;border:1px solid #8888ac44;border-radius:12px;padding:12px;margin:10px 0;font-size:15px;line-height:1.45}
+#recap>div,.trialResult{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#recap>div{padding-top:4px}
+#recap>div:nth-child(5),#recap>div:nth-child(9){margin-top:6px;border-top:1px solid #8888ac55}
+#recap b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#trial .trialResult{margin:0;flex-wrap:wrap}
+.trialResult span{font-size:14px}
+#trialActions button{justify-content:center;text-align:center;min-height:48px}
+#trialText{line-height:1.5}
+@media(max-width:520px){
+  body input,body select,body textarea,body main input,body main select{font-size:16px}
+  #shortcuts a{padding:13px 5px}
+  main button{min-height:44px;white-space:normal;max-width:100%}
+  #trialPanel{padding:14px}
+  #trialTool{padding:6px}
+  #trialPanel .row{flex-wrap:wrap;gap:6px}
+  #trialPanel #leaveTrial{min-height:44px}
+  #recap{font-size:14px;padding:10px}
+  #trialTool #payments>div{padding:8px}
+  #trialActions summary{padding:12px 0}
+}

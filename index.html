@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=17">
-<script defer src="model.js?v=17"></script>
-<script defer src="finance.js?v=17"></script>
-<script defer src="pages.js?v=17"></script>
-<script defer src="labs.js?v=17"></script>
-<script defer src="explore.js?v=17"></script>
-<script defer src="app.js?v=17"></script>
-<script defer src="reader.js?v=17"></script>
+<link rel="stylesheet" href="style.css?v=18">
+<script defer src="model.js?v=18"></script>
+<script defer src="finance.js?v=18"></script>
+<script defer src="pages.js?v=18"></script>
+<script defer src="labs.js?v=18"></script>
+<script defer src="explore.js?v=18"></script>
+<script defer src="app.js?v=18"></script>
+<script defer src="reader.js?v=18"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=17"></script>
-<script defer src="tour.js?v=17"></script>
-<script defer src="learn.js?v=17"></script>
-<script defer src="trial.js?v=17"></script>
+<script defer src="install.js?v=18"></script>
+<script defer src="tour.js?v=18"></script>
+<script defer src="learn.js?v=18"></script>
+<script defer src="trial.js?v=18"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -279,8 +279,9 @@
 <section id="trialPanel">
 <div class="row"><small id="trialStep">STUDENT TEST</small><button id="leaveTrial">Exit test</button></div>
 <progress id="trialProgress" max="3" value="0" aria-label="Completed tasks"></progress>
+<div id="milestones" aria-label="Challenge steps"><span>1 Costs</span><span>2 Aid</span><span>3 Loan</span></div>
 <h2 id="trialTitle" tabindex="-1">Compare three colleges</h2>
-<p id="trialText"></p><div id="trialHelp" hidden></div>
+<p id="trialText"></p><div id="recap" hidden></div><div id="trialHelp" hidden></div>
 <div id="trialTool" hidden></div>
 <div id="trialActions"></div>
 <p id="trialStorage" class="fine"></p>
