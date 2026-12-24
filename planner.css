@@ -1,0 +1,31 @@
+.planTools,.planHeader,.planPair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.planTools{margin:16px 0}
+.planTools button{flex:1 1 210px;min-height:48px;color:var(--accent,#5037c7);border:1px solid #8074db55;background:var(--surface,#fff);line-height:1.35}
+.planTools button:hover,#scoreBox button:hover{border-color:var(--accent,#6246e0);box-shadow:0 3px 12px #573cc51c}
+#planView{width:min(94%,850px);max-height:90dvh;border:none;padding:0;background:var(--surface,white);border-radius:20px;overflow-wrap:anywhere;overscroll-behavior:contain}
+.planHeader{padding:15px 20px;position:sticky;top:0;background:inherit;z-index:2;border-bottom:1px solid var(--edge,#dde1ec)}
+.planHeader strong{flex:1 1 140px;font-size:18px}
+.planHeader select{width:auto;max-width:100%}
+#planBody{padding:0 clamp(14px,3vw,24px) 24px}
+.planGrid,.planYears{display:grid;gap:12px;margin:16px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr))}
+.planYears{grid-template-columns:repeat(4,minmax(0,1fr))}
+.planGrid>*{min-width:0}
+#planView :is(input,select,button),#scoreBox :is(button,input){min-height:44px;font-size:16px}
+#planBody :is(input,select){display:block;width:100%;min-width:0;margin-top:6px}
+.planNote,#scoreBox p{font-size:14px;line-height:1.55;color:var(--muted,#515572);margin:12px 0}
+#planView .planCard,#scoreBox .planCard{display:block;min-width:0;overflow-wrap:anywhere;padding:15px;border:1px solid var(--edge,#dfe3ef);border-radius:14px;background:var(--base,#f7f8fd);box-shadow:none}
+.planCard h3{font-size:17px;margin:4px 0 8px}
+.planPair{justify-content:space-between;align-items:start;border-top:1px solid var(--edge,#dfe3ef);padding:10px 0;font-size:14px}
+.planPair span{flex:1 1 108px}
+.planPair bdi{font-weight:750;color:var(--accent,#523bc0)}
+.planFocus{padding:20px;border-radius:16px;background:linear-gradient(115deg,#322477,#5040ba);color:white}
+#planView .planFocus :is(small,h2,span,p){color:white;margin:5px 0}
+.planMeter{height:9px;border-radius:6px;overflow:hidden;background:#9183ee30;margin:14px 0}
+.planMeter div{height:100%;background:#8370ed}
+.planBadge{color:var(--accent,#513cb3);font-size:14px;margin-top:6px}
+#scoreBox{margin:12px 0;padding:12px;background:#7561f00c;border:1px solid #7d72df55;border-radius:12px}
+#scoreBox summary{font-weight:700;cursor:pointer}
+#scoreBox button,#scoreResults article{margin:6px 0;width:100%}
+#scoreResults{max-height:36dvh;overflow:auto}
+@media(max-width:700px){.planYears{grid-template-columns:repeat(2,minmax(0,1fr))}.planHeader{padding:10px}.planHeader select:not([hidden]){order:3;width:100%}.planTools{gap:6px}.planTools button{font-size:14px}#planView .planCard{padding:12px}}
+@media print{.planTools,#scoreBox{display:none}}

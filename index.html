@@ -4,24 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=21">
-<script defer src="model.js?v=21"></script>
-<script defer src="finance.js?v=21"></script>
-<script defer src="pages.js?v=21"></script>
-<script defer src="labs.js?v=21"></script>
-<script defer src="explore.js?v=21"></script>
-<script defer src="app.js?v=21"></script>
-<script defer src="reader.js?v=21"></script>
+<link rel="stylesheet" href="style.css?v=22">
+<script defer src="model.js?v=22"></script>
+<script defer src="finance.js?v=22"></script>
+<script defer src="pages.js?v=22"></script>
+<script defer src="labs.js?v=22"></script>
+<script defer src="explore.js?v=22"></script>
+<script defer src="app.js?v=22"></script>
+<script defer src="reader.js?v=22"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=21"></script>
-<script defer src="tour.js?v=21"></script>
-<script defer src="learn.js?v=21"></script>
-<script defer src="trial.js?v=21"></script>
-<script defer src="family.js?v=21"></script>
+<script defer src="install.js?v=22"></script>
+<script defer src="tour.js?v=22"></script>
+<script defer src="learn.js?v=22"></script>
+<script defer src="trial.js?v=22"></script>
+<script defer src="family.js?v=22"></script>
+<link rel="stylesheet" href="planner.css?v=22">
+<script defer src="planner.js?v=22"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -30,7 +32,7 @@
 <button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button></nav><div id="shortcuts" aria-label="Quick links" role="navigation"><a href="#compare">Compare</a><a href="#aid">Financial aid</a><a href="#simulator">Payments</a></div></header>
 <main>
 <section class="page" id="home" tabindex="-1">
-<div class="familyBar"><label for="homeLanguage">🌐 10 languages</label><select id="homeLanguage" dir="auto"></select><button id="familyStart" data-family="">Family comparison ↗</button></div>
+<div class="familyBar"><label for="homeLanguage">🌐 10 languages</label><select id="homeLanguage" dir="auto"></select><button id="familyStart" data-family="">Family comparison ↗</button><button data-plan="parent">Parent Mode</button></div>
 <section class="hero">
 <div class="intro">
 <small>COLLEGE COST PLANNER</small>
@@ -64,6 +66,7 @@
 <g color="#163f50"><use href="#pine" transform="translate(43 299) scale(1.27)"/><use href="#pine" transform="translate(499 291) scale(1.39)"/><use href="#pine" x="406" y="298"/></g>
 <path d="M0 283q68-42 113 16 35-19 63 39H0M520 268q-60 2-77 39-55-16-80 31h157" fill="#285654"/>
 </svg></section>
+<div class="planTools"><button data-plan="dna">College Decision DNA</button><button data-plan="timeline">Scholarship Survival Timeline</button><button data-lookup>Find tuition · College Scorecard</button></div>
 <div class="tiles"><a href="#scanner"><span>↥</span><h2>Scan a letter</h2><p>Review aid from a PDF or screenshot.</p></a><a href="#simulator"><span>◷</span><h2>Play out repayment</h2><p>See how far an extra $100 goes.</p></a><a href="#careers"><span>↗</span><h2>Explore careers</h2><p>Compare six paths with your own salary estimate.</p></a></div>
 </section>
 <section class="page" id="compare" tabindex="-1" hidden>
@@ -72,6 +75,8 @@
 <p>Save one comparison in this browser, including offer names, amounts, salary and budget settings. Anyone using this browser profile can read it. Avoid shared devices. Letters and GPA are excluded.</p>
 <div class="actions"><button class="primary" id="savePlan">Save on device</button><button id="restorePlan" disabled>Resume saved copy</button><button id="forgetPlan" disabled>Delete saved copy</button></div><p id="saveNote" role="status">Changes are temporary until you save here.</p></details>
 <button data-family="" class="familyLink">Family comparison · 10 languages ↗</button>
+<button class="familyLink" data-plan="parent">Parent Mode</button>
+<div class="planTools"><button data-plan="dna">College Decision DNA</button><button data-plan="timeline">Scholarship Survival Timeline</button><button data-lookup>Find tuition · College Scorecard</button></div>
 <section id="offers" aria-label="College offers"></section>
 <div class="layout">
 <section class="panel"><h2>Yearly net cost</h2><p>After grants and scholarships, before borrowing</p>
@@ -216,6 +221,12 @@
 </main>
 <dialog id="editorDialog" aria-labelledby="title"><form id="editor">
 <h2 id="title"></h2><div id="editWarnings" class="checks" hidden></div><p id="review" hidden></p><details id="flags" hidden><summary>Check skipped lines</summary><ol id="flagList"></ol></details><p>Use whole US dollars. Keep monthly charges and one-time grants out of the annual amounts.</p>
+<details id="scoreBox"><summary>Find tuition · College Scorecard</summary>
+<p>Search sends only your query to the U.S. Department of Education. Latest reported annual tuition and fees may differ from your offer. Verify the campus and residency. No living costs or aid are imported.</p>
+<label>College name to search<input id="scoreQuery" type="search" maxlength="100" autocomplete="off" placeholder="e.g. Rice University"></label>
+<button type="button" id="scoreFind">Search colleges</button>
+<div id="scoreResults" aria-live="polite"></div>
+<a href="https://collegescorecard.ed.gov/" target="_blank" rel="noopener noreferrer">Open College Scorecard ↗</a></details>
 <label>College name<input name="school" maxlength="40" required pattern=".*\S.*"></label>
 <label>Tuition and fees<input name="tuition" type="number" required min="0" max="999999"></label>
 <label>Living costs, books and travel<input name="living" type="number" required min="0" max="999999"></label>
@@ -292,4 +303,5 @@
 <dialog id="familyView" aria-labelledby="familyTitle">
 <div class="familyHead"><strong id="familyTitle"></strong><select id="familyLang" aria-label="Language / Idioma / اللغة" dir="auto"><option value="en" lang="en" dir="auto">English</option><option value="es" lang="es" dir="auto">Español</option><option value="te" lang="te" dir="auto">తెలుగు</option><option value="ar" lang="ar" dir="auto">العربية</option><option value="hi" lang="hi" dir="auto">हिन्दी</option><option value="zh-Hans" lang="zh-Hans" dir="auto">简体中文</option><option value="vi" lang="vi" dir="auto">Tiếng Việt</option><option value="fr" lang="fr" dir="auto">Français</option><option value="pt" lang="pt" dir="auto">Português</option><option value="ko" lang="ko" dir="auto">한국어</option></select><button id="familyClose"></button></div>
 <div id="familyBody"></div></dialog>
+<dialog id="planView" aria-labelledby="planHeading"><div class="planHeader"><strong id="planHeading"></strong><select id="planLocale" aria-label="Language / Idioma / اللغة"></select><button id="planClose">Close</button></div><div id="planBody"></div></dialog>
 </body></html>

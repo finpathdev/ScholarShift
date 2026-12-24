@@ -2,7 +2,7 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js explore.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js explore.test.js family.test.js planner.test.js`.
 
 [Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Use Save & resume in Compare to keep one browser-local copy. When updating the offline shell, bump the cache version and asset URLs together.
 
@@ -110,3 +110,13 @@ Scanner highlights possible loan, work-study, duration, renewal, total, timing a
 
 ## Family comparison
 Open Family comparison on Home or Compare. English, Spanish, Telugu, Arabic, Hindi, Simplified Chinese, Vietnamese, French, Portuguese and Korean are available inside the family tool. Only the language preference is stored by this tool. Use the current offers or enter two temporary examples. For each uncertain renewable scholarship, enumerate keeping its entered duration or ending it after year one. In each combination subtract the cheapest total from each school’s four-year cost. Show each school’s largest difference and highlight the smallest of these differences, including ties. The question prioritizes the largest unresolved change in one school’s cost. This is a comparison of endpoints, not a probability model. No translation service receives student data. Codex assisted with implementation, translation and testing.
+
+## Planning tools
+
+From Home or Compare, try College Decision DNA. Set the yearly family contribution and expected starting salary for each college. Goal selections keep distinct pay assumptions for each career during the session. National BLS medians are context only. The ranking divides a weighted mix of four-year funding gaps by monthly gross pay. Early-loss weights are 0%, 50%, and 100%. No renewal probability is inferred. The recommendation measures affordability alone. It does not assess admissions or academic fit.
+
+In Scholarship Survival Timeline, choose Oakridge and set the last funded year to 1. At zero growth this adds $36,000. Enter $8,000 in replacement aid each affected year to bring the total to $80,000. Recovery is limited to the incremental loss. Planner edits are temporary and do not change saved offers. Parent Mode summarizes the same offers in ten languages, including first-year cost and remaining gaps after the annual budget. Verify translated terms against the original award.
+
+Find tuition queries the [College Scorecard](https://collegescorecard.ed.gov/) schools API using the public, rate-limited DEMO_KEY. Only enter a college name in the search box. Only the search query and fixed API parameters are sent, never offer data or uploaded letters. A click imports a school name and the latest reported in-state or out-of-state tuition and fees into the editor for review. Reporting years can differ and figures may lag current offers. Check the campus, residency and award letter. If offline or rate limited, enter amounts manually. For higher traffic, use a server-side proxy with a registered key and rate limits. Never put private keys into the static website.
+
+ChatGPT and Codex implemented these planning tools, translations and regression tests with user direction.

@@ -1,6 +1,6 @@
 'use strict';
-const cacheName='scholarshift-core-v21';
-const files=['./','./family.js?v=21','./index.html','./style.css?v=21','./model.js?v=21','./finance.js?v=21','./pages.js?v=21','./labs.js?v=21','./explore.js?v=21','./app.js?v=21','./tour.js?v=21','./learn.js?v=21','./trial.js?v=21','./reader.js?v=21','./install.js?v=21','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const cacheName='scholarshift-core-v22';
+const files=['./','./planner.js?v=22','./planner.css?v=22','./family.js?v=22','./index.html','./style.css?v=22','./model.js?v=22','./finance.js?v=22','./pages.js?v=22','./labs.js?v=22','./explore.js?v=22','./app.js?v=22','./tour.js?v=22','./learn.js?v=22','./trial.js?v=22','./reader.js?v=22','./install.js?v=22','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 const allowed = new Set(files.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))));
