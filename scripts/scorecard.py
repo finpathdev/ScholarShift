@@ -9,10 +9,21 @@ def fetch(url):
         return response.read()
 def date(name):
     return datetime.datetime.strptime(name[-12:-4],'%m%d%Y').date()
-files = {fallback}
+files = {fallback,'Most-Recent-Cohorts-Institution_11022026.zip','Most-Recent-Cohorts-Institution_06102026.zip'}
 for url in ['https://catalog.data.gov/dataset/college-scorecard','https://collegescorecard.ed.gov/data/']:
     try:
         html = fetch(url).decode()
+        if 'collegescorecard.ed.gov' in url:
+            from urllib.parse import urljoin
+            scripts=re.findall(r'<script[^>]*?src="([^"]+\.js[^"]*)"',html)
+            for script in scripts[:20]:
+                src=urljoin(url,script)
+                if src.startswith('https://collegescorecard.ed.gov/'):
+                    try:
+                        html += fetch(src).decode()
+                    except Exception:
+                        continue
+            print('Official data page releases:',set(re.findall(r'Most-Recent-Cohorts-Institution_\d{8}\.zip',html)))
         files.update(re.findall(r'Most-Recent-Cohorts-Institution_\d{8}\.zip',html))
     except Exception as e:
         print('Catalog unavailable',e)
