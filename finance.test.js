@@ -112,3 +112,13 @@ test('recurring and one-time grants stack only in year one',()=>{
   const fields=readAward('State grant $4000\nOne-time grant $2000').fields;
   assert.deepEqual(require('./model')({...fields,tuition:10000,living:0,scholarship:0,years:1}).annual,[4000,6000,6000,6000]);
 });
+
+test('multi-year totals and ambiguous award durations stay out of annual costs',()=>{
+  for(const line of ['Tuition $84000 over four years','Scholarship $24,000 for four years','Grant $4,000 per term','Housing $50 per night','Scholarship $1,000 - $2,000','Grant $4000–6000','Fees $120 bimonthly']){
+    assert.deepEqual(readAward(line).fields,{},line);
+  }
+  assert.equal(readAward('Scholarship $6000 per year').fields.scholarship,6000);
+});
+test('colon or dash variations of the same label never double-count a charge',()=>{
+  assert.deepEqual(readAward('Tuition: $20,000\nTuition — $20,000'),{fields:{tuition:20000},skipped:1});
+});

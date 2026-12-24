@@ -544,3 +544,16 @@ nav strong{font-size:19px}
 .familyBar select{width:100%;min-width:0}
 #familyView .familyHead select{flex:1;min-width:0}
 }
+
+/* Shared scratch calculator and neutral challenge cards */
+#scratchSlot{max-width:460px;margin:12px 0}
+.trialCost,.mathButtons{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.trialBar{height:6px;border-radius:6px;background:#8064e4;margin:4px 0 14px}
+.scratchMath{padding:10px 12px;border:1px solid #9380e066;border-radius:13px;background:var(--surface,#fff);margin:10px 0 0}
+.scratchMath summary{font-weight:700;cursor:pointer;padding:6px 0;color:var(--accent,#5140aa)}
+.mathLine{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:6px;margin-top:6px}
+.mathLine :is(input,select){min-width:0;width:100%;padding:8px 5px;margin:0;font-size:16px;min-height:44px}
+.scratchMath output{display:block;padding:10px 0;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mathButtons button{flex:auto;min-height:44px;padding:6px}
+.mathButtons button:disabled{opacity:.55}
+@media print{#scratchSlot{display:none}}

@@ -10,20 +10,20 @@ const trialTasks = [
     correct:1, explanation:'Cedar State costs $80,000. Without renewal, Oakridge rises to $104,000.'
   },
   {
-    title:'How much help each year?',
-    text:'Maya wants Oakridge to cost the same as Cedar State. If she gets the same extra amount every year for four years, how much does she need each year?',
+    title:'How much extra aid per year?',
+    text:'Oakridge costs more than Cedar State over four years. Maya wants to close that gap with an equal grant in each of the four years. How much should she ask for in ONE year?',
     terms:["Financial aid","Gap","Grant"], feedback:'The full difference covers four years. Divide it into four equal parts to find the amount for one year.',
-    button:'Check the aid gap', hint:'The gap is the difference in total costs. Look for the amount per year, not the four-year total.',
+    button:'Work out the yearly grant', hint:'Divide the full four-year gap by the number of years the grant will cover.',
     options:['$24,000','$12,000','$6,000'],
-    correct:2, explanation:'The $24,000 gap is spread over four years, so Oakridge needs $6,000 more per year.'
+    correct:2, explanation:'$104,000 − $80,000 = $24,000 across all four years. $24,000 ÷ 4 = $6,000 of extra aid each year.'
   },
   {
     title:'What does Maya pay each month?',
-    text:'Maya didn’t get the extra aid. She can pay $12,000 a year at Oakridge and borrows the rest at 6% for 10 years. What’s her regular monthly loan payment?',
-    terms:["Loan","Interest","Monthly payment"], feedback:'Find the regular monthly amount for Oakridge. The larger optional payment includes an extra $100.',
-    button:'Explore loan payments', hint:'Find Monthly in the Oakridge payment breakdown. Ignore extra payments and total interest.',
+    text:'Maya didn’t get the extra aid. She can pay $12,000 a year at Oakridge and borrows the rest at 6% for 10 years. What’s her regular monthly payment, rounded to the nearest dollar?',
+    terms:["Loan","Interest","Monthly payment"], feedback:'The monthly rate shown applies to each $1,000 borrowed. Check the number of thousands in the loan.',
+    button:'Work out the monthly payment', hint:'Divide the loan by 1,000. Multiply that result by the monthly cost per $1,000, then round to the nearest dollar.',
     options:['$622','$722','$355'],
-    correct:0, explanation:'The $56,000 balance costs about $622 per month. The $722 figure includes a $100 extra payment.'
+    correct:0, explanation:'$56,000 ÷ $1,000 = 56. At about $11.10 per $1,000, that’s $621.60, or $622 a month.'
   }
 ];
 
@@ -32,8 +32,8 @@ function recapRows(index,list,calc){
   const totals=list.map((o,i)=>calc(o,0,i===0).total);
   const rows=list.map((o,i)=>[o.school,totals[i]]);
   const gap=totals[0]-totals[1];
-  rows.push(['Four-year difference',gap]);
-  if(index===2)rows.push(['Extra aid needed per year',gap/4],['Extra aid received',0],['Maya pays over 4 years',12000*4],['Loan for Oakridge',totals[0]-12000*4]);
+  rows.push(['Gap for all 4 years combined',gap]);
+  if(index===2)rows.push(['Grant needed each year',gap/4],['Grant actually received',0],['Maya pays over 4 years',12000*4],['Loan for Oakridge',totals[0]-12000*4]);
   return rows;
 }
 function resultLines(state){
@@ -70,13 +70,46 @@ function validTrial(s,now){
     Array.isArray(s.hints) && s.hints.length===3 && s.hints.every(h=>typeof h==='boolean') &&
     (s.rating===null || (s.answers.length===3 && ratings.includes(s.rating)));
 }
-if(typeof module!=='undefined') module.exports={recapRows,resultLines,scoreTrial,trialTasks,validTrial,recordTry};
+function arithmetic(left,op,right){
+  const clean=x=>String(x).trim().replace(/^[$]/,'');
+  const parse=x=>/^-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(clean(x))?Number(clean(x).replaceAll(',','')):NaN;
+  const a=parse(left),b=parse(right);
+  if(!Number.isFinite(a)||!Number.isFinite(b))return null;
+  const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'&&b!==0?a/b:NaN;
+  return Number.isFinite(n)?n:null;
+}
+function calculator(){
+  const box=document.createElement('details');
+  box.className='scratchMath';
+  box.innerHTML=`<summary>Calculator</summary>
+    <div class="mathLine">
+      <input inputmode="decimal" autocomplete="off" placeholder="Number" aria-label="First number">
+      <select aria-label="Operation"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+      <input inputmode="decimal" autocomplete="off" placeholder="Number" aria-label="Second number">
+    </div>
+    <output aria-live="polite">Enter two numbers</output>
+    <div class="mathButtons"><button type="button" disabled>Use result</button><button type="button">Clear</button></div>`;
+  const [a,b]=box.querySelectorAll('input'),op=box.querySelector('select'),answer=box.querySelector('output');
+  const [use,clear]=box.querySelectorAll('button');
+  let n=null;
+  function update(){
+    n=arithmetic(a.value,op.value,b.value);
+    use.disabled=n===null;
+    answer.textContent=!a.value||!b.value?'Enter two numbers':n!==null?'= '+n.toLocaleString('en-US',{maximumFractionDigits:8}):op.value==='/'&&Number(b.value)===0?'Cannot divide by zero':'Check both numbers';
+  }
+  for(const field of [a,b,op])field.oninput=update;
+  use.onclick=()=>{a.value=String(n);b.value='';update();op.focus();};
+  clear.onclick=()=>{a.value=b.value='';op.value='+';update();a.focus();};
+  return box;
+}
+if(typeof document!=='undefined')$('scratchSlot').append(calculator());
+if(typeof module!=='undefined') module.exports={arithmetic,recapRows,resultLines,scoreTrial,trialTasks,validTrial,recordTry};
 else if(new URLSearchParams(location.search).get('test')==='1'){
-  const key='scholarshift:guided:v4';
+  const key='scholarshift:guided:v5';
   const blank=()=>({first:[],tries:[0,0,0],answers:[],elapsed:[],ms:0,hints:[false,false,false],open:false,rating:null});
   let state=blank(),started=null,active=false,summary='';
   const actions=$('trialActions'),tool=$('trialTool');
-  const tools=[$('offers'),$('target').closest('.match'),$('payments')];
+
   const storage=$('trialStorage');
   const unavailable=()=>storage.textContent='Storage unavailable. Keep this tab open to finish.';
   storage.textContent='Progress stays in this browser for 24 hours after your last activity. Nothing is sent automatically.';
@@ -167,15 +200,30 @@ else if(new URLSearchParams(location.search).get('test')==='1'){
     showTerms($('trialHelp'),task.terms);
     run();
     persist();
-    if(state.open){
-      tool.replaceChildren(tools[index]);
+    if(state.open || index>0){
+      tool.replaceChildren();
       tool.hidden=false;
       if(index===0){
-        const totals=offers.map((offer,i)=>project(offer,0,i===0).total);
-        [...$('offers').children].forEach((card,i)=>{
-          card.style.setProperty('--cost',100*totals[i]/Math.max(...totals)+'%');
+        // Each offer gets the same treatment. No winner badges or solved panels.
+        const totals=offers.map((o,i)=>project(o,0,i===0).total);
+        offers.forEach((o,i)=>{
+          const row=document.createElement('div'),amount=document.createElement('strong');
+          amount.textContent=money(totals[i]);
+          row.className='trialCost';
+          row.append(o.school,amount);
+          const bar=document.createElement('div');
+          bar.className='trialBar';
+          bar.style.width=100*totals[i]/Math.max(...totals)+'%';
+          tool.append(row,bar);
         });
+      }else{
+        const info=document.createElement('div');
+        info.textContent=index===1?'Four-year gap = the extra cost over the entire degree. Your answer should cover just one year.':'For this 10-year loan at 6%, each $1,000 borrowed costs about $11.10 per month. Round only at the end.';
+        tool.append(info);
       }
+      const calc=calculator();
+      calc.open=index>0;
+      tool.append(calc);
       const prompt=document.createElement('strong');
       prompt.textContent='Choose your answer';
       actions.append(prompt);
@@ -220,7 +268,7 @@ else if(new URLSearchParams(location.search).get('test')==='1'){
     const final=scoreTrial(answers);
     const score=results.filter(s=>s==='correct').length;
     const lines=resultLines(state);
-    summary=['ScholarShift v4 · '+score+'/3 first try',...lines.map(line=>line.join(' · ')),'Ease · '+rating].join('\n');
+    summary=['ScholarShift v5 · '+score+'/3 first try',...lines.map(line=>line.join(' · ')),'Ease · '+rating].join('\n');
     screen('RESULTS',score+' of 3 correct on the first try',final.filter(r=>r==='correct').length+' of 3 solved including retries. No responses were sent. If you want to share your results, copy them and send them to the person who invited you.');
     for(const [name,status,meta] of lines){
       const card=document.createElement('div');
@@ -245,20 +293,20 @@ else if(new URLSearchParams(location.search).get('test')==='1'){
       try{ await navigator.clipboard.writeText(summary); $('trialText').textContent='Copied. You choose whether to share these results.'; }
       catch{output.hidden=false;output.select();$('trialText').textContent='Use Copy to copy the selected results.';}
     },true);
-    const key=document.createElement('details');
+    const answerKey=document.createElement('details');
     const heading=document.createElement('summary');
     heading.textContent='Review the answers';
-    key.append(heading);
+    answerKey.append(heading);
     for(const task of trialTasks){
       const line=document.createElement('p');
       line.textContent=task.explanation;
-      key.append(line);
+      answerKey.append(line);
     }
-    actions.append(key);
+    actions.append(answerKey);
     action('Clear results and leave',()=>{
       if(!confirm('Delete these test results from this browser and leave?'))return;
       active=false;
-      try{localStorage.removeItem('scholarshift:guided:v4');}catch{unavailable();}
+      try{localStorage.removeItem(key);}catch{unavailable();}
       location.replace(location.pathname+'#home');
     });
   }
@@ -277,7 +325,7 @@ else if(new URLSearchParams(location.search).get('test')==='1'){
   render();
   const resume=!!state.saved;
   screen('GUIDED STUDENT TEST',resume?'Welcome back':'Help Maya choose a college',
-    'Compare three fictional colleges, find the extra aid Maya needs, then check her loan payment. Open each calculator and pick an answer. Tap underlined words for help. You can retry, and we score your first answer.');
+    'Compare three fictional colleges, find the extra aid Maya needs, then check her loan payment. Use the numbers provided and choose an answer. A calculator is available. Tap underlined words for help. You can retry, and we score your first answer.');
   action(resume?(state.rating?'View saved results':state.answers.length===3?'Finish test':'Resume task '+(state.answers.length+1)):'Start test',nextTask,true);
   if(resume)action('Start over',()=>{
     if(!confirm('Clear the saved test and start again?'))return;

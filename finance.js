@@ -25,7 +25,8 @@ function readAward(text, flags = [], verified = []) {
     const matches = categories.filter(([,pattern])=>pattern.test(line));
     const dollars = line.match(/\$\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.00)?(?![\w,.])/g) || [];
     const label = line.split('$')[0].trim().toLowerCase().replace(/[|:\s]+/g,' ').trim();
-    const unique = !seen.has(label);
+    const normalized=label.replace(/[–—-]+$/, '').trim();
+    const unique = !seen.has(normalized);
     // Strip only a recognized timing qualifier. Keep ambiguous amounts for manual review.
     const firstOnly=/\b(?:first[- ]year(?: only)?|year (?:one|1) only|one[- ]time|non[- ]?renewable|not renewable|one[- ]year only|freshman year only)\b/i;
     const monthly=/\b(?:monthly|each month|per month|a month)\b|\/\s*(?:mo|month)\b/i;
@@ -33,7 +34,7 @@ function readAward(text, flags = [], verified = []) {
     const periodic=monthly.test(line);
     const charge=periodic && ['tuition','living'].includes(matches[0]?.[0]);
     const cleaned=(once ? line.replace(firstOnly,'') : charge ? line.replace(monthly,'') : line).replace(/\(\s*\)/g,'');
-    const ambiguous=/\b(?:weekly|daily|week|weeks|day|days|month|months|biweekly|fortnight|second year|third year|fourth year|two years|three years)\b/i.test(cleaned);
+    const ambiguous=/\b(?:weekly|daily|week|weeks|day|days|month|months|biweekly|fortnight|second year|third year|fourth year|night|nightly|nights|bimonthly|quarterly|years|(?:two|three|four)[- ]year|multi[- ]?year)\b/i.test(cleaned);
     const safe = matches.length===1 && (!periodic || charge) && !ambiguous && !(charge && table) && !/loan|work.study|semester|quarter|term|total|subtotal|fall|spring|summer|winter|per credit|up to|estimated aid|\(|-\s*\$/i.test(cleaned);
     const validTable = table && dollars.length===3 && safe &&
       /^[a-zA-Z &/,'-]+$/.test(label) &&
@@ -58,7 +59,7 @@ function readAward(text, flags = [], verified = []) {
     const annual=value(dollars.at(-1));
     fields[key]=(fields[key]||0)+annual;
     if(validTable) verified.push({label:line.split('$')[0].replace(/[|:]/g,'').trim(),annual});
-    seen.add(label);
+    seen.add(normalized);
   }
   return {fields,skipped};
 }

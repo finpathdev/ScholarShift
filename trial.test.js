@@ -65,3 +65,18 @@ test('compact results distinguish first tries, retries and skips',()=>{
   assert.deepEqual(resultLines({first:[0,2,-1],answers:[1,2,-1],tries:[2,1,0],elapsed:[15,12,5],hints:[true,false,false]}),
     [['Costs','incorrect → correct','15s · 2 tries · hint'],['Aid','correct','12s'],['Loan','skipped','5s']]);
 });
+
+const {arithmetic}=require('./trial');
+test('scratch calculator accepts formatted aid and chained loan amounts',()=>{
+  assert.equal(arithmetic('$104,000','-','80,000'),24000);
+  assert.equal(arithmetic(24000,'/',4),6000);
+  assert.equal(arithmetic('56','*','11.10'),621.6);
+  assert.equal(arithmetic('12000','+','5000'),17000);
+});
+test('calculator rejects missing inputs, invalid groupings and division by zero',()=>{
+  for(const v of ['', '2,00', '10e5', 'Infinity', '2+3']) assert.equal(arithmetic(v,'+',2),null);
+  assert.equal(arithmetic(100,'/',0),null);
+});
+test('questions and hints do not supply the numerical answers',()=>{
+  for(const t of trialTasks.slice(1))for(const part of [t.text,t.hint,t.feedback])assert.ok(!part.includes(t.options[t.correct]));
+});

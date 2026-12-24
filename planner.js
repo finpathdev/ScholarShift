@@ -198,7 +198,16 @@ if(typeof document!=='undefined') (()=>{
   // Keep address, budget, and personal award data out of Scorecard requests.
   const search=$('scoreQuery'),box=$('scoreResults'),find=$('scoreFind');
   let controller;
+  // Keep only public matches in this tab. Never persist a search term or an offer.
   const cache=new Map();
+  const recentKey='scholarshift:scorecard:1';
+  function recent(){
+    try{
+      const data=JSON.parse(sessionStorage.getItem(recentKey));
+      if(data && Date.now()-data.at<86400000 && Array.isArray(data.results))return data;
+    }catch{}
+    return null;
+  }
   function cancel(){
     controller?.abort();controller=null;box.replaceChildren();find.disabled=false;
   }
@@ -213,18 +222,32 @@ if(typeof document!=='undefined') (()=>{
     const timeout=setTimeout(()=>req.abort(),12000);
     box.textContent='Looking up colleges…';find.disabled=true;
     try{
-      if(!cache.has(key)){
+      let rows,warning='';
+      if(cache.has(key)){rows=cache.get(key);warning='Showing results from your earlier search in this tab. Verify the latest amount with the college.';}
+      else try{
         const params=new URLSearchParams({api_key:'DEMO_KEY','school.name':q,per_page:20,
           fields:'id,school.name,school.city,school.state,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state'});
         const res=await fetch('https://api.data.gov/ed/collegescorecard/v1/schools.json?'+params,{signal:req.signal,referrerPolicy:'no-referrer'});
         if(!res.ok)throw Error(String(res.status));
-        const rows=scorecardRecords(await res.json());
+        const data=await res.json();
         if(controller!==req)return;
-        cache.set(key,rows);
+        if(!Array.isArray(data.results))throw Error('Invalid response');
+        rows=scorecardRecords(data);
+        if(rows.length){
+          cache.set(key,rows);
+          const combined=[...data.results,...(recent()?.results||[])];
+          const results=combined.filter((r,i)=>combined.findIndex(x=>x.id===r.id)===i).slice(0,60);
+          try{sessionStorage.setItem(recentKey,JSON.stringify({at:Date.now(),results}));}catch{}
+        }
+      }catch(error){
+        const previous=recent();
+        rows=scorecardRecords(previous||{}).filter(row=>row.name.toLowerCase().includes(key));
+        if(!rows.length)throw error;
+        warning='Live search unavailable. Showing only recent matches saved in this tab. Verify tuition before using it.';
       }
       if(controller!==req)return;
-      const rows=cache.get(key);
       box.replaceChildren();
+      if(warning)note(box,warning);
       if(!rows.length)note(box,'No match. Try a shorter name or enter tuition manually.');
       for(const row of rows){
         const p=card(box);
