@@ -17,9 +17,10 @@ function decisionRows(list,growth,cash,pays,weight,calc){
   });
   return rows.sort((a,b)=>a.months-b.months);
 }
+if(typeof module!=='undefined')var {collegeMetrics}=require('./catalog');
 function scorecardRecords(data){
   return (data.results||[]).filter(r=>Number.isInteger(r.id)&&r['school.name']).map(r=>({
-    name:r['school.name'],state:r['school.state'],city:r['school.city'],id:r.id,
+    name:r['school.name'],state:r['school.state'],city:r['school.city'],id:r.id,metrics:collegeMetrics(r),retrieved:r.retrieved,
     fees:['in_state','out_of_state'].map(key=>{
       const n=r['latest.cost.tuition.'+key];
       return Number.isInteger(n)&&n>=0&&n<=999999?n:null;
@@ -212,7 +213,35 @@ if(typeof document!=='undefined') (()=>{
     controller?.abort();controller=null;box.replaceChildren();find.disabled=false;
   }
   dialog.addEventListener('close',()=>{cancel();search.value='';$('scoreBox').open=false;});
-  search.oninput=cancel;
+  function showSchools(rows){
+      for(const row of rows){
+        const p=card(box);
+        node(p,'strong',row.name);
+        note(p,[row.city,row.state].filter(Boolean).join(', ')+' · '+row.id);
+        note(p,row.retrieved?'Index · retrieved '+row.retrieved:'College Scorecard · latest reported figures');
+        ['Completion rate','Median federal debt of graduates','Median earnings 10 years after entry'].forEach((label,i)=>pair(p,label,row.metrics[i]));
+        row.fees.forEach((amount,i)=>{
+          const title=i?'Out-of-state':'In-state';
+          if(amount===null){note(p,title+' unavailable');return;}
+          const use=node(p,'button',title+' · '+money(amount));use.type='button';
+          use.onclick=()=>{
+            const f=form.elements;
+            if(f.school.value&&f.school.value!==row.name.slice(0,40)&&!confirm('Replace the college name and tuition? Other amounts will stay unchanged. Check that they belong to this school.'))return;
+            f.school.value=row.name.slice(0,40);f.school.setCustomValidity('');f.tuition.value=amount;
+            cancel();note(box,'Applied '+title.toLowerCase()+' tuition for '+row.name+'. Verify the name, living costs and aid before saving.');
+            f.tuition.focus();
+          };
+        });
+      }
+  }
+  function suggest(){
+    if(!window.localColleges||search.value.trim().length<2)return;
+    const rows=scorecardRecords({results:window.localColleges(search.value.trim())});
+    if(rows.length)showSchools(rows);
+    else note(box,'No local matches. Try the online search or another spelling.');
+  }
+  search.oninput=()=>{cancel();suggest();};
+  search.addEventListener('catalogready',()=>{if(!controller&&!box.childElementCount)suggest();});
   search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find.click();}};
   find.onclick=async()=>{
     cancel();
@@ -226,7 +255,7 @@ if(typeof document!=='undefined') (()=>{
       if(cache.has(key)){rows=cache.get(key);warning='Showing results from your earlier search in this tab. Verify the latest amount with the college.';}
       else try{
         const params=new URLSearchParams({api_key:'DEMO_KEY','school.name':q,per_page:20,
-          fields:'id,school.name,school.city,school.state,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state'});
+          fields:scoreFields.join(',')});
         const res=await fetch('https://api.data.gov/ed/collegescorecard/v1/schools.json?'+params,{signal:req.signal,referrerPolicy:'no-referrer'});
         if(!res.ok)throw Error(String(res.status));
         const data=await res.json();
@@ -242,30 +271,15 @@ if(typeof document!=='undefined') (()=>{
       }catch(error){
         const previous=recent();
         rows=scorecardRecords(previous||{}).filter(row=>row.name.toLowerCase().includes(key));
-        if(!rows.length)throw error;
+        if(!rows.length){rows=scorecardRecords({results:window.localColleges(q)});if(!rows.length)throw error;warning='Live search unavailable. Showing the local index. Verify the amounts.';}
+        else 
         warning='Live search unavailable. Showing only recent matches saved in this tab. Verify tuition before using it.';
       }
       if(controller!==req)return;
       box.replaceChildren();
       if(warning)note(box,warning);
-      if(!rows.length)note(box,'No match. Try a shorter name or enter tuition manually.');
-      for(const row of rows){
-        const p=card(box);
-        node(p,'strong',row.name);
-        note(p,[row.city,row.state].filter(Boolean).join(', ')+' · '+row.id);
-        row.fees.forEach((amount,i)=>{
-          const title=i?'Out-of-state':'In-state';
-          if(amount===null){note(p,title+' unavailable');return;}
-          const use=node(p,'button',title+' · '+money(amount));use.type='button';
-          use.onclick=()=>{
-            const f=form.elements;
-            if(f.school.value&&f.school.value!==row.name.slice(0,40)&&!confirm('Replace the college name and tuition? Other amounts will stay unchanged. Check that they belong to this school.'))return;
-            f.school.value=row.name.slice(0,40);f.school.setCustomValidity('');f.tuition.value=amount;
-            cancel();note(box,'Applied '+title.toLowerCase()+' tuition for '+row.name+'. Verify the name, living costs and aid before saving.');
-            f.tuition.focus();
-          };
-        });
-      }
+      if(!rows.length){note(box,'No online match. Try a shorter name or enter tuition manually.');suggest();}
+      showSchools(rows);
     }catch(e){
       if(controller===req)box.textContent=(e.message==='429'?'Search limit reached.':'Scorecard is unavailable right now.')+' Use the official site below or enter tuition manually.';
     }finally{

@@ -557,3 +557,22 @@ nav strong{font-size:19px}
 .mathButtons button{flex:auto;min-height:44px;padding:6px}
 .mathButtons button:disabled{opacity:.55}
 @media print{#scratchSlot{display:none}}
+
+.scanOptions{margin:12px 0}
+.scanOptions label{display:flex;align-items:center;gap:10px;margin:10px 0}
+.scanOptions input{width:20px;min-height:20px;flex:none}
+#scanFrame{overflow:auto;max-height:380px;border-radius:10px;border:1px solid #8371ee55;background:white}
+#scanPreview{width:100%;display:block}
+#scanFrame.zoom #scanPreview{width:200%;max-width:none}
+#originalPanel .row{flex-wrap:wrap;margin:10px 0}
+#scanPage{width:auto;flex:1}
+#confidence,#scanAlerts{padding:12px;border-inline-start:4px solid #db9435;background:#e4a74016;border-radius:8px;font-size:14px}
+#scanAlerts{padding-inline-start:26px}
+#scoreResults .planPair{display:flex;justify-content:space-between;gap:8px}
+#scoreResults bdi{flex:none}
+#scoreBox summary{min-height:36px}
+#scoreBox [hidden],#originalPanel[hidden],#scanPage[hidden]{display:none!important}
+#scoreBox a{overflow-wrap:anywhere}
+@media(max-width:760px){#scanner .split{display:flex;flex-direction:column}#scanner .split>*,#scanner .split input:not([type=checkbox]){width:100%;min-width:0}#scanFrame{max-height:290px}}
+
+#letter .samples{display:flex;flex-wrap:wrap;gap:8px}#letter .samples button{flex:1 1 108px;min-height:44px;white-space:normal}

@@ -2,7 +2,7 @@
 
 Compare up to four college offers, then see whether the least expensive school changes if a renewable scholarship ends after the first year.
 
-Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js explore.test.js family.test.js planner.test.js`.
+Open index.html in a browser. No install, account or API key is required. Run the calculation checks with `node --test model.test.js finance.test.js pages.test.js install.test.js labs.test.js trial.test.js explore.test.js family.test.js planner.test.js upgrades.test.js`.
 
 [Open ScholarShift](https://finpathdev.github.io/ScholarShift/) and choose **Install app** in the header for mobile and desktop instructions. Start online. The service worker caches only the local application files. Use Save & resume in Compare to keep one browser-local copy. When updating the offline shell, bump the cache version and asset URLs together.
 
@@ -42,7 +42,7 @@ The editable request uses a local template. Nothing is emailed. Report opens a p
 
 ## Try the readers
 
-Use Import letter → Try PDF or Try image. The examples generate fictional files in memory. PDF.js reads selectable text on up to five pages. For scans, use a clear cropped PNG or JPEG of the annual award table. Tesseract.js runs English optical character recognition locally. This requires an internet connection to load libraries, worker code and language data from jsDelivr. The app does not upload documents. Redact personal information before use. Paste text if scripts are unavailable.
+Use Scanner → Try PDF, Try scanned PDF or Try image. The examples generate fictional files in memory. PDF.js reads selectable text on up to five pages. Image-only pages trigger local OCR automatically. For mixed pages with a typed header and scanned body, enable “Read every PDF page as an image” before selecting the file. English OCR can misread figures even with high confidence. Check the original preview against every amount. Clear removes the preview and text. Contrast and sharpening can be switched off. Tesseract.js runs English optical character recognition locally. This requires an internet connection to load libraries, worker code and language data from jsDelivr. The app does not upload documents. Redact personal information before use. Paste text if scripts are unavailable.
 
 Check every digit and remove duplicated subtotals before continuing. Text extraction can misread columns, dollar signs or digits. Award categorization still uses label matching. Codex generated the new landing page, illustration, reader integration and fictional samples. Libraries include Mozilla PDF.js and Tesseract.js (Apache-2.0).
 
@@ -120,3 +120,9 @@ In Scholarship Survival Timeline, choose Oakridge and set the last funded year t
 Find tuition queries the [College Scorecard](https://collegescorecard.ed.gov/) schools API using the public, rate-limited DEMO_KEY. Only enter a college name in the search box. Only the search query and fixed API parameters are sent, never offer data or uploaded letters. A click imports a school name and the latest reported in-state or out-of-state tuition and fees into the editor for review. Reporting years can differ and figures may lag current offers. Check the campus, residency and award letter. If offline or rate limited, the app can display labeled recent matches from this tab’s last 60 public college records. Enter amounts manually if no match is available. For higher traffic, use a server-side proxy with a registered key and rate limits. Never put private keys into the static website.
 
 ChatGPT and Codex implemented these planning tools, translations and regression tests with user direction.
+
+## Offline college search
+
+Use Find tuition and type a college name or city. The packaged colleges.json file contains public College Scorecard API records. The app checks the public main branch for a newer copy and caches it when available. The coverage count shows how many schools are indexed out of the operating schools reported by the API. Incomplete coverage is expected while the first batches download. Retrieval dates are not reporting years. Selecting Search online sends the college query to the public API and may be rate limited. The offline index and manual tuition entry work independently of that action.
+
+The scheduled GitHub Action uses scripts/scorecard.py to refresh the index in batches. It preserves the previous data during partial monthly updates. The optional SCORECARD_API_KEY Actions secret is read only by the background job. Without a registered key it uses the public demo quota. Do not put a private key in browser files. Each row contains the nine fields in catalog.js in order, followed by the date retrieved. Missing rates, debt or earnings are marked unavailable. The completion rate describes the reported cohort. Earnings are ten years after entry, not a starting salary.

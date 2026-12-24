@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarShift • Offer comparison</title>
-<link rel="stylesheet" href="style.css?v=23">
-<script defer src="model.js?v=23"></script>
-<script defer src="finance.js?v=23"></script>
-<script defer src="pages.js?v=23"></script>
-<script defer src="labs.js?v=23"></script>
-<script defer src="explore.js?v=23"></script>
-<script defer src="app.js?v=23"></script>
-<script defer src="reader.js?v=23"></script>
+<link rel="stylesheet" href="style.css?v=24">
+<script defer src="model.js?v=24"></script>
+<script defer src="finance.js?v=24"></script>
+<script defer src="pages.js?v=24"></script>
+<script defer src="labs.js?v=24"></script>
+<script defer src="explore.js?v=24"></script>
+<script defer src="app.js?v=24"></script>
+<script defer src="scan-tools.js?v=24"></script>
+<script defer src="reader.js?v=24"></script>
 <meta name="theme-color" content="#5846da">
 <meta name="description" content="Compare four years of college costs, test scholarship renewal and explore monthly loan payments.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="install.js?v=23"></script>
-<script defer src="tour.js?v=23"></script>
-<script defer src="learn.js?v=23"></script>
-<script defer src="trial.js?v=23"></script>
-<script defer src="family.js?v=23"></script>
-<link rel="stylesheet" href="planner.css?v=23">
-<script defer src="planner.js?v=23"></script>
+<script defer src="install.js?v=24"></script>
+<script defer src="tour.js?v=24"></script>
+<script defer src="learn.js?v=24"></script>
+<script defer src="trial.js?v=24"></script>
+<script defer src="family.js?v=24"></script>
+<link rel="stylesheet" href="planner.css?v=24">
+<script defer src="catalog.js?v=24"></script>
+<script defer src="planner.js?v=24"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#home"><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5846da"/><path d="M6 15 18 8l12 7-12 7Z" fill="white"/><path d="m7 21 11 6 11-6" stroke="#c8f598" stroke-width="3" fill="none"/></svg>ScholarShift</strong></a>
@@ -106,16 +108,24 @@
 <div class="split"><section id="letter" class="panel"><small>PROCESSED IN THIS TAB</small>
 <h2 id="letterTitle">Import an aid letter</h2>
 <p>Remove personal details first. Paste one annual item per line with a dollar sign. For semester tables include a Fall, Spring and Annual Total header. Leave out summary rows. This tool adds amounts in the same category together.</p>
-<label for="upload">PDF with text, PNG or JPEG · up to 8 MB</label>
+<label for="upload">PDF (up to 5 pages), PNG or JPEG · up to 8 MB</label>
 <input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg">
-<p>Readers download from jsDelivr. Your file is read on this device. Use a redacted copy.</p>
-<div class="samples"><button id="semesterSample">Try table</button><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button></div>
+<p>English text recognition runs on this device. Readers download from jsDelivr. Use a redacted copy and verify every digit.</p>
+<details class="scanOptions"><summary>Scan settings</summary>
+<label><input type="checkbox" id="enhanceScan" checked> Improve contrast and sharpen images</label>
+<label><input type="checkbox" id="forceScan"> Read every PDF page as an image</label>
+<p>Use the second option for a photo with a typed header. Choose the file again to rescan.</p></details>
+<div class="samples"><button id="semesterSample">Try table</button><button id="pdfDemo">Try PDF</button><button id="imageDemo">Try image</button><button id="scanDemo">Try scanned PDF</button></div>
 <p role="status" id="progress"></p>
 <label for="paste">Redacted award text</label>
 <textarea id="paste" rows="5" maxlength="15000" placeholder="Tuition and fees $22,000"></textarea>
+<ul id="scanAlerts" hidden></ul>
 <p id="warning" role="alert"></p>
 <div class="row"><button id="sample">Try text</button><button id="back">Clear</button><button class="primary" id="parse">Review</button></div>
-</section><aside class="panel"><small>BEFORE YOU SAVE</small><h2>Check the fine print</h2><p>Check billing periods and one-time grants. Verify each digit and remove duplicate totals. Loans and work-study stay separate from grants.</p><div id="letterWarnings" class="checks" hidden></div><h3>Renewal clues</h3><p id="clues" aria-live="polite"></p><a href="#compare">Back to comparison →</a></aside></div>
+</section><aside class="panel"><section id="originalPanel" hidden>
+<small>CHECK THE ORIGINAL</small><div class="row"><select id="scanPage" aria-label="Original page"></select><button id="zoomScan" type="button">Zoom in</button></div>
+<div id="scanFrame" tabindex="0" aria-label="Original page preview"><img id="scanPreview" alt="Original award page for comparison"></div>
+<p id="confidence"></p></section><small>BEFORE YOU SAVE</small><h2>Check the fine print</h2><p>Check billing periods and one-time grants. Verify each digit and remove duplicate totals. Loans and work-study stay separate from grants.</p><div id="letterWarnings" class="checks" hidden></div><h3>Renewal clues</h3><p id="clues" aria-live="polite"></p><a href="#compare">Back to comparison →</a></aside></div>
 </section>
 <section class="page" id="simulator" tabindex="-1" hidden>
 <section class="panel debt"><button id="skipBudget" type="button">Jump to monthly budget ↓</button>
@@ -223,9 +233,12 @@
 <dialog id="editorDialog" aria-labelledby="title"><form id="editor">
 <h2 id="title"></h2><div id="editWarnings" class="checks" hidden></div><p id="review" hidden></p><details id="flags" hidden><summary>Check skipped lines</summary><ol id="flagList"></ol></details><p>Use whole US dollars. Keep monthly charges and one-time grants out of the annual amounts.</p>
 <details id="scoreBox"><summary>Find tuition · College Scorecard</summary>
-<p>Search sends only your query to the U.S. Department of Education. Latest reported annual tuition and fees may differ from your offer. Verify the campus and residency. No living costs or aid are imported.</p>
+<p><span id="catalogInfo">Loading the college index…</span></p>
+<a id="catalogDownload" hidden download="ScholarShift-College-Scorecard.json">Download public index (JSON)</a>
+<p>Only online search sends your query to the U.S. Department of Education. Selecting tuition fills the name and annual fees. Confirm the campus, residency and amounts with the college.</p>
+<details><summary>What do the figures mean?</summary><p>Completion is measured within 150% of program time for the reported cohort. Earnings cover former students working and not enrolled. Graduate debt and earnings are medians, not personal projections. Reporting years and populations vary. Dates show retrieval, not the school year.</p></details>
 <label>College name to search<input id="scoreQuery" type="search" maxlength="100" autocomplete="off" placeholder="e.g. Rice University"></label>
-<button type="button" id="scoreFind">Search colleges</button>
+<button type="button" id="scoreFind">Search online</button>
 <div id="scoreResults" aria-live="polite"></div>
 <a href="https://collegescorecard.ed.gov/" target="_blank" rel="noopener noreferrer">Open College Scorecard ↗</a></details>
 <label>College name<input name="school" maxlength="40" required pattern=".*\S.*"></label>
