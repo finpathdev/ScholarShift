@@ -1,0 +1,28 @@
+.ssFold,#verifyTerms,#quickPath{margin:16px 0;padding:16px 20px;border:1px solid var(--edge,#dddff0);border-radius:18px;background:var(--surface,white);overflow-wrap:anywhere}
+.ssFold>summary{font-size:16px;cursor:pointer;line-height:1.5;font-weight:700}
+.ssFold[open]>summary{margin-bottom:15px}
+.learnBody>.ssFold{padding:6px 0;background:transparent;border:0;margin:4px 0}
+.learnBody>.ssFold>summary{font-size:14px}
+#quickPath{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:none;background:transparent;padding:0}
+#quickPath a{font-weight:700}
+#home .familyBar{margin-top:20px}
+#verifyTerms{background:linear-gradient(110deg,#8063f00d,transparent),var(--surface,white);padding:clamp(16px,3vw,30px)}
+#verifyTerms label,#decisionLog label{display:grid;gap:6px;font-weight:600;margin:14px 0;max-width:570px}
+#verifyTerms select,#decisionLog :is(input,select,textarea){max-width:100%;min-width:0;width:100%;font:inherit}
+#verifyTerms h3{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.035em;line-height:1.24;margin:12px 0}
+.termGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:19px 0}
+.termGrid>div{display:grid;padding:13px;border:1px solid #958ac95c;border-radius:14px;gap:4px}
+.termGrid strong{font-size:clamp(17px,2vw,25px)}
+.termGrid span{font-size:14px}
+.termGrid .threshold{border:2px solid var(--accent,#5642cd);background:#8469f01c}
+#verifyTerms button,#decisionLog button{margin:5px 8px 5px 0;white-space:normal;min-height:44px}
+#decisionLog form{margin:16px 0}
+#decisionLog p:empty{display:none}
+#home .learnBox{margin-top:14px}
+#home .intro p{max-width:480px}
+@media(max-width:680px){.termGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.termGrid>div{padding:9px}.ssFold{padding:13px}#quickPath{gap:12px}#home .campus{max-height:145px}#home .intro p{font-size:16px}#verifyTerms button{width:100%}}
+@media print{#decisionLog,#quickPath,#verifyTerms button{display:none}}
+#sampleProof{padding:13px 15px;background:#8871ed12;border-radius:12px;margin-bottom:12px;overflow-wrap:anywhere}
+#sampleProof summary{font-weight:700;cursor:pointer}
+#sampleProof p{margin:5px 0}
+#quickPath [hidden]{display:none}

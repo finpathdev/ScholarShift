@@ -5,6 +5,7 @@ let scanId = 0;
 
 let previewPages=[],activeWorker=null;
 function clearPreview(){
+  $('sampleProof')?.remove();
   previewPages=[];$('originalPanel').hidden=true;
   $('scanPage').replaceChildren();$('scanPreview').removeAttribute('src');
   $('confidence').replaceChildren();$('scanAlerts').replaceChildren();
@@ -125,7 +126,7 @@ function lockScan(busy) {
   for (const control of [scanFile,$('scanDemo'),$('enhanceScan'),$('forceScan'),$('sample'),$('semesterSample'),$('parse'),$('paste'),$('imageDemo'),$('pdfDemo')]) control.disabled = busy || (control===$('parse') && offers.length>=4);
 }
 
-async function scan(file) {
+async function scan(file,checkSample=false) {
   if (!file) return;
   if ($('paste').value.trim() && !confirm('Replace the current text with the scanned letter?')) return;
   const id = ++scanId;
@@ -154,6 +155,24 @@ async function scan(file) {
     if (result.length>15000) throw new RangeError('Select a shorter section of the letter or paste only the cost table.');
     $('paste').value = result.trim();
     showPreview();checkScannedText();updateClues();
+    if(checkSample && previewPages.length===1 && previewPages[0].quality){
+      const proof=document.createElement('details');
+      proof.id='sampleProof';
+      const head=document.createElement('summary');
+      proof.append(head);
+      const seen=result.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+      let exact=0;
+      for(let i=0;i<Math.max(demoLines.length,seen.length);i++){
+        const line=document.createElement('p');
+        const match=seen[i]===demoLines[i];
+        if(match)exact++;
+        line.textContent=match?'✓ '+seen[i]:'Check line '+(i+1)+' · Original: '+(demoLines[i]||'none')+' · Read: '+(seen[i]||'missing');
+        proof.append(line);
+      }
+      head.textContent='Sample scan · '+exact+' of '+Math.max(seen.length,demoLines.length)+' lines match exactly';
+      proof.open=exact!==Math.max(seen.length,demoLines.length);
+      $('progress').after(proof);
+    }
     $('progress').textContent = 'Check the numbers and remove totals or duplicate lines before review.';
   } catch(error) {
     if (id===scanId) $('progress').textContent = error instanceof RangeError ? error.message :
@@ -203,7 +222,7 @@ $('scanDemo').onclick=()=>{
     pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';
   });
   pdf+=xref+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF';
-  scan(new Blob([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],{type:'application/pdf'}));
+  scan(new Blob([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],{type:'application/pdf'}),true);
 };
 
 $('pdfDemo').onclick = () => {
