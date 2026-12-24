@@ -2,7 +2,7 @@ name: Refresh public college data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '18 7 2 * *'
+    - cron: '18 1,5,9,13,17,21 * * *'
   push:
     branches: [main]
     paths: ['scripts/scorecard.py', '.github/workflows/scorecard.yml']
@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/scorecard.py
+        env:
+          SCORECARD_API_KEY: ${{ secrets.SCORECARD_API_KEY }}
       - name: Publish only the validated public index
         run: |
           git add colleges.json
